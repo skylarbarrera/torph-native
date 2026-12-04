@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["torphnative"],
+  "ios": {
+    "iosModuleName": "TorphNative"
+  },
+  "android": {
+    "androidNamespace": ["torphnative"],
+    "androidCxxLibName": "torphnative"
+  },
+  "autolinking": {
+    "TorphNative": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridTorphNative"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridTorphNative"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}

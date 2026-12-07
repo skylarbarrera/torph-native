@@ -1,11 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 
 // The real torph, from its source checkout (commit 0450bb4). Override with TORPH_DIR.
 const pkg = resolve(process.env.TORPH_DIR ?? resolve(homedir(), "src/torph"), "packages/torph");
 const torph = resolve(pkg, "src");
+if (!existsSync(torph))
+  throw new Error(`No torph checkout at ${pkg}. Run with TORPH_DIR=/path/to/torph.`);
 
 export default defineConfig({
   plugins: [react()],

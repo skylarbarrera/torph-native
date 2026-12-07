@@ -33,5 +33,14 @@ jobs:
       - name: Verify the engine against torph
         run: yarn verify
 
+      - name: Checkout torph
+        uses: actions/checkout@v4
+        with:
+          repository: lochie/torph
+          ref: 0450bb445b52b8bf92dcc55d23277c6df8c84a08
+          path: torph
+
       - name: Build the site
         run: yarn site:build
+        env:
+          TORPH_DIR: ${{ github.workspace }}/torph

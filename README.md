@@ -98,8 +98,10 @@ Not in torph. On React Native they're in `react-native-torph-native/additions`; 
 
 ## See it
 
+The site runs torph from a local checkout: `~/src/torph`, or set `TORPH_DIR`.
+
 ```sh
-yarn site:dev               # http://localhost:5173: torph beside native recordings, and the testbench
+TORPH_DIR=/path/to/torph yarn site:dev   # http://localhost:5173: torph beside native recordings, and the testbench
 yarn example:react-native   # Metro for the React Native testbench, then:
 yarn example:react-native:ios    # first time: cd apps/react-native-example && npx react-native spm update
 yarn example:react-native:android

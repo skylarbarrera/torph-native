@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
-const PINNED = "c4c2359669224593597d5987d4be106fe6646f6b";
+const PINNED = "0450bb445b52b8bf92dcc55d23277c6df8c84a08";
 const here = dirname(new URL(import.meta.url).pathname);
 const repo = resolve(here, "../..");
 const engineDir = join(repo, "packages/torph-native/cpp/engine");

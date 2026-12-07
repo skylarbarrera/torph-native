@@ -1,0 +1,42 @@
+[
+ {
+  "id": "any-plugin-split",
+  "file": "any-plugin-split.mp4"
+ },
+ {
+  "id": "any-plugin",
+  "file": "any-plugin.mp4"
+ },
+ {
+  "id": "follows-meaning-split",
+  "file": "follows-meaning-split.mp4"
+ },
+ {
+  "id": "follows-meaning",
+  "file": "follows-meaning.mp4"
+ },
+ {
+  "id": "one-sentence-split",
+  "file": "one-sentence-split.mp4"
+ },
+ {
+  "id": "one-sentence",
+  "file": "one-sentence.mp4"
+ },
+ {
+  "id": "shared-motion-split",
+  "file": "shared-motion-split.mp4"
+ },
+ {
+  "id": "shared-motion",
+  "file": "shared-motion.mp4"
+ },
+ {
+  "id": "sign-moves-split",
+  "file": "sign-moves-split.mp4"
+ },
+ {
+  "id": "sign-moves",
+  "file": "sign-moves.mp4"
+ }
+]

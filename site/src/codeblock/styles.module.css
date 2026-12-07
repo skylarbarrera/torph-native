@@ -1,0 +1,62 @@
+/* torph's codeblock and button styles (site/src/components) as plain CSS. */
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.container pre {
+  display: block;
+  position: relative;
+  padding: 0.75rem 1rem;
+  color: #f2f2f2;
+  background: #131313;
+  border-radius: 0.75rem;
+  corner-shape: superellipse(1.25);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.4;
+  font-variant-ligatures: no-contextual;
+}
+
+.container pre :is([data-kind="comment"], [torph-kind="comment"]) { color: #5a5a5a; font-style: italic; }
+.container pre :is([data-kind="string"], [torph-kind="string"]) { color: #b4b4b4; }
+.container pre :is([data-kind="keyword"], [torph-kind="keyword"]) { color: #7c7c7c; }
+.container pre :is([data-kind="number"], [torph-kind="number"]) { color: #b4b4b4; }
+.container pre :is([data-kind="tag"], [torph-kind="tag"]) { color: #f2f2f2; }
+.container pre :is([data-kind="type"], [torph-kind="type"]) { color: #f2f2f2; }
+.container pre :is([data-kind="function"], [torph-kind="function"]) { color: #f2f2f2; }
+.container pre :is([data-kind="punctuation"], [torph-kind="punctuation"]) { color: #555555; }
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0 0.75rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.75rem;
+  font-family: var(--font-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #ffffff;
+  border-radius: 0.75rem;
+  corner-shape: superellipse(1.25);
+  box-shadow: 0 0 0 1px #131313;
+  transition: 100ms ease;
+  transition-property: background, transform;
+}
+
+.button:active { transform: scale(0.96); }
+.button:hover,
+.button[aria-pressed="true"] { background: #131313; }

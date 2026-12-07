@@ -1,0 +1,34 @@
+buildscript {
+  ext {
+    compileSdkVersion = 37
+    targetSdkVersion = 36
+    ndkVersion = "27.1.12297006"
+    kotlinVersion = "2.2.0"
+  }
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath "com.android.tools.build:gradle:9.2.1"
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
+    classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlinVersion"
+  }
+}
+
+allprojects {
+  repositories {
+    google()
+    mavenCentral()
+  }
+}
+
+// Java 17 for every module, as the Kotlin side compiles for it.
+subprojects {
+  plugins.withId("com.android.library") {
+    android.compileOptions {
+      sourceCompatibility JavaVersion.VERSION_17
+      targetCompatibility JavaVersion.VERSION_17
+    }
+  }
+}

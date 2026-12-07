@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["vite/client"],
+    "paths": { "torph": ["./src/torph.d.ts"], "torph/react": ["./src/torph-react.d.ts"], "torph/package.json": ["./src/torph-package.d.ts"], "@torph/test-cases": ["../packages/test-cases/src/index.ts"] }
+  },
+  "include": ["src", "data"]
+}

@@ -1,0 +1,6 @@
+rootProject.name = "torph-example"
+include ":app"
+// torph's Android core and its Compose wrapper, straight from the package. No React Native.
+include ":torph-core", ":torph-compose"
+project(":torph-core").projectDir = new File(rootDir, "../../packages/torph-native/android-core")
+project(":torph-compose").projectDir = new File(rootDir, "../../packages/torph-native/android-compose")

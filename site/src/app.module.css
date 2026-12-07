@@ -1,0 +1,60 @@
+/* torph.dev's testbench container and header (site/src/app/testbench, site/src/components/header). */
+.container {
+  padding: 2.5rem 1.5rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 96rem;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  h1 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  align-self: flex-start;
+}
+
+.link {
+  display: flex;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 100ms ease;
+
+  &:hover {
+    color: var(--color);
+  }
+
+  &[aria-current="page"] {
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}

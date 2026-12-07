@@ -1,0 +1,2852 @@
+[
+ {
+  "platform": "ios",
+  "case": "Word reorder + exit",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Same word, reversed order",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Add word",
+  "verify": {
+   "pass": true,
+   "detail": "hello chars persist; world enters"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Remove word",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Dissimilar word replacement",
+  "verify": {
+   "pass": true,
+   "detail": "No char splits (correct); \"and\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Resemblance across a surviving word",
+  "verify": {
+   "pass": true,
+   "detail": "No char splits (correct); \"Address\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multi-word persist",
+  "verify": {
+   "pass": true,
+   "detail": "\"brown\" ID persists; \"the\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Duplicate words",
+  "verify": {
+   "pass": true,
+   "detail": "Both \"the\" IDs persist and stay distinct; \"and\" persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Character morph (add prefix)",
+  "verify": {
+   "pass": true,
+   "detail": "\"npm\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Character morph + word swap",
+  "verify": {
+   "pass": true,
+   "detail": "\"npm\" split into chars; \"torph\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Reverse character morph",
+  "verify": {
+   "pass": true,
+   "detail": "\"pnpm\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Single character change",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [c,a,r] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Case change",
+  "verify": {
+   "pass": true,
+   "detail": "\"Hello\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Punctuation",
+  "verify": {
+   "pass": true,
+   "detail": "10 char IDs persist across punctuation change; every kept ID keeps its text"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Numbers morph by place",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Number inside a sentence",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Digits and symbols are told apart",
+  "verify": {
+   "pass": true,
+   "detail": "[symbol,digit,symbol,digit,digit,digit] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Version strings stay text",
+  "verify": {
+   "pass": true,
+   "detail": "[text,text,text,text,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Two numbers, one sentence",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "No-break space before a symbol",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Emptying a number to its affix",
+  "verify": {
+   "pass": true,
+   "detail": "1 place held; 1 place held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A number never claims a word",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held; \"items\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Affixes hold while digits churn",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A digit pushed into the middle",
+  "verify": {
+   "pass": true,
+   "detail": "7 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A number holds across a new line",
+  "verify": {
+   "pass": true,
+   "detail": "5 places held; [text,text,digit,symbol,digit,digit,digit] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A number changes as a line arrives",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A number on a middle line updates",
+  "verify": {
+   "pass": true,
+   "detail": "5 places held; [text,text,digit,symbol,digit,digit,digit,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "A number swaps lines with its label",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Dates stay text",
+  "verify": {
+   "pass": true,
+   "detail": "[text,text,text,text,text,text,text,text,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Long word char morph",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [a,b,c,m,n,o,p] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline basic",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline add line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"goodbye\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline remove line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"goodbye\" ID persists; \"foo\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline reorder",
+  "verify": {
+   "pass": true,
+   "detail": "\"alpha\" ID persists; \"charlie\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline with edits",
+  "verify": {
+   "pass": true,
+   "detail": "\"the\" ID persists; \"fox\" ID persists; \"over\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline ↔ single line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists; \"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Empty lines",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multiline empty transition",
+  "verify": {
+   "pass": true,
+   "detail": "Multiline → empty → multiline works, line break preserved"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Empty to text",
+  "verify": {
+   "pass": true,
+   "detail": "Empty → text produces segments; text → empty produces none"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Single character",
+  "verify": {
+   "pass": true,
+   "detail": "\"a\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Complete replacement",
+  "verify": {
+   "pass": true,
+   "detail": "Renders \"xyz\"; No char splits (correct); Nothing persists across a full replacement"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Whitespace normalization",
+  "verify": {
+   "pass": true,
+   "detail": "Double space survives the morph; \"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Emoji",
+  "verify": {
+   "pass": true,
+   "detail": "\"👋\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Compound emoji",
+  "verify": {
+   "pass": true,
+   "detail": "\"👨‍👩‍👧‍👦\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Unicode accents",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [c,a,f] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "RTL text (Arabic)",
+  "verify": {
+   "pass": true,
+   "detail": "\"مرحبا\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "RTL text (Hebrew)",
+  "verify": {
+   "pass": true,
+   "detail": "\"שלום\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Long sentence overlap",
+  "verify": {
+   "pass": true,
+   "detail": "\"quick\" ID persists; \"fox\" ID persists; \"over\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Long paragraph",
+  "verify": {
+   "pass": true,
+   "detail": "\"while\" ID persists; \"the\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Multi-cycle stability",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID stable across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Rapid spam (auto-cycle)",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID stable across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Counter tick",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Integer grows left",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0,1] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Mismatched digit mid-number",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Every digit changes",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Separator slides up a magnitude",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,·,·,3,·,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Separator slides back down",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Separator survives a round trip",
+  "verify": {
+   "pass": true,
+   "detail": "\",\" stable at index 1 across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Currency to millions",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held [0,·,·,·,·,·,·,·,·,·,·,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Trailing unit held",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,4,5,6] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Percent sign held",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0,1] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Negative sign enters",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Fraction grows right",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,2,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Fixed decimals",
+  "verify": {
+   "pass": true,
+   "detail": "1 place held [·,1,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Fixed-width clock",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,2,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "German separators",
+  "verify": {
+   "pass": true,
+   "detail": "[0,2,·,3,4,·,5,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Locale formatting",
+  "verify": {
+   "pass": true,
+   "detail": "4 of 12 characters persisted"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "French narrow spaces",
+  "verify": {
+   "pass": true,
+   "detail": "[0,2,·,3,4,·,5,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Cursor insert",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Cursor delete",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Typing a currency field",
+  "verify": {
+   "pass": true,
+   "detail": "IDs unique across 6 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Cursor grows a separator",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,2,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Cursor insert beside the same digit",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,2,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Currency symbol swaps",
+  "verify": {
+   "pass": true,
+   "detail": "5 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Delta badge",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,2,·,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Compact suffix",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Scoreline",
+  "verify": {
+   "pass": true,
+   "detail": "4 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Tabular digits hold their column",
+  "verify": {
+   "pass": true,
+   "detail": "1 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Tabular currency counter",
+  "verify": {
+   "pass": true,
+   "detail": "5 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Tabular width change",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held [·,·,1,·,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Repeated digit shrinks",
+  "verify": {
+   "pass": true,
+   "detail": "[1,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "Empty and back",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·] as expected; IDs unique across 3 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "ios",
+  "case": "IDs stay unique",
+  "verify": {
+   "pass": true,
+   "detail": "IDs unique across 9 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Word reorder + exit",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Same word, reversed order",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Add word",
+  "verify": {
+   "pass": true,
+   "detail": "hello chars persist; world enters"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Remove word",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Dissimilar word replacement",
+  "verify": {
+   "pass": true,
+   "detail": "No char splits (correct); \"and\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Resemblance across a surviving word",
+  "verify": {
+   "pass": true,
+   "detail": "No char splits (correct); \"Address\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multi-word persist",
+  "verify": {
+   "pass": true,
+   "detail": "\"brown\" ID persists; \"the\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Duplicate words",
+  "verify": {
+   "pass": true,
+   "detail": "Both \"the\" IDs persist and stay distinct; \"and\" persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Character morph (add prefix)",
+  "verify": {
+   "pass": true,
+   "detail": "\"npm\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Character morph + word swap",
+  "verify": {
+   "pass": true,
+   "detail": "\"npm\" split into chars; \"torph\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Reverse character morph",
+  "verify": {
+   "pass": true,
+   "detail": "\"pnpm\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Single character change",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [c,a,r] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Case change",
+  "verify": {
+   "pass": true,
+   "detail": "\"Hello\" split into chars"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Punctuation",
+  "verify": {
+   "pass": true,
+   "detail": "10 char IDs persist across punctuation change; every kept ID keeps its text"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Numbers morph by place",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Number inside a sentence",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Digits and symbols are told apart",
+  "verify": {
+   "pass": true,
+   "detail": "[symbol,digit,symbol,digit,digit,digit] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Version strings stay text",
+  "verify": {
+   "pass": true,
+   "detail": "[text,text,text,text,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Two numbers, one sentence",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "No-break space before a symbol",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Emptying a number to its affix",
+  "verify": {
+   "pass": true,
+   "detail": "1 place held; 1 place held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A number never claims a word",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held; \"items\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Affixes hold while digits churn",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": false
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A digit pushed into the middle",
+  "verify": {
+   "pass": true,
+   "detail": "7 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A number holds across a new line",
+  "verify": {
+   "pass": true,
+   "detail": "5 places held; [text,text,digit,symbol,digit,digit,digit] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A number changes as a line arrives",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A number on a middle line updates",
+  "verify": {
+   "pass": true,
+   "detail": "5 places held; [text,text,digit,symbol,digit,digit,digit,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "A number swaps lines with its label",
+  "verify": {
+   "pass": true,
+   "detail": "4 places held"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Dates stay text",
+  "verify": {
+   "pass": true,
+   "detail": "[text,text,text,text,text,text,text,text,text,text] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Long word char morph",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [a,b,c,m,n,o,p] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline basic",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline add line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"goodbye\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline remove line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"goodbye\" ID persists; \"foo\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline reorder",
+  "verify": {
+   "pass": true,
+   "detail": "\"alpha\" ID persists; \"charlie\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline with edits",
+  "verify": {
+   "pass": true,
+   "detail": "\"the\" ID persists; \"fox\" ID persists; \"over\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "lines": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline ↔ single line",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists; \"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Empty lines",
+  "verify": {
+   "pass": true,
+   "detail": "\"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multiline empty transition",
+  "verify": {
+   "pass": true,
+   "detail": "Multiline → empty → multiline works, line break preserved"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Empty to text",
+  "verify": {
+   "pass": true,
+   "detail": "Empty → text produces segments; text → empty produces none"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Single character",
+  "verify": {
+   "pass": true,
+   "detail": "\"a\" correctly absent"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Complete replacement",
+  "verify": {
+   "pass": true,
+   "detail": "Renders \"xyz\"; No char splits (correct); Nothing persists across a full replacement"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Whitespace normalization",
+  "verify": {
+   "pass": true,
+   "detail": "Double space survives the morph; \"hello\" ID persists; \"world\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Emoji",
+  "verify": {
+   "pass": true,
+   "detail": "\"👋\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Compound emoji",
+  "verify": {
+   "pass": true,
+   "detail": "\"👨‍👩‍👧‍👦\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Unicode accents",
+  "verify": {
+   "pass": true,
+   "detail": "Shared chars [c,a,f] present in both"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "RTL text (Arabic)",
+  "verify": {
+   "pass": true,
+   "detail": "\"مرحبا\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "RTL text (Hebrew)",
+  "verify": {
+   "pass": true,
+   "detail": "\"שלום\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Long sentence overlap",
+  "verify": {
+   "pass": true,
+   "detail": "\"quick\" ID persists; \"fox\" ID persists; \"over\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Long paragraph",
+  "verify": {
+   "pass": true,
+   "detail": "\"while\" ID persists; \"the\" ID persists"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Multi-cycle stability",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID stable across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Rapid spam (auto-cycle)",
+  "verify": {
+   "pass": true,
+   "detail": "\"Transaction\" ID stable across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Counter tick",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Integer grows left",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0,1] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Mismatched digit mid-number",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Every digit changes",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Separator slides up a magnitude",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,·,·,3,·,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Separator slides back down",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Separator survives a round trip",
+  "verify": {
+   "pass": true,
+   "detail": "\",\" stable at index 1 across 4 cycles"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Currency to millions",
+  "verify": {
+   "pass": true,
+   "detail": "3 places held [0,·,·,·,·,·,·,·,·,·,·,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Trailing unit held",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,4,5,6] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Percent sign held",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0,1] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Negative sign enters",
+  "verify": {
+   "pass": true,
+   "detail": "[·,0] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Fraction grows right",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,2,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Fixed decimals",
+  "verify": {
+   "pass": true,
+   "detail": "1 place held [·,1,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Fixed-width clock",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,2,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": false
+  }
+ },
+ {
+  "platform": "android",
+  "case": "German separators",
+  "verify": {
+   "pass": true,
+   "detail": "[0,2,·,3,4,·,5,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Locale formatting",
+  "verify": {
+   "pass": true,
+   "detail": "4 of 12 characters persisted"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "French narrow spaces",
+  "verify": {
+   "pass": true,
+   "detail": "[0,2,·,3,4,·,5,·,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Cursor insert",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,·,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Cursor delete",
+  "verify": {
+   "pass": true,
+   "detail": "[0,1,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Typing a currency field",
+  "verify": {
+   "pass": true,
+   "detail": "IDs unique across 6 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Cursor grows a separator",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,2,·] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Cursor insert beside the same digit",
+  "verify": {
+   "pass": true,
+   "detail": "[0,·,1,2,3,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Currency symbol swaps",
+  "verify": {
+   "pass": true,
+   "detail": "5 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Delta badge",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,2,·,4] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": false
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Compact suffix",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·,·,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Scoreline",
+  "verify": {
+   "pass": true,
+   "detail": "4 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Tabular digits hold their column",
+  "verify": {
+   "pass": true,
+   "detail": "1 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Tabular currency counter",
+  "verify": {
+   "pass": true,
+   "detail": "5 characters held their column"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true,
+   "frames": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Tabular width change",
+  "verify": {
+   "pass": true,
+   "detail": "2 places held [·,·,1,·,·,·]"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "tabular": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Repeated digit shrinks",
+  "verify": {
+   "pass": true,
+   "detail": "[1,2,3] as expected"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "Empty and back",
+  "verify": {
+   "pass": true,
+   "detail": "[·,·] as expected; IDs unique across 3 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "join": true,
+   "ink": true
+  }
+ },
+ {
+  "platform": "android",
+  "case": "IDs stay unique",
+  "verify": {
+   "pass": true,
+   "detail": "IDs unique across 9 steps"
+  },
+  "geometry": {
+   "rest": true,
+   "bounds": true,
+   "size": true,
+   "align": true,
+   "jump": true,
+   "ink": true
+  }
+ }
+]

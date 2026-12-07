@@ -1,5 +1,4 @@
-// caseless (C2), tokens (segmentation) and ripple (C4), against upstream's
-// rules; tools/motion-compare/goldens holds them to upstream's traces.
+// Plugins against upstream's rules; tools/motion-compare/goldens holds them to upstream's traces.
 #include "Session.hpp"
 #include "Tween.hpp"
 #include <cassert>
@@ -180,7 +179,7 @@ int main() {
     }
     assert(staying == 2 && arriving == 1);
   }
-  // countup (C7): every frame as upstream's own tween() gives it (generated
+  // countup: every frame as upstream's own tween() gives it (generated
   // by running plugins/countup under bun), formatting and timing exact.
   {
     struct Vector {
@@ -246,7 +245,7 @@ int main() {
   }
 
   // rows: each line one box by its key; a kept row that moved slides, and one
-  // whose text changed also blinks (C2). Keys here: the text before ":".
+  // whose text changed also blinks. Keys here: the text before ":".
   {
     auto s = session("rows");
     auto keys = [](const Text &v) {
@@ -294,7 +293,7 @@ int main() {
       world = world || (f.box.segment.text == u"world" && f.phase == Phase::Exit);
     assert(world);
   }
-  // typewriter (C4): the old text backspaces last letter first, one 45ms
+  // typewriter: the old text backspaces last letter first, one 45ms
   // keystroke each holding the caret, then the new types in, in order.
   {
     auto s = session("typewriter");
@@ -349,7 +348,7 @@ int main() {
       if (f.box.segment.text == u"i")
         assert(f.phase == Phase::Exit && f.blur < 1e-9);
   }
-  // C5/C10 (step 6). roll: the whole value one face, a new one each change,
+  // roll: the whole value one face, a new one each change,
   // turned on rotateX through perspective(12em) about an axis 0.6em behind.
   {
     auto s = session("roll");
@@ -419,7 +418,7 @@ int main() {
       if (f.phase == Phase::Enter)
         assert(f.dx < 0 && f.clipSides == 1);
   }
-  // C6 step 7, as upstream's own tests check them. What a box shows at `t`.
+  // Glyph substitution, as upstream's own tests check it. What a box shows at `t`.
   auto shown = [](const Session &s, double t) {
     Text out;
     for (auto &f : s.sample(t)) {
@@ -511,7 +510,7 @@ int main() {
         assert(f.rotateX < 0 && f.clipSides == 1 && std::abs(f.perspective - 320) < 1e-9);
     assert(shown(s, 500) == u"CUT");
   }
-  // neon (C8): new text flickers on in steps (off, 0.7, 0.1, 0.9, 0.9, 0.2,
+  // neon: new text flickers on in steps (off, 0.7, 0.1, 0.9, 0.9, 0.2,
   // on), its glow with it, over 1.6 of the morph, each tube (index mod 3)
   // 0.08 of the morph out of step; then plain text, no glow.
   {
@@ -554,7 +553,7 @@ int main() {
       assert(std::abs(f.opacity - .3) < 1e-9 && f.glowAlpha == 1);
     assert(s.sample(1201).empty());
   }
-  // glitch (C1 steps, C8, seeded RNG): a run of `cuts` hard cuts, each band,
+  // glitch (seeded RNG): a run of `cuts` hard cuts, each band,
   // shove and split held until the next (never eased), smaller each time,
   // then a clean last frame; the same seed draws the same glitch; at rest
   // the text is plain.
@@ -611,7 +610,7 @@ int main() {
              f.clipSides == 0 && f.split == 0);
     assert(rest[0].box.segment.text + rest[1].box.segment.text == u"no");
   }
-  // C8 colours: CSS hex (3, 4, 6 or 8 digits), from the plugin that moves
+  // Shadow colours: CSS hex (3, 4, 6 or 8 digits), from the plugin that moves
   // plain text; neon's default is the text's own (0).
   {
     auto look = composeNamed("glitch?colors=%23f00,%2300ff0080&cuts=3")->look;

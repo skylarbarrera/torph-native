@@ -1,14 +1,7 @@
 import UIKit
 internal import TorphCoreKit
 
-/// Testing: what a scripted view shows, box by box (tools/motion-compare/oracle.ts).
-///
-/// A renderer registers itself when a script holds its clock (`seek(-1 - t)`). `capture` returns
-/// JSON: the view's bounds in the window, the composited frame around it, and per box (a moving
-/// piece, or the whole text at rest) its identity, text, phase, opacity, frame and a frame drawn
-/// with every other box hidden. All in points; images are base64 PNGs at the screen's scale.
-/// Each box also lists its `glyphs` where they are drawn now: `{ text, x, y, w, h }`, every
-/// character's typographic box, from the same origin as `frame` (the testbench's geometry checks).
+/// Testing only: see DEVELOPMENT.md.
 @MainActor
 public enum TorphScriptProbe {
   private final class Weak {
@@ -56,9 +49,7 @@ public enum TorphScriptProbe {
     return out
   }
 
-  /// As `capture`, served with every request made in the same main-thread turn (a batch of
-  /// scripted views on screen, oracle.ts `--batch`): one drawing of the window per round, each
-  /// view's rect cropped from it, and box i of every view isolated in the same round.
+  /// Testing only: batched `capture`; see DEVELOPMENT.md.
   public static func capture(view: UIView, padding: CGFloat, done: @escaping (String?) -> Void) {
     pending.append(Request(view: view, padding: padding, done: done))
     guard pending.count == 1 else { return }

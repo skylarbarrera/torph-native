@@ -14,14 +14,7 @@ import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.lang.ref.WeakReference
 
-/**
- * Testing: what a scripted view shows, box by box (tools/motion-compare/oracle.ts).
- *
- * A renderer registers itself when a script holds its clock (`seek(-1 - t)`). [capture] answers
- * JSON: the view's bounds in the window, the composited frame around it, and per box (a moving
- * piece, or the whole text at rest) its identity, text, phase, opacity, frame and a frame drawn
- * with every other box hidden. Lengths in dp; images are base64 PNGs at the screen's density.
- */
+/** Testing: captures a scripted view box by box as JSON with base64 PNGs (dp lengths). */
 object TorphScriptProbe {
   private val renderers = ArrayList<WeakReference<TorphEngineRenderer>>()
 
@@ -39,7 +32,7 @@ object TorphScriptProbe {
     return false
   }
 
-  /** Two frames on: the views' visibility drawn. */
+  /** Waits two frames so visibility changes are drawn. */
   private fun afterFrames(n: Int, then: () -> Unit) {
     if (n == 0) return then()
     Choreographer.getInstance().postFrameCallback { afterFrames(n - 1, then) }
@@ -48,13 +41,7 @@ object TorphScriptProbe {
   private class Request(val view: View, val window: Window, val paddingPx: Int, val done: (String?) -> Unit)
   private val pending = ArrayList<Request>()
 
-  /**
-   * The scripted renderer drawing in [view], [paddingPx] around it; null if there is none. Main
-   * thread. Requests made in the same frame (a batch of scripted views on screen, oracle.ts
-   * `--batch`) are served together: one copy of the window per round, each view's rect cropped
-   * from it, and box i of every view isolated in the same round. One request alone is served as
-   * before: the same frames and copies.
-   */
+  /** Main thread. Requests in the same frame share one window copy per round; null if not scripted. */
   fun capture(view: View, window: Window, paddingPx: Int, done: (String?) -> Unit) {
     pending += Request(view, window, paddingPx, done)
     if (pending.size > 1) return
@@ -101,8 +88,7 @@ object TorphScriptProbe {
       val drawn = (0 until host.childCount).map { host.getChildAt(it) }.filter { it.visibility == View.VISIBLE }
       val pieces = renderer.scriptPieces().sortedBy { it.first }
       // Per box: id, text, phase, opacity and its view; at rest, the whole text.
-      // A box's glyphs (each character's typographic box where it is drawn now), from the same
-      // origin as its frame: `in`'s px, its location in the window less the capture rect's corner.
+      // Each character's box, in the same origin as the box's frame.
       fun glyphs(list: List<Pair<String, android.graphics.RectF>>, inView: View): JSONArray {
         val loc = IntArray(2)
         inView.getLocationInWindow(loc)

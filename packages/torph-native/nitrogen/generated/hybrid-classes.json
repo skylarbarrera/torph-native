@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "classes": {
+    "TorphNative": {
+      "android": {
+        "implementation": {
+          "className": "HybridTorphNative"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridTorphNative"
+        },
+        "language": "swift"
+      }
+    },
+    "TorphSegmenter": {
+      "android": {
+        "implementation": {
+          "className": "HybridTorphSegmenter"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridTorphSegmenter"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

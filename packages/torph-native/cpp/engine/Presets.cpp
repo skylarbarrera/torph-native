@@ -72,7 +72,7 @@ double Preset::maxBlur(double fontSize) const {
           reach(t.from);
           reach(t.to);
         }
-  // C1: keyframe effects' blur (smoke), hooks and their C2 branches.
+  // Keyframe effects' blur (smoke), in hooks and their `changed` branches.
   for (auto &[name, k] : kinds)
     for (auto *hook : {&k.enter, &k.persist, &k.exit})
       for (auto *h : {hook, hook->changed.get()})
@@ -97,7 +97,7 @@ Preset classicPreset() {
 Preset blurPreset(BlurOptions o) {
   Preset p = classicPreset();
   p.name = "blur";
-  // Critically damped: letters overshooting their place drew a visible snap.
+  // Critically damped, so letters don't overshoot and snap back.
   p.spring = SpringParams{265, 32.6, 1, .001};
   p.letters = true;
   p.maxShift = 3;
@@ -207,10 +207,8 @@ Preset odometerPreset(int trend, bool exitUp) {
 }
 
 Curve criticallyDamped(double ms) {
-  // AnimationTimingFunction.spring(dampingRatio: 1) over a duration D, as the
-  // The host app times its counting label (OmegaSolver.criticalDampingSolve): ω·D
-  // = w where (1 + w)·e^-w = 0.001, and progress 1 − (1 + ωt)·e^-ωt. With no
-  // initial velocity w doesn't depend on D (clamped to 10ms–10s).
+  // Critically damped spring over duration D: ω·D = w where (1 + w)·e^-w = 0.001,
+  // progress 1 − (1 + ωt)·e^-ωt. With no initial velocity w doesn't depend on D.
   (void)ms;
   double w = 10;
   for (int i = 0; i < 50; ++i) {
@@ -234,21 +232,19 @@ Preset counterPreset(int mode) {
   p.prefixFadeWithFill = false;
   p.pointNudge = true;
   p.runs = false;
-  // Every value (alpha, position, wheel) on one 350ms critically damped spring.
-  // .none: the value swaps, the size snaps (the app's rapid scrub).
+  // Alpha, position and wheel share one 350ms critically damped spring.
+  // Mode 3 (none): the value swaps and the size snaps.
   p.ease = std::pair<double, Curve>{mode == 3 ? 0. : 350., criticallyDamped(350)};
-  // A character arrives fading in where it lands (or out from behind the
-  // prefix: Session's origins), leaves fading where it was, and slides where
-  // the layout moves it.
+  // Characters fade in where they land (or from behind the prefix; see
+  // Session's origins), fade out in place, and slide when the layout moves.
   KindSpec text;
   text.enter.flipX = text.enter.flipY = false;
   text.enter.tweens = {{Channel::Opacity, px(0), px(1), 1, 0, false, {}}};
   text.exit.flipX = text.exit.flipY = false;
   text.exit.tweens = {{Channel::Opacity, {}, px(0), 1, 0, false, {}}};
   KindSpec w = text;
-  // .shift swaps a changed digit; .roll turns it straight to the new one (an
-  // arriving one from 0); .rollFollowingValueDirection turns it the way the
-  // value went, wrapping, and an arriving one just fades in.
+  // Mode 0 rolls straight to the new digit (an arriving one from 0); mode 1
+  // rolls the way the value went, wrapping, and arriving digits just fade in.
   w.wheel = mode != 2;
   w.wheelSpacing = .66;
   w.wheelByDigit = mode == 0;
@@ -286,7 +282,7 @@ Preset maskPreset(MaskOptions o) {
   auto overshoot = *parseEasing("cubic-bezier(0.34, 1.56, 0.64, 1)");
   k.enter.tweens = {{slide, beyond(in), px(0), 1, o.clear, true,
                      o.bounce ? overshoot : Curve{}}};
-  // C5: tipped back on the edge nearest its place (upstream outside()):
+  // Tipped back on the edge nearest its place (upstream outside()):
   // rotateX(−sign·tilt) below or above, rotateY(sign·tilt) sideways.
   Channel tip = sideways ? Channel::RotateY : Channel::RotateX;
   auto tipped = [&](double sign) { return px(sideways ? sign * o.tilt : -sign * o.tilt); };
@@ -302,7 +298,7 @@ Preset maskPreset(MaskOptions o) {
     k.enter.tweens.push_back({tip, tipped(in), px(0), 1, o.clear, true, o.bounce ? overshoot : Curve{}});
     k.enter.lens = lens(in);
   }
-  // C10: sideways, the box's own edges are the mask too, while the text
+  // Sideways, the box's own edges are the mask too, while the text
   // comes in (the morph and its head start; upstream's clip-path inset(0)).
   auto step = [](double p) { return p >= 1 ? 1. : 0.; };
   if (sideways)

@@ -37,7 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSArray<TorphMarkRun *> *runs;
 /// What shapes the text, and what only paints it.
 @property (nonatomic, readonly, copy) NSString *metricKey, *paintKey;
-/// counter's nudged points (UTF-16 indices), when the look asks for them.
+/// The counting label's nudged points (UTF-16 indices), when the look asks for them.
 @property (nonatomic, readonly) NSArray<NSNumber *> *pointNudges;
 @end
 

@@ -1,4 +1,4 @@
-// C7 value tweens, ported from lochie/torph c4c2359 plugins/countup and
+// Value tweens, ported from lochie/torph c4c2359 plugins/countup and
 // lib/text-morph/index.ts play() (MIT).
 #include "Tween.hpp"
 #include <cstdio>

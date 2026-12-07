@@ -22,20 +22,20 @@ final class TorphReactStyler: TorphTextStyler {
 final class TorphReactSizing: TorphExternalSizing {
   static let shared = TorphReactSizing()
 
-  func target(for view: TorphTextView) -> CGSize? {
+  func target(for view: TextMorphView) -> CGSize? {
     let size = TorphContainerClock.target(for: view)
     return size.width.isNaN ? nil : size
   }
 
-  func tick(_ view: TorphTextView, startMs: Double, nowMs: Double) {
+  func tick(_ view: TextMorphView, startMs: Double, nowMs: Double) {
     TorphContainerClock.tick(view, startMs: startMs, nowMs: nowMs)
   }
 
-  func active(_ view: TorphTextView, nowMs: Double) -> Bool {
+  func active(_ view: TextMorphView, nowMs: Double) -> Bool {
     TorphContainerClock.active(for: view, nowMs: nowMs)
   }
 
-  func forget(_ view: TorphTextView) {
+  func forget(_ view: TextMorphView) {
     TorphContainerClock.forget(view)
   }
 }
@@ -43,10 +43,10 @@ final class TorphReactSizing: TorphExternalSizing {
 /// The core view, owned on the main actor (a final main-actor class is safe to hand around).
 @MainActor
 final class TorphViewBox {
-  let view: TorphTextView
+  let view: TextMorphView
 
   init() {
-    view = TorphTextView(frame: .zero)
+    view = TextMorphView(frame: .zero)
     view.styler = TorphReactStyler.shared
     view.externalSizing = TorphReactSizing.shared
   }
@@ -117,7 +117,7 @@ final class HybridTorphNative: HybridTorphNativeSpec {
       // rows' keys travel with the change (a worklet computed them on the UI runtime).
       box.view.rowKeys = keys
       box.view.maskSide = side
-      box.view.setText(text, cursor: cursor)
+      box.view.setText(text, cursorIndex: cursor)
     }
     nativeText = (base, text, cursor, keys, side)
     // A worklet calls on the UI (main) thread: show it in this frame.
@@ -140,9 +140,8 @@ final class HybridTorphNative: HybridTorphNativeSpec {
     DispatchQueue.main.async {
       DispatchQueue.main.async {
         MainActor.assumeIsolated {
-          // Testing: snapshot(-1 - p) is a scripted view's capture, box by box, as JSON (TorphScriptProbe).
+          // Testing only: see DEVELOPMENT.md.
           if padding < 0 {
-            // Served with every other scripted view asked for in the same turn (oracle.ts --batch).
             TorphScriptProbe.capture(view: box.view, padding: -1 - padding) { json in
               if let json {
                 promise.resolve(result: json)
@@ -187,8 +186,8 @@ final class HybridTorphNative: HybridTorphNativeSpec {
     }
     // JS read them from Intl: the shadow node measures with the same ones.
     let symbols = TorphNumberSymbols(decimal: numberSymbols.decimal, group: numberSymbols.group)
-    let options = TorphMorphOptions(
-      preset: preset, durationMs: duration.isNaN ? nil : duration, ease: ease, locale: locale, disabled: disabled,
+    let options = TextMorphOptions(
+      preset: preset, duration: duration.isNaN ? nil : duration, ease: ease, locale: locale, disabled: disabled,
       respectReducedMotion: respectReducedMotion, debug: debug)
     let start = onAnimationStart, complete = onAnimationComplete, cancel = onAnimationCancel
     // The prop is what shows, unless native code set text since and the prop hasn't changed.
@@ -208,7 +207,7 @@ final class HybridTorphNative: HybridTorphNativeSpec {
       morph.onAnimationCancel = { cancel.callAndForget(()) }
       morph.rowKeys = keys
       morph.maskSide = side
-      morph.update(text: text, cursor: cursor, style: style, options: options, markStyles: marks,
+      morph.update(text: text, cursorIndex: cursor, style: style, options: options, markStyles: marks,
                    numberSymbols: symbols)
     }
   }

@@ -1,7 +1,7 @@
 {
   "name": "react-native-torph-native",
   "version": "0.1.0",
-  "description": "Native text morphing for React Native",
+  "description": "torph's text morphing, rendered natively on iOS and Android",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -9,6 +9,11 @@
       "react-native-torph-native-source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
+    },
+    "./additions": {
+      "react-native-torph-native-source": "./src/additions.ts",
+      "types": "./lib/typescript/src/additions.d.ts",
+      "default": "./lib/module/additions.js"
     },
     "./nitrogen/generated/shared/json/*": "./nitrogen/generated/shared/json/*",
     "./package.json": "./package.json"
@@ -45,18 +50,17 @@
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "swiftui",
+    "jetpack-compose",
+    "text",
+    "animation",
+    "morph",
+    "torph"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://example.com/torph-native.git"
-  },
-  "author": "App (https://app.com)",
+  "author": "App",
+  "homepage": "https://torph.dev",
   "license": "MIT",
-  "bugs": {
-    "url": "https://example.com/torph-native/issues"
-  },
-  "homepage": "https://example.com/torph-native#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -73,7 +77,6 @@
     "react-native": "0.88.1",
     "react-native-builder-bob": "^0.44.1",
     "react-native-nitro-modules": "1.0.0-alpha.nightly.138.g43e09c161101",
-    "turbo": "^2.11.10",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
@@ -121,14 +124,6 @@
       "<rootDir>/example/node_modules",
       "<rootDir>/lib/"
     ]
-  },
-  "create-react-native-library": {
-    "type": "nitro-view",
-    "languages": "kotlin-swift",
-    "tools": [
-      "jest"
-    ],
-    "version": "0.64.0"
   },
   "imports": {
     "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"

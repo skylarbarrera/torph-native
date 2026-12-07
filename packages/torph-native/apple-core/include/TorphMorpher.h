@@ -35,39 +35,34 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSInteger rollFrom, rollDir, rollSteps;
 /// How far inside the slot's box it clips, in points.
 @property (nonatomic, readonly) CGFloat slotInset;
-/// counter: the wheel's gap between digits as a share of its font's cap height (negative:
-/// counting up, the next digit sits above); 0: one line per digit, next below, in the slot.
+/// odometer: the wheel's gap between digits as a share of the cap height (negative: the next digit
+/// sits above); 0: one line per digit.
 @property (nonatomic, readonly) CGFloat rollSpacing;
 /// typewriter's caret, 0–1: a bar 0.06em wide past the box's right edge, the box's height, in the
 /// text's colour at that alpha (and that share of its width).
 @property (nonatomic, readonly) CGFloat caret;
-/// C5's 3D turn (torph::Frame::rotateX…turnZ): degrees with CSS's sign, seen through `perspective`
-/// points (0: none) about (turnX, turnY) in the box's coordinates and turnZ toward the viewer.
+/// 3D turn: degrees with CSS's sign, seen through `perspective` points (0: none) about
+/// (turnX, turnY) in box coordinates and turnZ toward the viewer.
 @property (nonatomic, readonly) CGFloat rotateX, rotateY, perspective, turnX, turnY, turnZ;
-/// C10: 1 clips the box at its own four edges.
+/// 1 clips the box at its own four edges.
 @property (nonatomic, readonly) CGFloat clipSides;
-/// C6: 1 draws the box's substitute text (TorphMorpher substitutes), 0 its own.
+/// 1 draws the box's substitute text (see substitutes), 0 its own.
 @property (nonatomic, readonly) NSInteger glyph;
-/// C5: 1 when the box's back isn't drawn: skipped while cos(rotateX)·cos(rotateY) < 0.
+/// 1 hides the box's back: skipped while cos(rotateX)·cos(rotateY) < 0.
 @property (nonatomic, readonly) NSInteger backfaceHidden;
-/// C5 (torph::Frame::ma…mOriginY): a 2D linear transform, CSS matrix(ma, mb, mc, md, 0, 0), about
-/// (mOriginX, mOriginY) in the box's coordinates, applied first, inside everything else (smoke's
-/// skew, squash's uneven scale and lean). Identity is (1, 0, 0, 1).
+/// A 2D linear transform, CSS matrix(ma, mb, mc, md, 0, 0), about (mOriginX, mOriginY), applied
+/// inside everything else (smoke's skew, squash's scale and lean). Identity is (1, 0, 0, 1).
 @property (nonatomic, readonly) CGFloat ma, mb, mc, md, mOriginX, mOriginY;
-/// C8 neon: a halo under the glyphs, two blurred copies in TorphMorpher's glowColor at `glowAlpha`
-/// (times the box's opacity), blur radii `glow` and 4 × `glow` points (CSS text-shadow: σ = radius
-/// / 2). 0: none.
+/// neon: two blurred glyph copies in glowColor at `glowAlpha`, radii `glow` and 4 × `glow` points
+/// (CSS text-shadow: σ = radius / 2). 0: none.
 @property (nonatomic, readonly) CGFloat glow, glowAlpha;
-/// C8 glitch: two glyph copies under the glyphs in TorphMorpher's splitColors, `split` points right
-/// and left, clipped with the box. 0: none.
+/// glitch: two glyph copies in splitColors, `split` points right and left, clipped with the box. 0: none.
 @property (nonatomic, readonly) CGFloat split;
 /// 0 enter, 1 persist, 2 exit.
 @property (nonatomic, readonly) NSInteger phase;
-/// Testing (the bridge round trip): two torph::Frames with every field set by name to a distinct
-/// value, through the same initializer as sampleAtMs. Frame 1 is frame 0 + 100, its rollDir, bools
-/// and phase swapped; TorphBridgeTest.swift checks each property.
+/// Testing only: see DEVELOPMENT.md.
 + (NSArray<TorphMorphFrame *> *)debugFrames;
-/// The negative control: the same, written with turnX and turnY swapped.
+/// Testing only: as debugFrames, with turnX and turnY swapped.
 + (NSArray<TorphMorphFrame *> *)debugFramesNegative:(BOOL)negative;
 @end
 
@@ -79,8 +74,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setLocale:(NSLocale *)locale;
 /// "classic", "blur", "slot", "slot-down" or "wave". NO for an unknown name.
 - (BOOL)setPresetNamed:(NSString *)name;
-/// C7: the values `from` counts through to `to` under the plugin list `preset` (countup's tween),
-/// each `[value, atMs]`; empty when it doesn't tween (no countup, or not two different figures).
+/// The values `from` counts through to `to` under `preset` (countup), each `[value, atMs]`; empty if none.
 + (NSArray<NSArray *> *)tweenFrom:(NSString *)from to:(NSString *)to preset:(NSString *)preset;
 /// The whole view's offset at `nowMs` from root effects (stamp's shake), points.
 - (CGPoint)rootOffsetAtMs:(double)nowMs;
@@ -101,7 +95,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) double slotBottom;
 /// The paragraph runs right to left (upstream's dir="auto"): boxes ride the root's width.
 @property (nonatomic) BOOL rtl;
-/// The advance of a "0", and of a "0" in the fraction's style, in points (counter).
+/// The advance of a "0", and of a "0" in the fraction's style, in points (counting label).
 @property (nonatomic) double digitWidth;
 @property (nonatomic) double fractionDigitWidth;
 /// The colour the last change flashes (trend), or nil for none.
@@ -109,24 +103,22 @@ NS_ASSUME_NONNULL_BEGIN
 /// mask's `from` as a function: the side it picked for the next setText ("below", "above", "left",
 /// "right"); nil: the look's own.
 @property (nonatomic, copy, nullable) NSString *side;
-/// C6: each box's substitutes this change (reveal, lookalike, scramble, flap), by identifier; a
-/// frame's `glyph` k draws the k-th (1-based).
+/// Each box's substitutes this change (reveal, lookalike, scramble, flap), by identifier;
+/// a frame's `glyph` k draws the k-th (1-based).
 @property (nonatomic, readonly, copy) NSDictionary<NSString *, NSArray<NSString *> *> *substitutes;
-/// Testing: the oracle's script clock starts at `originMs` (scramble's 60 Hz frame grid from there,
-/// its RNG reseeded as mulberry32(1), as the page seeds Math.random).
+/// Testing only: see DEVELOPMENT.md.
 - (void)startScriptClockAt:(double)originMs;
 /// The glyphs the look's slots must clear: the slot padding is measured on their ink.
 @property (nonatomic, readonly, copy) NSString *slotInk;
-/// counter: fade everything after the figure's prefix in from its middle while they overlap
-/// (the composition's say: the look's, kept or dropped under a fill as the look says).
+/// Counting label: fade everything after the figure's prefix in from its middle while they overlap.
 @property (nonatomic, readonly) BOOL prefixFade;
 /// The fill decoration's colours (two or more: a gradient; one: solid); empty for none.
 @property (nonatomic, readonly) NSArray<UIColor *> *fillColors;
 /// The most blur the current look reaches, in px (0: it never blurs).
 @property (nonatomic, readonly) double maxBlurPx;
-/// C8 neon's glow colour, or nil for the text's own.
+/// neon's glow colour, or nil for the text's own.
 @property (nonatomic, readonly, nullable) UIColor *glowColor;
-/// C8 glitch's two split colours (the copy shifted right, then left), or empty for none.
+/// glitch's two split colours (right copy, then left), or empty for none.
 @property (nonatomic, readonly) NSArray<UIColor *> *splitColors;
 /// Matches `text` (already laid out in `layout`) against what is shown, measures and plans the morph at `nowMs`.
 /// The first call shows the text without motion.

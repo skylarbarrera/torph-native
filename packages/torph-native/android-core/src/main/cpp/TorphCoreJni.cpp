@@ -1,7 +1,5 @@
-// JNI bridge from the core's Kotlin (torph.core, no React Native) to the shared engine:
-// a Session per view, and a ContainerSize for a self-sizing one.
-// ICU (the NDK's stable libicu, API 31+) supplies the same word and grapheme
-// boundaries as upstream's Intl.Segmenter.
+// JNI bridge from torph.core to the shared engine: a Session per view, a ContainerSize per self-sizing one.
+// The NDK's libicu (API 31+) gives the same word and grapheme boundaries as upstream's Intl.Segmenter.
 #include "Session.hpp"
 #include "Container.hpp"
 #include "Motion.hpp"
@@ -143,13 +141,12 @@ JNIEXPORT jdouble JNICALL Java_torph_core_TorphEngine_nativeMaxBlur(JNIEnv *, jc
   return s.preset().maxBlur(s.motion.fontSize);
 }
 
-// The new value's segments: [id, text] pairs. With the time, a change from rest makes upstream's runs.
+// The new value's segments as [id, text] pairs.
 JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeSetText(JNIEnv *env, jclass,
                                                                                            jlong ptr, jstring text,
                                                                                            jdouble nowMs, jint cursor,
                                                                                            jobjectArray rowKeys) {
-  // cursor < 0: none. Otherwise the caret, for a single-number value (upstream cursorIndex).
-  // rowKeys: rows' key option, line by line (null: each line is its own key).
+  // cursor < 0: none (upstream cursorIndex). rowKeys null: each line is its own key.
   std::vector<Text> keys;
   if (rowKeys)
     for (jsize i = 0, n = env->GetArrayLength(rowKeys); i < n; ++i) {
@@ -167,8 +164,7 @@ JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeSetText(JNIEnv 
   return strings(env, out);
 }
 
-// C7: the values `from` counts through to `to` under the plugin list `preset` (countup's
-// tween), flattened [value, atMs, value, atMs, …] as strings; empty when it doesn't tween.
+// countup's tween from `from` to `to`, flattened [value, atMs, …] as strings; empty when it doesn't tween.
 JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeTween(JNIEnv *env, jclass, jstring from,
                                                                        jstring to, jstring preset) {
   std::vector<Text> out;
@@ -178,7 +174,7 @@ JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeTween(JNIEnv *e
     auto [time, steps] = *composed->look->countup;
     for (auto &f : torph::countupFrames(fromJava(env, from), fromJava(env, to), time, steps)) {
       out.push_back(f.value);
-      // Exactly the double: %.17g reads back as itself.
+      // %.17g round-trips the double exactly.
       char buf[32];
       std::snprintf(buf, sizeof buf, "%.17g", f.at);
       std::string at(buf);
@@ -285,11 +281,7 @@ JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeLayout(
   of(ptr).session->layout(std::move(boxes), nowMs, letters, joins);
 }
 
-// 43 floats per frame: x, y, w, h, opacity, scale, originX, originY, dx, dy, rotate, blur,
-// clipTop, clipBottom, slot, phase, feather, tint, roll, rollFrom, rollDir, rollSteps, slotInset,
-// rollSpacing, caret, rotateX, rotateY, perspective, turnX, turnY, turnZ, clipSides, glyph (0–32);
-// backfaceHidden (33, C5); ma, mb, mc, md, mOriginX, mOriginY (34–39, C5); glow, glowAlpha, split
-// (40–42, C8). Kotlin reads them by name: TorphFrame.kt. IDs follow from nativeFrameIds.
+// 43 floats per frame, in Frame field order; TorphFrame.kt names each offset. IDs come from nativeFrameIds.
 constexpr size_t kStride = 43;
 static jfloatArray packFrames(JNIEnv *env, const std::vector<torph::Frame> &frames) {
   std::vector<jfloat> out;
@@ -303,11 +295,9 @@ static jfloatArray packFrames(JNIEnv *env, const std::vector<torph::Frame> &fram
                      static_cast<double>(f.rollSteps), f.slotInset, f.rollSpacing, f.caret, f.rotateX,
                      f.rotateY, f.perspective, f.turnX, f.turnY, f.turnZ, f.clipSides,
                      static_cast<double>(f.glyph), static_cast<double>(f.backfaceHidden),
-                     // C5's 2D linear part about its origin (slots 34–39).
                      f.ma, f.mb, f.mc, f.md, f.mOriginX, f.mOriginY})
       out.push_back(static_cast<jfloat>(v));
     out.resize(at + kStride, 0.f);
-    // C8 (neon, glitch).
     out[at + 40] = static_cast<jfloat>(f.glow);
     out[at + 41] = static_cast<jfloat>(f.glowAlpha);
     out[at + 42] = static_cast<jfloat>(f.split);
@@ -324,13 +314,11 @@ JNIEXPORT jfloatArray JNICALL Java_torph_core_TorphEngine_nativeSample(JNIEnv *e
   return packFrames(env, h.frames);
 }
 
-// Testing (TorphFrame.roundTrip): every field of two Frames set by name to a distinct value; frame
-// 1 is frame 0 + 100, its rollDir, bools and phase swapped. The Kotlin side checks each by name.
+// Testing: two frames with distinct values in every field, for TorphFrame.roundTrip.
 static std::vector<torph::Frame> debugFrames(bool negative = false) {
   std::vector<torph::Frame> out;
   for (int k = 0; k < 2; k++) {
-    // The negative control writes every field of each frame from the other one (and swaps turnX
-    // and turnY): every field read back must then fail.
+    // The negative control writes each frame from the other and swaps turnX/turnY.
     int v = negative ? 1 - k : k;
     double d = v * 100.;
     torph::Frame f{};
@@ -396,7 +384,7 @@ JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeDebugFrameIds(J
   return strings(env, ids);
 }
 
-// C6: each box's substitutes this change, flat: id, count, text…, id, count, text…
+// Each box's substitute texts for this change, flat: id, count, text…
 JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeSubstitutes(JNIEnv *env, jclass, jlong ptr) {
   std::vector<Text> flat;
   for (auto &[id, texts] : of(ptr).session->substitutes()) {
@@ -409,8 +397,7 @@ JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeSubstitutes(JNI
   return strings(env, flat);
 }
 
-// The oracle's script clock starts: scramble's frame grid from `origin` (60 Hz) and its RNG
-// reseeded (mulberry32(1), as the page seeds Math.random).
+// Testing: starts the script clock at `origin` and reseeds scramble's RNG (mulberry32(1)).
 JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeScriptClock(JNIEnv *, jclass, jlong ptr, jdouble origin) {
   auto &s = *of(ptr).session;
   s.motion.frameOrigin = origin;
@@ -419,18 +406,17 @@ JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeScriptClock(JNIEnv *, j
   s.seed(1);
 }
 
-// Device px per CSS px (the density): a plugin option given in CSS px (squash's hop) is scaled by it.
+// Device px per CSS px, for plugin options given in CSS px.
 JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeSetCssPx(JNIEnv *, jclass, jlong ptr, jdouble px) {
   of(ptr).session->motion.cssPx = px;
 }
 
-// Whether a leaving slot box (or one a transform list scales) starts from whole CSS px, as upstream
-// places it, or from where the paragraph drew it (false: no jump at the change from rest).
+// Whether leaving slot boxes start from whole CSS px as upstream, or from where they were drawn.
 JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeSetWholePixelExits(JNIEnv *, jclass, jlong ptr, jboolean on) {
   of(ptr).session->motion.wholePixelExits = on;
 }
 
-// mask's `from` as a function: the side it picked for the next change ("" none).
+// Side picked by mask's `from` function for the next change ("" none).
 JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeSetSide(JNIEnv *env, jclass, jlong ptr, jstring side) {
   const char *c = env->GetStringUTFChars(side, nullptr);
   of(ptr).session->setSide(c ? std::string(c) : std::string());
@@ -454,8 +440,7 @@ JNIEXPORT jboolean JNICALL Java_torph_core_TorphEngine_nativeActive(JNIEnv *, jc
 
 
 extern "C" {
-// counter: the renderer fades what follows the figure's prefix while they overlap (the
-// composition's say: kept or dropped under a fill as the look says).
+// counter: fade what follows the figure's prefix while they overlap.
 JNIEXPORT jboolean JNICALL Java_torph_core_TorphEngine_nativePrefixFade(JNIEnv *, jclass, jlong ptr) {
   return of(ptr).session->composition().prefixFade() ? JNI_TRUE : JNI_FALSE;
 }
@@ -472,10 +457,8 @@ JNIEXPORT jintArray JNICALL Java_torph_core_TorphEngine_nativeFill(JNIEnv *env, 
   return out;
 }
 
-// The engine's markers and run resolver (Marks.hpp) for one value. Styles: per name, its family
-// ("" unset), [size, weight, letterSpacing] (NaN unset) and colour (when hasColor). Returns
-// { int[] runs (start, end, hasColor, colour)…, double[] (size, weight, spacing)…, String[]
-// families (null unset), metricKey, paintKey, int[] point nudges }.
+// Marks for one value (Marks.hpp). Returns { int[] runs (start, end, hasColor, colour)…,
+// double[] (size, weight, spacing)…, String[] families, metricKey, paintKey, int[] point nudges }.
 JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeMarks(
     JNIEnv *env, jclass, jstring text, jstring preset, jstring decimal, jstring group, jobjectArray names,
     jobjectArray families, jdoubleArray numbers, jintArray colors, jbooleanArray hasColors, jdouble baseSize,
@@ -575,7 +558,7 @@ JNIEXPORT jobjectArray JNICALL Java_torph_core_TorphEngine_nativeMarks(
   return out;
 }
 
-// The glyphs every slot of the look must clear (Preset::slotInk): what the slot padding is measured on.
+// Glyphs the look's slot padding is measured on (Preset::slotInk).
 JNIEXPORT jstring JNICALL Java_torph_core_TorphEngine_nativeSlotInk(JNIEnv *env, jclass, jlong ptr) {
   return toJava(env, of(ptr).session->preset().slotInk());
 }
@@ -583,8 +566,7 @@ JNIEXPORT jstring JNICALL Java_torph_core_TorphEngine_nativeSlotInk(JNIEnv *env,
 JNIEXPORT jint JNICALL Java_torph_core_TorphEngine_nativeTint(JNIEnv *, jclass, jlong ptr) {
   return static_cast<jint>(of(ptr).session->tint());
 }
-// C8, the look's shadow colours, ARGB: neon's glow (0: the text's own), then glitch's split pair
-// (right, left) when it has one.
+// Shadow colours, ARGB: neon's glow (0 = text colour), then glitch's split pair (right, left) if any.
 JNIEXPORT jintArray JNICALL Java_torph_core_TorphEngine_nativeShadowColors(JNIEnv *env, jclass, jlong ptr) {
   auto &p = of(ptr).session->preset();
   std::vector<jint> v{static_cast<jint>(p.glowColor)};
@@ -613,7 +595,7 @@ JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeSizeBegin(JNIEnv *env, 
                                                                   jdouble height, jstring valueKey, jdouble durationMs,
                                                                   jstring ease, jstring preset, jdouble startMs,
                                                                   jboolean animate) {
-  // The morph's own timing, read as the React Native shadow node reads it.
+  // Same timing rules as the React Native shadow node.
   TransitionOptions timing;
   if (!std::isnan(durationMs))
     timing.durationMs = durationMs;
@@ -651,9 +633,8 @@ JNIEXPORT jboolean JNICALL Java_torph_core_TorphEngine_nativeSizeActive(JNIEnv *
   return reinterpret_cast<ContainerSize *>(ptr)->active(nowMs) ? JNI_TRUE : JNI_FALSE;
 }
 
-// ── TorphSegmenter: the engine's own segmentText / diffSegments / segmentNumber (the testbench) ──
-// One Engine per segmenter, so its ID counter carries from call to call. Segments cross as flat
-// UTF-16 strings (IDs hold NULs): id, text, kind for each.
+// ── TorphSegmenter: segmentText / diffSegments / segmentNumber ──
+// One Engine per segmenter so IDs stay unique. Segments cross as flat UTF-16 strings (IDs hold NULs).
 
 JNIEXPORT jlong JNICALL Java_torph_core_TorphSegmenter_nativeCreate(JNIEnv *, jclass) {
   return reinterpret_cast<jlong>(new Engine(Platform{}));

@@ -54,7 +54,7 @@ static std::string utf8(const Text &t) {
   return s;
 }
 
-// ---- Every look's preset, as the old composition built it ----------------
+// ---- Every look's preset, against the legacy composition -----------------
 static std::string curve(const Curve &c) {
   if (!c)
     return "-";
@@ -99,23 +99,11 @@ static std::string fingerprint(const Preset &p, const std::set<Text> &only = {})
     o << "\n whenDown {" << fingerprint(*p.whenDown, only) << "}";
   return o.str();
 }
-// Lists whose resolution changed with the composition model, as upstream
-// resolves them (index.ts:1614-1625 with kindOwners, plugin.ts:204):
-//   - A look that restyles text by an override (blur, slot, slot-down, wave,
-//     mask, counter) after one that only spreads classic (classic,
-//     trend, odometer): [classic, wave], [trend, wave], [odometer, blur],
-//     [classic, counter]… The old composition let the first look move
-//     everything; upstream's override in the later look wins, since the
-//     earlier one has no override and doesn't own "text" (the last spreader
-//     does). Its options combine as upstream's too: letters if any, the
-//     smallest maxShift, the first ease.
-//   - counter now spreads classic, as upstream's looks do: it carries
-//     classic's digit and symbol slot kinds, never emitted (its wheels claim
-//     figures first), so the kinds it does emit resolve as before (compared
-//     below on those kinds alone). Its slot ink is now the digits', the same
-//     glyphs the renderers fall back to when a look has none.
-// None of these lists is used by the example app, its probes or
-// tools/motion-compare. Every other list below resolves exactly as before.
+// Every list below resolves as legacy::composeNamed did. Left out are lists that
+// resolve as upstream does instead (index.ts:1614-1625, plugin.ts:204): an override
+// look after one that only spreads classic, e.g. [classic, wave], where the later
+// override wins. counter spreads classic's digit/symbol kinds but never emits
+// them, so it is compared on the kinds it emits.
 static void legacyLooks() {
   for (const char *spec :
        {"classic", "blur", "blur?amount=0.2em", "blur?amount=0.1em&rise=0.5em&stagger=0.2", "slot",

@@ -22,8 +22,8 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-The morph engine and its looks (the timing, the plugins and how they draw) are a
-port of torph (https://github.com/lochie/torph), released under this license:
+The morph engine and its plugins are a port of torph (https://github.com/lochie/torph),
+released under this license:
 
 MIT License
 

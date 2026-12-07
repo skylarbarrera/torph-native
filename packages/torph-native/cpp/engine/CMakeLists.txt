@@ -27,11 +27,11 @@ if(TORPH_ENGINE_TESTS)
   add_executable(torph_session_tests tests/session.cpp)
   target_link_libraries(torph_session_tests PRIVATE torph_engine)
   target_compile_options(torph_session_tests PRIVATE -Wall -Wextra -Werror -pedantic -UNDEBUG)
-  # tools/motion-compare: replays one change and prints every pose (not a test).
+  # Replays one change and prints every pose (not a test).
   add_executable(torph_compare_driver tests/compare-driver.cpp)
   target_link_libraries(torph_compare_driver PRIVATE torph_engine)
   target_compile_options(torph_compare_driver PRIVATE -Wall -Wextra -Werror -pedantic)
-  # tools/motion-compare/goldens: replays a recorded fixture case (not a test).
+  # Replays a recorded upstream case for tools/motion-compare/goldens (not a test).
   add_executable(torph_goldens_driver tests/goldens-driver.cpp)
   target_link_libraries(torph_goldens_driver PRIVATE torph_engine)
   target_compile_options(torph_goldens_driver PRIVATE -Wall -Wextra -Werror -pedantic)

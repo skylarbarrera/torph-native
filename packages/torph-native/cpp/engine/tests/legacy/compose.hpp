@@ -1,5 +1,5 @@
-// The plugin-list composition as it was before the composition model (step 0),
-// kept verbatim as the reference the new model must reproduce for every look.
+// The plugin-list composition from before the composition model, kept verbatim
+// as the reference the current model must reproduce for every look.
 #pragma once
 #include "Session.hpp"
 #include <cmath>
@@ -95,8 +95,8 @@ std::vector<uint32_t> fillColors(const std::string &member) {
 } // namespace
 
 std::optional<Composition> composeNamed(const std::string &spec) {
-  // Markers and fill are taken out of the list; what remains (looks and trend)
-  // composes exactly as before, so they never change what moves the text.
+  // Markers and fill are taken out of the list before the looks and trend
+  // compose, so they never change what moves the text.
   Composition c;
   std::string looks;
   bool trend = false;
@@ -121,7 +121,7 @@ std::optional<Composition> composeNamed(const std::string &spec) {
     at = bar + 1;
   }
   c.trend = trend;
-  // Under a fill, trend's flash isn't drawn (they don't compose yet): its
+  // Under a fill, trend's flash isn't drawn (they don't compose): its
   // members leave the list (a lone trend still moves as classic).
   for (auto &m : kept) {
     bool isTrend = m.substr(0, m.find('?')) == "trend";
@@ -211,8 +211,7 @@ std::shared_ptr<const Preset> lookNamed(const std::string &spec) {
     return look;
   }
   if (name == "counter") {
-    // A host app's counting label; mode: roll (its default), direction
-    // (rollFollowingValueDirection) or shift.
+    // mode: roll (the default), direction (rollFollowingValueDirection) or shift.
     auto m = get("mode");
     int mode = m && *m == "direction" ? 1 : m && *m == "shift" ? 2 : m && *m == "none" ? 3 : 0;
     return std::make_shared<const Preset>(counterPreset(mode));

@@ -1,8 +1,7 @@
-// torph's plugins, as the native engine has them: the same factories and option names
-// (torph/plugins/blur, slot, wave, mask, trend, odometer, inflate, caseless, ripple, words,
-// tokens, neon…), composed in a list exactly as upstream
-// composes them. Two roles torph-native adds sit beside them and never change what moves the text:
-// `fill()`, a decoration, and `figure()`, a marker that names ranges for `markStyles`.
+// torph's plugins with upstream's factory and option names (torph/plugins/*), composed in a list as
+// upstream does. Each is a description the native engine runs, not torph's hooks object.
+// Native additions (exported from `react-native-torph-native/additions`, not the main entry):
+// `figure()`, `fill()` and `counter()`, at the end of this file.
 
 export type TorphPlugin =
   | { name: 'classic' }
@@ -63,11 +62,7 @@ export type MaskOptions = {
   cascade?: 'word' | 'line';
   /** A mask per letter, not per word. */
   letters?: boolean;
-  /**
-   * Where new text comes in from. "auto" follows the figure: below as it rises, above as it falls. A
-   * function picks per change: on JS for the `children` prop, and on the UI runtime for a shared
-   * `value`, where it must be a worklet. Only its result reaches the native view, with the change.
-   */
+  /** Where new text comes from; "auto" follows the figure's direction. A function must be a worklet with a shared `value`. */
   from?: MaskSide | 'auto' | ((change: { from: string; to: string }) => MaskSide);
   /** How far text tips back as it goes behind its line, in degrees; 0 slides flat. */
   tilt?: number;
@@ -84,18 +79,19 @@ export type TrendOptions = {
   down?: string;
 };
 
+/** Which way every wheel of a figure turns: with its value, or always one way. */
+export type Trend = 'auto' | 'up' | 'down';
+
 export type OdometerOptions = {
   /** "auto" turns with the value; or always "up" or "down". */
-  trend?: 'auto' | 'up' | 'down';
+  trend?: Trend;
 };
 
+/** Native addition. */
 export type CounterOptions = {
   /**
-   * How a changed digit moves, as an app's counting label does it. "roll" (its default):
-   * straight from the old digit to the new, through the digits between, a new place turning up
-   * from 0. "direction": the way the whole value went, wrapping (9 to 0 going up). "shift": the
-   * digit swaps; only places move. "none": the whole value swaps with no motion (the app's
-   * rapid chart scrub).
+   * How a changed digit moves: "roll" (default) through the digits between; "direction" the way the
+   * value went, wrapping; "shift" swaps digits, only places move; "none" swaps with no motion.
    */
   mode?: 'roll' | 'direction' | 'shift' | 'none';
 };
@@ -113,11 +109,7 @@ export type RippleOptions = {
 };
 
 export type RowsOptions = {
-  /**
-   * What identifies a line between values; the whole line by default. Called with each line of
-   * every new value: on JS for the `children` prop, and on the UI runtime for a shared `value`,
-   * where it must be a worklet. Only its results reach the native view, with the change.
-   */
+  /** Identifies a line between values (default: the whole line). Must be a worklet with a shared `value`. */
   key?: (line: string) => string;
 };
 
@@ -155,7 +147,7 @@ export type NeonOptions = {
   color?: string;
 };
 
-
+/** Native addition. */
 export type FillOptions = {
   /** Fills the text left to right with these colours ('#rrggbb'); one colour fills it solid. */
   colors: readonly string[];
@@ -170,7 +162,7 @@ export const slot = (options: SlotOptions = {}): TorphPlugin => ({ name: 'slot',
 /** Letter by letter, text drops in with a bounce and falls away under its own weight. */
 export const wave = (options: WaveOptions = {}): TorphPlugin => ({ name: 'wave', options });
 
-/** What arrives comes into place from behind its line (below, above or from either side), and what leaves goes out of it. */
+/** Text enters and leaves from behind its line. */
 export const mask = (options: MaskOptions = {}): TorphPlugin => ({ name: 'mask', options });
 
 export type RollOptions = {
@@ -228,10 +220,7 @@ export const caseless = (): TorphPlugin => ({ name: 'caseless' });
 /** New letters pop in outward from where the text changed, like a stone dropped in water. */
 export const ripple = (options: RippleOptions = {}): TorphPlugin => ({ name: 'ripple', options });
 
-/**
- * Identifiers and paths change at their joins: getUserName → getUserEmail keeps getUser. No
- * motion of its own: it moves by the other plugins in the list (or the engine's own).
- */
+/** Identifiers change at their joins (getUserName → getUserEmail keeps getUser). No motion of its own. */
 export const tokens = (): TorphPlugin => ({ name: 'tokens' });
 
 /** Each line is one box, known by its key, so a reordered list slides every row to its new place. */
@@ -249,61 +238,40 @@ export const typewriter = (options: TypewriterOptions = {}): TorphPlugin => ({ n
 /** Leaving text curls up and away like smoke, a letter at a time; new text condenses out of the haze. */
 export const smoke = (options: SmokeOptions = {}): TorphPlugin => ({ name: 'smoke', options });
 
-/**
- * Like a cartoon: letters hop to new places, crouching, stretching and landing with a splat; new
- * ones drop in and bounce, old ones pop away.
- */
+/** Cartoon squash and stretch: letters hop to new places, new ones bounce in, old ones pop away. */
 export const squash = (options: SquashOptions = {}): TorphPlugin => ({ name: 'squash', options });
 /** New text flickers on like a neon tube warming up, glowing as it does; leaving text buzzes off. */
 export const neon = (options: NeonOptions = {}): TorphPlugin => ({ name: 'neon', options });
 
-// glitch is cut (step 8): its device oracle didn't pass after one optimisation pass (see tools/motion-compare/README.md); the engine keeps glitchSpec, goldens-tested, with no public surface.
-
 /** Figures count like a car's odometer: each place turns through every digit between. */
 export const odometer = (options: OdometerOptions = {}): TorphPlugin => ({ name: 'odometer', options });
 
-/**
- * A host app's counting label (iOS (a reference counting label): digits on cap-height wheels seen
- * through a fading window, new places out from behind the currency sign, one 350ms critically
- * damped spring. Not upstream torph: the app's own look.
- */
-export const counter = (options: CounterOptions = {}): TorphPlugin => ({ name: 'counter', options });
-
-/**
- * A changed word swaps whole, instead of morphing the letters it shares. No motion of its own: it
- * moves by the other plugins in the list (or the engine's own fade).
- */
+/** A changed word swaps whole instead of morphing shared letters. No motion of its own. */
 export const words = (): TorphPlugin => ({ name: 'words' });
 
-/**
- * A marker: names each figure's parts for `markStyles`, in the locale's separators:
- * 'figure.prefix', 'figure.whole', 'figure.group', 'figure.point', 'figure.fraction', 'figure.suffix'.
- */
+// ---- Native additions: not in torph (see README "Native additions") ----
+
+/** App: an odometer for counting labels, digits on wheels behind a fading window, one 350ms spring. */
+export const counter = (options: CounterOptions = {}): TorphPlugin => ({ name: 'counter', options });
+
+/** A marker: names a figure's parts for `markStyles`: figure.prefix, .whole, .group, .point, .fraction, .suffix. */
 export const figure = (): TorphPlugin => ({ name: 'figure' });
 
-/**
- * A decoration: fills the text with a gradient across its lines, replacing its colour (trend's
- * flash isn't drawn under it).
- */
+/** App: fills the text with a gradient, replacing its colour. */
 export const fill = (options: FillOptions): TorphPlugin => ({ name: 'fill', options });
 
 /**
- * The engine's preset string for a plugin list: each plugin with its options as a query, joined by
- * "|". Values are percent-encoded (so "&", "|", "=", "?", "%" and "," survive); a list is its
- * encoded items joined by ",". Composed as upstream: a look's text override (blur, slot, wave,
- * mask, counter) wins unless an earlier plugin handles that phase, so `[classic(), wave()]`
- * moves text by wave; trend adds its flash.
+ * The engine's preset string: plugins joined by "|", each with percent-encoded options as a query;
+ * list values are joined by ",".
  */
 export function presetOf(plugins: readonly TorphPlugin[] | undefined): string {
   if (!plugins?.length) return 'classic';
-  // Every plugin in order, classic included: the engine composes them as upstream does.
   return plugins
     .map((plugin) => {
       const options: Record<string, unknown> = ('options' in plugin && plugin.options) || {};
       const query = Object.entries(options)
         .filter(([, v]) => v !== undefined)
-        // A function option (mask's `from`) is never serialised: the engine is told "fn" and gets
-        // each change's result with the change.
+        // Function options are sent as "fn"; their result arrives with each change.
         .map(([k, v]) => [k, typeof v === 'function' ? 'fn' : v] as const)
         .map(([k, v]) => {
           const value = Array.isArray(v) ? v.map((item) => encodeURIComponent(String(item))).join(',') : encodeURIComponent(String(v));

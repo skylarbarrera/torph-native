@@ -1,5 +1,5 @@
 #pragma once
-// C7, value tweens (upstream plugins/countup and index.ts play()/passing()).
+// Value tweens (upstream plugins/countup and index.ts play()/passing()).
 #include "Engine.hpp"
 
 namespace torph {

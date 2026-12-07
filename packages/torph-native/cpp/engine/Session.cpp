@@ -8,8 +8,8 @@
 
 namespace torph {
 namespace {
-// A length option: "0.1em" (or a bare number, in em). Upstream takes any CSS
-// length; the engine's lengths are em-relative, so only em is read.
+// A length option in em ("0.1em" or a bare number). Upstream takes any CSS
+// length; engine lengths are em-relative, so only em is read.
 std::optional<double> em(const std::string &v) {
   std::string s = v;
   if (s.size() > 2 && s.compare(s.size() - 2, 2, "em") == 0)
@@ -124,7 +124,7 @@ Hook &hookIn(KindSpec &k, Phase phase) {
 const std::vector<Tween> &tweensOf(const PluginSpec::Decoration &d, Phase phase) {
   return phase == Phase::Enter ? d.enter : phase == Phase::Persist ? d.persist : d.exit;
 }
-// upstream kindOwners(): the last plugin declaring the kind.
+// Upstream kindOwners(): the last plugin declaring the kind.
 const PluginSpec *ownerOf(const std::vector<PluginSpec> &plugins, const Text &kind) {
   const PluginSpec *owner = nullptr;
   for (auto &p : plugins)
@@ -134,10 +134,8 @@ const PluginSpec *ownerOf(const std::vector<PluginSpec> &plugins, const Text &ki
 }
 PluginSpec::Kind whole(const KindSpec &k) { return {k.enter, k.persist, k.exit, k}; }
 
-// plugins/index.ts CLASSIC_PLUGIN: numbers (digit and symbol slots, the
-// figures' segmentation), groups (a long replaced run as one shape) and the
-// fade as plain text's own kind (enter and exit; persist is the engine's own),
-// so a plugin spread over it keeps whichever hooks it doesn't set.
+// Upstream plugins/index.ts CLASSIC_PLUGIN. Text gets only enter and exit, so
+// a plugin spread over it keeps whichever hooks it doesn't set.
 PluginSpec classicSpec() {
   auto c = classicPreset();
   PluginSpec s;
@@ -150,9 +148,7 @@ PluginSpec classicSpec() {
   s.segmenter = [](Engine &e) { return e.numbersPlugin(); };
   return s;
 }
-// A look that spreads classic and restyles plain text's arrivals and exits
-// (upstream `{...classic(), animate: {text}, runs: {claim: () => true}}`):
-// every replaced run goes back to its boxes.
+// Upstream `{...classic(), animate: {text}, runs: {claim: () => true}}`.
 PluginSpec spreadClassic(const Preset &look) {
   auto s = classicSpec();
   s.name = look.name;
@@ -179,10 +175,8 @@ PluginSpec odometerSpec(int trend, bool exitUp) {
   s.odometerTrend = trend;
   return s;
 }
-// Not upstream's: an app's counting label, built as upstream's looks
-// are: classic spread, plain text restyled by an override (every phase: its
-// staying text doesn't fade), its figures as its own wheel kinds, and every
-// replaced run handed back to its boxes.
+// The odometer preset (not upstream). Text is overridden in every phase so
+// staying text doesn't fade.
 PluginSpec counterSpec(int mode) {
   auto a = counterPreset(mode);
   auto s = classicSpec();
@@ -205,8 +199,7 @@ PluginSpec counterSpec(int mode) {
   s.odometerTrend = trend;
   return s;
 }
-// plugins/trend: classic spread, and its flash a decoration on every kind,
-// alongside whatever moves the box, from the flash back to the text's colour.
+// Upstream plugins/trend: the flash is a decoration on every kind.
 PluginSpec trendSpec(uint32_t up, uint32_t down) {
   auto s = classicSpec();
   s.name = "trend";
@@ -216,12 +209,8 @@ PluginSpec trendSpec(uint32_t up, uint32_t down) {
                              *parseEasing("ease-in")}};
   return s;
 }
-// plugins/inflate: classic spread, letter by letter, every replaced run back
-// to its boxes; plain text arrives with keyframe effects (C1): from nothing at
-// its anchor's offset it swells past full size and settles in place,
-// staggered; leaving text swells and pops away, all at once, in half the time.
-// Upstream animates `scale` beside `transform`, so the layout move (the
-// hook's delta) is scaled with the box, as the X/Y channels are.
+// Upstream plugins/inflate. Upstream animates `scale` beside `transform`, so
+// the layout delta is scaled with the box.
 PluginSpec inflateSpec(double overshoot, double stagger) {
   auto s = classicSpec();
   s.name = "inflate";
@@ -259,16 +248,14 @@ PluginSpec inflateSpec(double overshoot, double stagger) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/caseless: classic spread; a letter that only changes case keeps
-// its box (fold and affinity by toLowerCase) and pops to the new one in place
-// (C2: its persist hook branches on whether the text changed).
+// Upstream plugins/caseless: a letter that only changes case keeps its box
+// and pops in place.
 PluginSpec caselessSpec() {
   auto s = classicSpec();
   s.name = "caseless";
   auto lower = [](const Text &t) { return toLowerCase(t); };
   s.fold = lower;
-  // Classic's figures, with caseless's affinity first (upstream spreads
-  // classic, then overrides affinity, falling back to classic's).
+  // Caseless affinity first, falling back to classic's, as upstream does.
   s.segmenter = [lower](Engine &e) {
     auto p = e.numbersPlugin();
     auto classicAffinity = p.affinity;
@@ -282,7 +269,6 @@ PluginSpec caselessSpec() {
   };
   const Amount delta{0, 0, 0, 0, 1};
   auto px = [](double v) { return Amount{v, 0, 0, 0, 0}; };
-  // Moved only: it slides into place (and to full opacity).
   Hook moved;
   moved.flipX = moved.flipY = false;
   Effect slide;
@@ -291,7 +277,6 @@ PluginSpec caselessSpec() {
   slide.morphEase = true;
   slide.fill = Fill::Backwards;
   moved.effects = {slide};
-  // Its text changed (case): it pops from 0.7 and 0.4 opacity, sliding too.
   auto changed = std::make_shared<Hook>(moved);
   Effect pop = slide;
   pop.transformScale = true;
@@ -306,9 +291,8 @@ PluginSpec caselessSpec() {
   s.animate[u"text"] = {std::nullopt, moved, std::nullopt, std::nullopt};
   return s;
 }
-// plugins/ripple: classic spread, letter by letter, every replaced run back
-// to its boxes; new letters pop in (from 0.4, a transform's scale) outward
-// from where the text changed (C4), leaving ones shrink away all at once.
+// Upstream plugins/ripple: new letters pop in outward from where the text
+// changed.
 PluginSpec rippleSpec(double spread) {
   auto s = classicSpec();
   s.name = "ripple";
@@ -342,17 +326,14 @@ PluginSpec rippleSpec(double spread) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/tokens: identifiers and paths change at their joins; no hooks.
+// Upstream plugins/tokens: identifiers and paths change at their joins.
 PluginSpec tokensSpec() {
   PluginSpec s;
   s.name = "tokens";
   s.segmenter = [](Engine &) { return Engine::tokensPlugin(); };
   return s;
 }
-// plugins/rows: classic spread; the value cut whole by lines (C3), each line
-// one "row" box known by its key; a row that moves slides to its new place
-// (a transform, the morph's ease) and one whose text changed also settles on
-// it with a blink (C2): dimmed to 0.35, back over the second half.
+// Upstream plugins/rows: each line is one "row" box known by its key.
 PluginSpec rowsSpec() {
   auto s = classicSpec();
   s.name = "rows";
@@ -403,11 +384,8 @@ Text utf16(const std::string &s) {
   }
   return out;
 }
-// plugins/lookalike: classic spread; every word cut into characters, each
-// place keeping its box (C3); a changed place shows its old letter, then steps
-// through look-alike glyphs to the new one (C6), `rate` ms each, rate/2 apart
-// by place; arriving letters fade in over a third of the morph stepping in
-// from their family's next glyph; leaving ones fade out over half, ease-in.
+// Upstream plugins/lookalike: a changed place steps through look-alike glyphs
+// to the new one.
 PluginSpec lookalikeSpec(std::vector<Text> families, double rate) {
   auto s = classicSpec();
   s.name = "lookalike";
@@ -441,10 +419,7 @@ PluginSpec lookalikeSpec(std::vector<Text> families, double rate) {
   s.animate[u"text"] = {enter, still, exit, std::nullopt};
   return s;
 }
-// plugins/scramble: classic spread, letter by letter, every replaced run back
-// to its boxes; arriving letters hidden until their turn, then random glyphs
-// every `rate` ms (on the frame grid) for half the morph before locking on;
-// leaving ones scramble from the start and go at their turn plus a quarter.
+// Upstream plugins/scramble.
 PluginSpec scrambleSpec(Text glyphs, double rate, double stagger) {
   auto s = classicSpec();
   s.name = "scramble";
@@ -465,12 +440,8 @@ PluginSpec scrambleSpec(Text glyphs, double rate, double stagger) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/flap: classic spread; every word cut into characters, each place
-// keeping its box; a changed place (or an arriving one, from a space) flips
-// round the drum to its letter, at most `flips` faces, each folding down from
-// the top (rotateX −90→0, ease-out, additive, perspective 20em) for an even
-// share of the morph, clipped to its tile (C5, C6); leaving ones fold away
-// and fade over half the morph, ease-in.
+// Upstream plugins/flap: a changed place flips round the drum to its letter,
+// each face folding down from the top.
 PluginSpec flapSpec(Text glyphs, int flips) {
   auto s = classicSpec();
   s.name = "flap";
@@ -484,7 +455,7 @@ PluginSpec flapSpec(Text glyphs, int flips) {
   Lens lens;
   lens.perspective = Amount{0, 20, 0, 0, 0};
   lens.backfaceHidden = true;
-  // A tile: clipped at its own edges from its first flip on.
+  // Clipped to its tile from the first flip on.
   Tween tile{Channel::ClipSides, px(1), px(1), 0, 0, false, {}};
   Hook still;
   Hook turning = still;
@@ -507,12 +478,8 @@ PluginSpec flapSpec(Text glyphs, int flips) {
   s.animate[u"text"] = {enter, still, exit, std::nullopt};
   return s;
 }
-// plugins/reveal: classic spread; every word cut into characters, each place
-// keeping its box (C3, affinity 1), every replaced run back to its boxes. A
-// place whose character changed shows the old one until its turn, turns edge
-// on (rotateY to 90°, a third of the morph, ease-in, `stagger` of the morph
-// apart by place), then comes back round from −90° as the new one (C5, C6).
-// A box that only moves doesn't: upstream's hook returns no motion.
+// Upstream plugins/reveal: a changed place turns edge-on as the old character,
+// then back round as the new one. A box that only moves doesn't turn.
 PluginSpec revealSpec(double stagger) {
   auto s = classicSpec();
   s.name = "reveal";
@@ -548,10 +515,7 @@ PluginSpec revealSpec(double stagger) {
   s.animate[u"text"] = {std::nullopt, still, std::nullopt, std::nullopt};
   return s;
 }
-// plugins/roll: classic spread; the whole value one face (C3) on a turning
-// barrel (C5): the new face comes round from `turn`° behind, fading in over
-// the first 0.4, as the old one rolls away the other way, fading over the
-// last 0.4; perspective(12em) about an axis 0.6em behind the text.
+// Upstream plugins/roll: the whole value is one face on a turning barrel.
 PluginSpec rollSpec(bool up) {
   auto s = classicSpec();
   s.name = "roll";
@@ -585,10 +549,8 @@ PluginSpec rollSpec(bool up) {
   s.kinds[u"face"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/stamp: classic spread, every replaced run back to its boxes; new
-// text slams down from `lift` times its size (a transform's scale), landing at
-// 0.45 of the morph, and the whole line shudders once per morph at that moment
-// (a root effect, additive); leaving text swells a little and fades.
+// Upstream plugins/stamp: new text slams down and the whole line shudders
+// once on impact (a root effect).
 PluginSpec stampSpec(double lift) {
   auto s = classicSpec();
   s.name = "stamp";
@@ -632,7 +594,7 @@ PluginSpec stampSpec(double lift) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// C5 helpers for smoke and squash: Amounts that add, and transform functions.
+// Amount arithmetic and transform functions for smoke and squash.
 Amount plus(Amount a, const Amount &b) {
   a.px += b.px;
   a.em += b.em;
@@ -660,11 +622,8 @@ TransformFn rotate(double deg, double byIndex = 0) {
 TransformFn skewX(double deg, double byIndex = 0) {
   return {TK::SkewX, Amount{deg, 0, 0, 0, 0}, {}, Amount{byIndex, 0, 0, 0, 0}, {}};
 }
-// plugins/smoke: classic spread, letter by letter, every replaced run back to
-// its boxes. New text condenses out of a haze (from 0.15em low at 1.15 size,
-// blurred), late and spread over a quarter of the morph; each leaving letter
-// is a wisp: it rises `rise` em, drifting sideways and turning by its place in
-// upstream's DRIFT table, skewing, swelling to 1.7 and blurring away.
+// Upstream plugins/smoke: new text condenses out of a haze; leaving letters
+// rise as wisps, drifting by upstream's DRIFT table.
 PluginSpec smokeSpec(double rise) {
   auto s = classicSpec();
   s.name = "smoke";
@@ -708,12 +667,8 @@ PluginSpec smokeSpec(double rise) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/squash: classic spread, letter by letter, every replaced run back
-// to its boxes, everything pivoting on the baseline ("50% 100%"), leaning by
-// its place in upstream's TILT table. A letter that moves hops: crouches,
-// takes off stretched, arcs `hop` high, lands squashed and wobbles (a staying
-// one that didn't move is left alone); new letters drop in tall, one after
-// another, and bounce twice; old ones crouch and spring up and away, spinning.
+// Upstream plugins/squash: letters pivot on the baseline and lean by upstream's
+// TILT table. A moved letter hops; one that didn't move is left alone.
 PluginSpec squashSpec(double stretch, Amount hop) {
   auto s = classicSpec();
   s.name = "squash";
@@ -801,10 +756,8 @@ PluginSpec squashSpec(double stretch, Amount hop) {
   s.animate[u"text"] = {enter, persist, exit, std::nullopt};
   return s;
 }
-// plugins/typewriter: classic spread, letter by letter, every replaced run back
-// to its boxes; old text backspaces from its end, one keystroke each holding
-// the caret until it goes, then the new text types in reading order, the caret
-// passing along (absolute ms, C4).
+// Upstream plugins/typewriter: old text backspaces from its end, then new text
+// types in. Timings are in absolute ms.
 PluginSpec typewriterSpec(double keystroke) {
   auto s = classicSpec();
   s.name = "typewriter";
@@ -858,12 +811,8 @@ std::optional<uint32_t> cssColor(std::string v) {
   }
   return std::nullopt;
 }
-// plugins/neon: classic spread, every replaced run back to its boxes; new text
-// flickers on like a tube catching (opacity and its glow in steps: off, a
-// stutter, a hold, off again, then on), a little out of step with its
-// neighbours (by index mod 3), the glow fading to none over the last step,
-// sliding in from its layout move when it has one; leaving text buzzes off
-// in half the morph, travelling with its anchor (C1, C8).
+// Upstream plugins/neon: new text flickers on like a tube catching, a little
+// out of step with its neighbours (index mod 3).
 PluginSpec neonSpec(uint32_t color) {
   auto s = classicSpec();
   s.name = "neon";
@@ -885,7 +834,7 @@ PluginSpec neonSpec(uint32_t color) {
   Effect flicker;
   for (double o : {0., .7, .1, .9, .9, .2, 1.})
     flicker.keyframes.push_back(glow(o, "steps(1, end)"));
-  // { opacity: 1, textShadow: none }
+  // Upstream's final { opacity: 1, textShadow: none }.
   flicker.keyframes.push_back({std::nullopt,
                                {{Channel::Opacity, px(1)}, {Channel::Glow, px(0)}, {Channel::GlowAlpha, px(0)}},
                                ""});
@@ -913,19 +862,14 @@ PluginSpec neonSpec(uint32_t color) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/glitch: classic spread, every replaced run back to its boxes; new
-// text comes through `cuts` hard cuts (C1 steps) of random bands, shoves and
-// a chromatic split in `a` and `b` (C8), each smaller than the last, then a
-// clean snap, over 0.8 of the morph; leaving text the same over 0.45, out to
-// where its anchor goes, sometimes dimmed, gone at the end. Its keyframes are
-// drawn per box from the seeded RNG (Effect::Glitch).
+// Upstream plugins/glitch: hard cuts of random bands, shoves and a chromatic
+// split. Keyframes are drawn per box from the seeded RNG (Effect::Glitch).
 PluginSpec glitchSpec(uint32_t a, uint32_t b, int cuts) {
   auto s = classicSpec();
   s.name = "glitch";
   s.runs = PluginSpec::Runs{0, false, false};
   s.splitColors = std::pair{a, b};
-  // The channels every frame sets, and its transform list (C5: translate,
-  // skewX); the values are drawn per box.
+  // Channels and transforms every frame sets; values are drawn per box.
   auto frames = [&](bool leaving) {
     Effect e;
     std::vector<std::pair<Channel, Amount>> named;
@@ -957,7 +901,7 @@ PluginSpec glitchSpec(uint32_t a, uint32_t b, int cuts) {
   s.animate[u"text"] = {enter, std::nullopt, exit, std::nullopt};
   return s;
 }
-// plugins/words: claims every word and cuts it whole; no hooks of its own.
+// Upstream plugins/words: claims every word and cuts it whole.
 PluginSpec wordsSpec() {
   PluginSpec s;
   s.name = "words";
@@ -976,7 +920,7 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
   if (name == "rows")
     return rowsSpec();
   if (name == "lookalike") {
-    // Upstream's families and rate (45ms).
+    // Upstream's families and rate.
     std::vector<Text> families = {u"OQ\u00D80D\u03B8o\u00B0", u"Il1|!i\u00EDjJ", u"S5$sz2Z", u"B83&Ee",
                                   u"A4\u039BVvuUnm", u"G6bCc(", u"T7Yy+t", u"g9qpPR", u"a@d", u"hkKXx", u"rfF", u"wWM"};
     if (auto l = m.list("families"); l && !l->empty()) {
@@ -990,7 +934,7 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return lookalikeSpec(families, rate);
   }
   if (name == "scramble") {
-    // Upstream's defaults: a-z 0-9, 40ms, 0.08.
+    // Upstream's defaults.
     Text glyphs = u"abcdefghijklmnopqrstuvwxyz0123456789";
     if (auto v = m.value("glyphs"); v && !v->empty())
       glyphs = utf16(*v);
@@ -1002,7 +946,7 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return scrambleSpec(glyphs, rate, stagger);
   }
   if (name == "flap") {
-    // Upstream's defaults: a space, A-Z, 0-9 and ':'; 6 flips.
+    // Upstream's defaults.
     Text glyphs = u" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:";
     if (auto v = m.value("glyphs"); v && !v->empty())
       glyphs = utf16(*v);
@@ -1012,19 +956,18 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return flapSpec(glyphs, flips);
   }
   if (name == "reveal") {
-    // Upstream's default stagger: 0.08 of the duration per character.
+    // Upstream's default, a share of the duration per character.
     double stagger = .08;
     if (auto v = m.value("stagger"); v && number(*v))
       stagger = *number(*v);
     return revealSpec(stagger);
   }
   if (name == "roll") {
-    // Upstream's default direction: up.
     auto d = m.value("direction");
     return rollSpec(!(d && *d == "down"));
   }
   if (name == "neon") {
-    // Upstream's default colour: currentColor (the text's own, 0 here).
+    // Upstream's default is currentColor, 0 here.
     uint32_t color = 0;
     if (auto v = m.value("color"); v && *v != "currentColor")
       if (auto c = cssColor(*v))
@@ -1032,7 +975,7 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return neonSpec(color);
   }
   if (name == "glitch") {
-    // Upstream's defaults: #ff2a6d and #05d9e8, 7 cuts.
+    // Upstream's defaults.
     uint32_t a = 0xFFFF2A6D, b = 0xFF05D9E8;
     if (auto l = m.list("colors"); l && l->size() == 2) {
       auto ca = cssColor((*l)[0]), cb = cssColor((*l)[1]);
@@ -1047,21 +990,19 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return glitchSpec(a, b, cuts);
   }
   if (name == "stamp") {
-    // Upstream's default lift: 1.8.
     double lift = 1.8;
     if (auto v = m.value("lift"); v && number(*v))
       lift = *number(*v);
     return stampSpec(lift);
   }
   if (name == "smoke") {
-    // Upstream's default rise: 1.4em.
     double rise = 1.4;
     if (auto v = m.value("rise"); v && number(*v))
       rise = *number(*v);
     return smokeSpec(rise);
   }
   if (name == "squash") {
-    // Upstream's defaults: stretch 0.5, hop "0.6em" (a CSS length: em or px).
+    // Upstream's defaults; hop is a CSS length, em or px.
     double stretch = .5;
     Amount hop{0, .6, 0, 0, 0};
     if (auto v = m.value("stretch"); v && number(*v))
@@ -1077,15 +1018,13 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     return squashSpec(stretch, hop);
   }
   if (name == "typewriter") {
-    // Upstream's default keystroke: 45ms.
     double keystroke = 45;
     if (auto v = m.value("keystroke"); v && number(*v) && *number(*v) >= 0)
       keystroke = *number(*v);
     return typewriterSpec(keystroke);
   }
   if (name == "countup") {
-    // plugins/countup: classic spread, and its tween (C7). Upstream's
-    // defaults: 1000ms, 24 steps.
+    // Upstream plugins/countup: classic plus its tween, upstream's defaults.
     auto s = classicSpec();
     s.name = "countup";
     double time = 1000;
@@ -1102,14 +1041,14 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
   if (name == "tokens")
     return tokensSpec();
   if (name == "ripple") {
-    // Upstream's default spread: 0.06 of the duration per letter.
+    // Upstream's default, a share of the duration per letter.
     double spread = .06;
     if (auto v = m.value("spread"); v && number(*v))
       spread = *number(*v);
     return rippleSpec(spread);
   }
   if (name == "inflate") {
-    // Upstream's defaults: overshoot 0.2, stagger 0.1 (shares).
+    // Upstream's defaults.
     double overshoot = .2, stagger = .1;
     if (auto v = m.value("overshoot"); v && number(*v))
       overshoot = *number(*v);
@@ -1157,13 +1096,13 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     o.fromAbove = from && *from == "above";
     o.fromLeft = from && *from == "left";
     o.fromRight = from && *from == "right";
-    // Upstream's tilt: degrees.
+    // Upstream's tilt is in degrees.
     if (auto v = m.value("tilt"); v && number(*v))
       o.tilt = *number(*v);
     auto s = spreadClassic(maskPreset(o));
     if (from && *from == "fn") {
-      // A function (upstream keys it "fn"): the platform calls it per change
-      // and passes the side; below until it does.
+      // Upstream keys a function `from` as "fn": the platform picks the side
+      // per change (setSide); below until it does.
       for (auto [name, above, left, right] : {std::tuple{"below", false, false, false}, {"above", true, false, false},
                                               {"left", false, true, false}, {"right", false, false, true}}) {
         MaskOptions v = o;
@@ -1185,19 +1124,18 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
     auto t = m.value("trend");
     int trend = t && *t == "up" ? 1 : t && *t == "down" ? 2 : 0;
     auto s = odometerSpec(trend, true);
-    // The latest figure went down: its leaving places go down too.
+    // When the figure goes down, leaving places go down too.
     s.whenDown = std::make_shared<const PluginSpec>(odometerSpec(trend, false));
     return s;
   }
   if (name == "counter") {
-    // A host app's counting label; mode: roll (its default), direction
-    // (rollFollowingValueDirection), shift or none.
+    // mode: roll (default), direction, shift or none.
     auto v = m.value("mode");
     int mode = v && *v == "direction" ? 1 : v && *v == "shift" ? 2 : v && *v == "none" ? 3 : 0;
     return counterSpec(mode);
   }
   if (name == "trend") {
-    // "#rrggbb" (or "rrggbb"); the defaults otherwise.
+    // "#rrggbb" or "rrggbb", else the defaults.
     auto colour = [&](const char *key, uint32_t fallback) {
       auto v = m.value(key);
       if (!v)
@@ -1214,7 +1152,7 @@ std::optional<PluginSpec> pluginNamed(const std::string &spec) {
   return std::nullopt;
 }
 
-// index.ts:1614 hook(): `animate` over `kinds`, hook by hook, plugin by plugin.
+// Upstream index.ts hook(): `animate` over `kinds`, plugin by plugin.
 HookSource hookOf(const std::vector<PluginSpec> &plugins, const Text &kind, Phase phase) {
   auto *owner = ownerOf(plugins, kind);
   for (auto &p : plugins) {
@@ -1226,7 +1164,7 @@ HookSource hookOf(const std::vector<PluginSpec> &plugins, const Text &kind, Phas
   return {};
 }
 
-// index.ts:1490 decorate(): both, so a "*" doesn't silence a kind's own.
+// Upstream index.ts decorate(): both, so a "*" doesn't silence a kind's own.
 std::vector<std::pair<const PluginSpec *, Text>>
 decorationsOf(const std::vector<PluginSpec> &plugins, const Text &kind, Phase phase) {
   std::vector<std::pair<const PluginSpec *, Text>> out;
@@ -1237,7 +1175,7 @@ decorationsOf(const std::vector<PluginSpec> &plugins, const Text &kind, Phase ph
   return out;
 }
 
-// index.ts:1423 claimRuns(): the first claimer takes the run.
+// Upstream index.ts claimRuns(): the first claimer takes the run.
 RunClaim claimRun(const std::vector<PluginSpec> &plugins, size_t length, Phase side) {
   for (auto &p : plugins)
     if (p.runs && length >= p.runs->min)
@@ -1247,9 +1185,8 @@ RunClaim claimRun(const std::vector<PluginSpec> &plugins, size_t length, Phase s
 
 std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plugins) {
   auto p = std::make_shared<Preset>();
-  // The engine's own motion where no plugin has a hook (index.ts move()'s
-  // fallbacks): an arriving box just appears, a leaving one just goes, and a
-  // staying one slides as animateEnterOrPersist (classic's persist).
+  // Fallback where no plugin has a hook (upstream index.ts move()): arrivals
+  // appear, exits vanish, staying boxes slide as classic's persist.
   KindSpec engine = classicPreset().kinds.at(u"text");
   engine.enter = Hook{};
   engine.enter.flipX = engine.enter.flipY = false;
@@ -1284,7 +1221,7 @@ std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plug
       for (auto &[pl, key] : decorationsOf(plugins, kind, phase))
         for (auto &t : tweensOf(pl->decorate.at(key), phase))
           h.tweens.push_back(t);
-      // Its text-changed variant (C2) runs the same decorations.
+      // The text-changed variant runs the same decorations.
       if (h.changed) {
         auto changed = std::make_shared<Hook>(*h.changed);
         for (auto &[pl, key] : decorationsOf(plugins, kind, phase))
@@ -1315,7 +1252,7 @@ std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plug
     }
     p->rows = p->rows || pl.rows;
     p->faces = p->faces || pl.faces;
-    // upstream plugins.find(p => p.tween): the first plugin's tween.
+    // Upstream plugins.find(p => p.tween): the first plugin's tween.
     if (!p->countup && pl.countup)
       p->countup = pl.countup;
     if (pl.segmenter) {
@@ -1332,7 +1269,7 @@ std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plug
   p->groups = runs.moves && claimRun(plugins, Transition::kGroupMin, Phase::Exit).moves;
   // What moves plain text in sets what its hooks read.
   auto *mover = hookOf(plugins, u"text", Phase::Enter).plugin;
-  // C8 colours: the mover's, else the first plugin's with any.
+  // Glow and split colours: the mover's, else the first plugin's with any.
   if (mover && (mover->glows || mover->splitColors)) {
     p->glowColor = mover->glowColor;
     p->splitColors = mover->splitColors;
@@ -1361,9 +1298,7 @@ std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plug
   for (size_t i = 0; i < plugins.size(); ++i)
     if (i == 0 || !plugins[i].decorate.empty())
       p->name += (i ? "|" : "") + plugins[i].name;
-  // A plugin that plays differently as the figure goes down: the same list
-  // with it in its place.
-  // A plugin whose `from` is a function: the list per side, it in its place.
+  // A plugin whose `from` is a function: one resolved list per side.
   std::set<std::string> sideNames;
   for (auto &pl : plugins)
     for (auto &[name, _] : pl.sides)
@@ -1375,6 +1310,7 @@ std::shared_ptr<const Preset> resolvePlugins(const std::vector<PluginSpec> &plug
         pl = *it->second;
     p->sides[name] = resolvePlugins(list);
   }
+  // A plugin that differs as the figure goes down: the list with it swapped in.
   if (std::any_of(plugins.begin(), plugins.end(), [](auto &pl) { return bool(pl.whenDown); })) {
     auto down = plugins;
     for (auto &pl : down)
@@ -1406,8 +1342,7 @@ std::vector<uint32_t> fillColors(const Member &member) {
 } // namespace
 
 std::optional<Composition> composeNamed(const std::string &spec) {
-  // Markers and fill are taken out of the list; what remains (looks, trend,
-  // words) composes as upstream's plugins do, so they never change what moves.
+  // Markers and fill come out of the list; the rest composes as upstream does.
   Composition c;
   bool trend = false;
   std::vector<std::string> kept;
@@ -1431,8 +1366,7 @@ std::optional<Composition> composeNamed(const std::string &spec) {
     at = bar + 1;
   }
   c.trend = trend;
-  // Under a fill, trend's flash isn't drawn (they don't compose yet): its
-  // members leave the list (a lone trend still moves as classic).
+  // trend's flash isn't drawn under a fill, so trend falls back to classic.
   std::vector<PluginSpec> plugins;
   for (auto &member : kept) {
     bool isTrend = parseMember(member).name == "trend";
@@ -1455,18 +1389,9 @@ std::shared_ptr<const Preset> presetNamed(const std::string &spec) {
 
 namespace {
 using Places = std::map<Text, std::pair<double, double>>;
-// counter (reference counting label.didChangeRenderedContent):
-// where a figure's new places start and where lost ones go. A new whole digit
-// comes out from behind the old first whole digit, a zero's width further left
-// for each new one before it; a new fraction digit from past the old last
-// character of the figure; a new decimal point from just past the old last
-// whole digit. A lost whole digit goes back behind the new first one. Zero
-// widths are each box's own (its style's "0"). Everything else arrives and
-// leaves where it stands.
-//
-// Only for a single figure on both sides (by the figure parts, marker or not):
-// across several figures, or none, nothing slides from places. Anchors never
-// leave the figure, so text around it doesn't move its places.
+// Odometer preset: new whole digits come from behind the old first whole digit,
+// new fraction digits and a new point from past the old end; lost whole digits
+// go behind the new first one. Only when both sides hold exactly one figure.
 void placeSlides(const std::vector<Box> &before, const std::vector<Box> &after,
                  const NumberSymbols &symbols, Places &enters, Places &exits) {
   enum Place { Outside, Whole, Fraction, Point, Other };
@@ -1602,8 +1527,7 @@ std::vector<Mark> Session::marks(const Text &text) const {
 namespace {
 bool isSpace(const Segment &s) { return s.text == u"\u00A0"; }
 
-// Upstream went(): whether the first figure (-?\d[\d,]*(\.\d+)?) went down.
-// False when either side has none, or they are equal.
+// Upstream went(): the first figure, as -?\d[\d,]*(\.\d+)?.
 std::optional<double> firstFigure(const Text &t) {
   for (size_t i = 0; i < t.size(); ++i) {
     bool neg = t[i] == u'-' && i + 1 < t.size() && t[i + 1] >= u'0' && t[i + 1] <= u'9';
@@ -1623,8 +1547,8 @@ std::optional<double> firstFigure(const Text &t) {
   }
   return std::nullopt;
 }
-// JavaScript's Number() of the text's digits, '.' and '-' (NaN, here none, when
-// that is not one number).
+// JavaScript's Number() over the text's digits, '.' and '-'; none if that is
+// not one number.
 std::optional<double> trendFigure(const Text &t) {
   std::string s;
   for (auto c : t)
@@ -1641,10 +1565,8 @@ bool wentDown(const Text &from, const Text &to) {
   return a && b && *b < *a;
 }
 
-// Upstream stableRuns: every stretch of segments that keeps its order and its
-// text from one value to the next, on both sides, within a line, starting and
-// ending on a word. Spaces count as kept between kept words, whatever their
-// IDs.
+// Upstream stableRuns: stretches that keep order and text across values, within
+// a line, starting and ending on a word. Spaces match whatever their IDs.
 void stableRuns(const Segments &before, const Segments &after,
                 std::vector<std::pair<size_t, size_t>> &runsBefore,
                 std::vector<std::pair<size_t, size_t>> &runsAfter) {
@@ -1720,8 +1642,8 @@ void cutAtWraps(std::vector<std::pair<size_t, size_t>> &after,
     before = std::move(cutBefore);
 }
 
-// Upstream intactRuns: mid-morph, the runs already drawn whole that the new
-// value still holds intact, where each one now sits.
+// Upstream intactRuns: mid-morph, runs already drawn whole that the new value
+// still holds, at their new positions.
 std::vector<std::pair<size_t, size_t>>
 intactRuns(const std::map<Text, Segments> &whole, const Segments &after) {
   std::map<Text, size_t> at;
@@ -1745,10 +1667,8 @@ intactRuns(const std::map<Text, Segments> &whole, const Segments &after) {
   return ranges;
 }
 
-// Joins runs, then neighbours drawn as one glyph (upstream joinRuns, then
-// ligate), into boxes: their union. A run is IDed by joinedId over its parts
-// (spaces aside); a ligature by joinedId over what it joins, a run counting as
-// its own ID.
+// Upstream joinRuns then ligate: runs, then neighbours drawn as one glyph, each
+// merged into one box IDed by joinedId (a run's ID skips spaces).
 std::vector<Box> joinBoxes(const std::vector<Box> &parts, const Segments &segs,
                            const std::vector<std::pair<size_t, size_t>> &runs,
                            const std::vector<bool> &joinsNext,
@@ -1767,7 +1687,6 @@ std::vector<Box> joinBoxes(const std::vector<Box> &parts, const Segments &segs,
     b.width = right - b.x;
     b.height = bottom - b.y;
   };
-  // Runs first.
   std::vector<Span> spans;
   std::map<size_t, size_t> starts(runs.begin(), runs.end());
   for (size_t i = 0; i < segs.size();) {
@@ -1791,7 +1710,7 @@ std::vector<Box> joinBoxes(const std::vector<Box> &parts, const Segments &segs,
     spans.push_back(std::move(span));
     i = last + 1;
   }
-  // Then ligatures, across spans: the flag of a span's last segment.
+  // Ligatures across spans use the flag of a span's last segment.
   std::vector<Box> out;
   if (groups)
     groups->clear();
@@ -1830,8 +1749,7 @@ const Segments &Session::setText(const Text &text, double now,
   Options options;
   options.letters = look->letters;
   options.fold = look->fold;
-  // The list's segmenters, in order; a preset built by hand segments figures
-  // as it always has.
+  // A hand-built preset (no segmenters) keeps the default figure segmentation.
   if (look->segmenters) {
     options.plugins.emplace();
     for (auto &make : *look->segmenters)
@@ -1844,7 +1762,7 @@ const Segments &Session::setText(const Text &text, double now,
   split.clear();
   runsAfter.clear();
   runsBefore.clear();
-  // C3 whole(): rows cut the whole value by lines, known by their keys.
+  // Upstream whole(): rows cut the value by lines, known by their keys.
   auto cutRows = [&] {
     auto rows = engine.rows(text, shown, rowKeys, keyOf);
     keyOf.clear();
@@ -1873,15 +1791,15 @@ const Segments &Session::setText(const Text &text, double now,
   same = laidOut && fold(text) == fold(current);
   if (same)
     return shown;
-  // trend: upstream figure(): the digits, '.' and '-' of each side as one number.
+  // Upstream trend figure(): each side's digits, '.' and '-' as one number.
   if (look->tintUp || look->tintDown) {
     auto a = trendFigure(current), b = trendFigure(text);
     tintNow = !a || !b || *a == *b ? 0 : *b > *a ? look->tintUp : look->tintDown;
   }
-  // from: "auto": the look for the way the value's first figure went.
+  // from "auto": the look for the way the first figure went.
   if (!look->odometer)
     motion.preset = look->whenDown && wentDown(current, text) ? look->whenDown : look;
-  // from: a function: the look for the side it picked.
+  // from as a function: the look for the side it picked.
   if (auto it = look->sides.find(side); it != look->sides.end())
     motion.preset = it->second;
   Diff d;
@@ -1894,8 +1812,8 @@ const Segments &Session::setText(const Text &text, double now,
   lastShown = std::move(shown);
   shown = std::move(d.segments);
   if (look->odometer) {
-    // The way the latest figure's wheels turn (their kind); text with no figure
-    // keeps the last.
+    // Wheels turn the way the latest figure went; text with no figure keeps
+    // the last direction.
     for (auto &s : shown)
       if (s.kind == u"wheel-down" || s.kind == u"wheel-up") {
         motion.preset = s.kind == u"wheel-down" && look->whenDown ? look->whenDown : look;
@@ -1941,9 +1859,8 @@ void Session::layout(std::vector<Box> geometry, double now,
     transition.update(geometry, now, motion);
   else {
     Transition::Splits from;
-    // upstream `reopened`: mid-morph, a run drawn whole that this change
-    // doesn't keep goes back to its parts, each carrying on from the run's
-    // pose where it sat inside it.
+    // Upstream `reopened`: mid-morph, a run this change breaks goes back to
+    // its parts, each continuing from the run's pose.
     if (transition.active(now) && lastParts.size() == lastShown.size()) {
       std::set<Text> kept;
       for (auto &g : drawn)

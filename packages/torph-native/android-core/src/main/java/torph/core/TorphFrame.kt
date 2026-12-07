@@ -2,10 +2,7 @@ package torph.core
 
 import android.util.Log
 
-/**
- * Where each torph::Frame field sits in the engine's flat float array (TorphCoreJni.cpp, `pack`):
- * STRIDE floats per frame. The renderer reads every field through these names.
- */
+/** Offsets of each torph::Frame field in the engine's flat float array (TorphCoreJni.cpp `pack`). */
 internal object TorphFrame {
   const val X = 0
   const val Y = 1
@@ -33,42 +30,34 @@ internal object TorphFrame {
   const val ROLL_SPACING = 23
   /** typewriter's caret, 0–1 (Frame::caret). */
   const val CARET = 24
-  /** C5's 3D turn: degrees, CSS's sign, through PERSPECTIVE px about (TURN_X, TURN_Y, TURN_Z) (Frame::rotateX…turnZ). */
+  /** 3D turn in degrees (CSS sign), through PERSPECTIVE px about (TURN_X, TURN_Y, TURN_Z). */
   const val ROTATE_X = 25
   const val ROTATE_Y = 26
   const val PERSPECTIVE = 27
   const val TURN_X = 28
   const val TURN_Y = 29
   const val TURN_Z = 30
-  /** C10: 1 clips the box at its own four edges (Frame::clipSides). */
+  /** 1 clips the box at its own four edges. */
   const val CLIP_SIDES = 31
-  /** C6: 1 draws the box's substitute text (reveal's old character until its half-turn; Frame::glyph). */
+  /** 1 draws the box's substitute text (e.g. reveal's old character until its half-turn). */
   const val GLYPH = 32
-  /** C5: 1 when the box's back isn't drawn (Frame::backfaceHidden). */
+  /** 1 when the box's back isn't drawn. */
   const val BACKFACE_HIDDEN = 33
-  /**
-   * C5: a 2D linear transform, CSS matrix(MA, MB, MC, MD, 0, 0), about (M_ORIGIN_X, M_ORIGIN_Y) in the
-   * box's coordinates, applied first, inside everything else (smoke's skew, squash's uneven scale and
-   * lean; Frame::ma…mOriginY). Identity is (1, 0, 0, 1).
-   */
+  /** CSS matrix(MA, MB, MC, MD, 0, 0) about (M_ORIGIN_X, M_ORIGIN_Y), applied innermost. Identity (1, 0, 0, 1). */
   const val MA = 34
   const val MB = 35
   const val MC = 36
   const val MD = 37
   const val M_ORIGIN_X = 38
   const val M_ORIGIN_Y = 39
-  /** C8 neon: the halo's inner blur radius, px (the outer one is 4×), and its alpha (Frame::glow, glowAlpha). */
+  /** neon: the halo's inner blur radius in px (the outer is 4×), and its alpha. */
   const val GLOW = 40
   const val GLOW_ALPHA = 41
-  /** C8 glitch: two tinted glyph copies this far right and left, px (Frame::split). */
+  /** glitch: offset in px of two tinted glyph copies, right and left. */
   const val SPLIT = 42
   const val STRIDE = 43
 
-  /**
-   * The bridge round trip: the JNI side writes two Frames with every field set to a distinct value
-   * (TorphCoreJni.cpp, nativeDebugFrames: frame 1 is frame 0 + 100, bools and phase swapped), and
-   * this reads each back through the names above. Expected values are by field name, here.
-   */
+  /** Testing: values nativeDebugFrames writes for frame 0, by field name (frame 1 is +100). */
   private val expected: List<Pair<String, Pair<Int, Float>>> = listOf(
     "x" to (X to 1.25f), "y" to (Y to 2.25f), "width" to (W to 3.25f), "height" to (H to 4.25f),
     "opacity" to (OPACITY to 0.5f), "scale" to (SCALE to 6.25f), "originX" to (ORIGIN_X to 7.25f),
@@ -85,7 +74,7 @@ internal object TorphFrame {
     "glow" to (GLOW to 40.25f), "glowAlpha" to (GLOW_ALPHA to 0.1875f), "split" to (SPLIT to -42.25f),
   )
 
-  /** "PASS …" or "FAIL …" with every misplaced field. */
+  /** Testing: checks the JNI frame layout; "PASS …" or "FAIL …" naming misplaced fields. */
   fun roundTrip(negative: Boolean = false): String {
     val f = TorphEngine.debugFrames(negative)
     val ids = TorphEngine.debugFrameIds()
@@ -118,18 +107,13 @@ internal object TorphFrame {
 
   private var ran = false
 
-  /**
-   * Debug builds, or any build when asked (`adb shell settings put global torph_bridge_test 1`, as
-   * tools/motion-compare/bridge.ts does): once per process, the round trip's result to logcat (tag
-   * TorphBridge).
-   */
+  /** Testing: logs roundTrip to TorphBridge once per process, in debug builds or when torph_bridge_test is 1. */
   fun selfTestOnce(context: android.content.Context) {
     if (ran) return
     ran = true
     val asked = android.provider.Settings.Global.getInt(context.contentResolver, "torph_bridge_test", 0) == 1
     if (!asked && context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE == 0) return
-    // The negative control (`adb shell settings put global torph_bridge_negative 1`): the writer
-    // swaps turnX and turnY, and the round trip must FAIL naming them.
+    // Negative control: the writer swaps turnX and turnY, so the round trip must fail.
     val negative = android.provider.Settings.Global.getInt(context.contentResolver, "torph_bridge_negative", 0) == 1
     Log.i("TorphBridge", "jni-kotlin frame round trip${if (negative) " (negative control)" else ""}: ${roundTrip(negative)}")
   }

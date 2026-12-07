@@ -172,8 +172,7 @@ bool shaped(const torph::Text &text, bool last)
 {
   NSMutableArray<TorphMorphFrame *> *out = [NSMutableArray array];
   for (int k = 0; k < 2; k++) {
-    // The negative control writes every field of each frame from the other one (and swaps turnX
-    // and turnY): every field read back must then fail.
+    // Testing only: see DEVELOPMENT.md.
     int v = negative ? 1 - k : k;
     double d = v * 100.;
     torph::Frame f{};
@@ -308,9 +307,8 @@ static torph::Platform platformFor(NSLocale *locale)
 {
   if (TorphMorphSegment *s = _earlier[identifier])
     return s;
-  // A box the engine joined over the previous change's segments ("\0l" then the parts' IDs,
-  // NUL-separated) that leaves before it was ever drawn as one: its parts' union, read greedily
-  // against the IDs drawn last (a part's own ID may hold NULs).
+  // A joined box ("\0l" then its parts' NUL-separated IDs) leaving before it was drawn as one:
+  // its parts' union, read greedily against the IDs drawn last (a part's ID may hold NULs).
   if (identifier.length < 2 || [identifier characterAtIndex:0] != 0 || [identifier characterAtIndex:1] != 'l')
     return nil;
   NSMutableArray<TorphMorphSegment *> *parts = [NSMutableArray array];
@@ -481,7 +479,7 @@ static UIColor *argbColor(uint32_t c)
     at += range.length;
     CGRect rect = [layout rectForCharacterRange:range];
     CGRect line = [layout lineRectForCharacterRange:range];
-    // counter's place slides: the advance of a "0" in this segment's own style.
+    // Counting-label place slides: the advance of a "0" in this segment's own style.
     UIFont *font = range.length ? [layout fontAtIndex:range.location] : nil;
     double zero = font ? [@"0" sizeWithAttributes:@{NSFontAttributeName : font}].width : 0;
     geometry.push_back({{}, rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, zero});

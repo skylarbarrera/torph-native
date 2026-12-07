@@ -1,4 +1,4 @@
-// torph for Jetpack Compose: TorphText, over the core's TorphTextView (../android-core).
+// torph for Jetpack Compose: TextMorph, over the core's TextMorphView (../android-core).
 apply plugin: "com.android.library"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "org.jetbrains.kotlin.plugin.compose"

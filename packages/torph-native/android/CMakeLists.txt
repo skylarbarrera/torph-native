@@ -33,7 +33,7 @@ add_library(${PACKAGE_NAME} SHARED
 )
 target_compile_features(${PACKAGE_NAME} PUBLIC cxx_std_20)
 
-# Add Nitrogen specs :)
+# Nitrogen specs
 include(${CMAKE_CURRENT_SOURCE_DIR}/../nitrogen/generated/android/torphnative+autolinking.cmake)
 
 target_include_directories(${PACKAGE_NAME} PRIVATE

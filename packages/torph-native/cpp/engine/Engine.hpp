@@ -9,8 +9,7 @@
 #include <vector>
 
 namespace torph {
-// UTF-16 deliberately preserves upstream JavaScript indices, including
-// split("").
+// UTF-16 on purpose, so indices match upstream JavaScript (including split("")).
 using Text = std::u16string;
 struct Segment {
   Text id, text, kind;
@@ -21,52 +20,45 @@ struct Diff {
   std::map<Text, Segments> splits;
 };
 struct Platform {
-  // Return the contiguous ICU word/grapheme pieces, including whitespace.
+  // Contiguous ICU word or grapheme pieces, whitespace included.
   std::function<std::vector<Text>(const Text &, bool byWord)> segment;
   std::function<bool(char16_t)> currency;
   Text decimal = u".";
-  // The locale's grouping separator (figure parts, counter's slides).
+  // Locale grouping separator, used by the odometer preset's slides.
   Text group = u",";
 };
-// What a plugin's segment() is handed (upstream SegmentContext, plugin.ts).
+// Upstream SegmentContext (plugin.ts).
 struct SegmentContext {
-  // The old word this one was paired with, as rendered; null for a fresh word.
+  // The old word this one was paired with; null for a fresh word.
   const Segments *previous = nullptr;
-  // `previous` cut to one segment per character; the diff records the cut
-  // (Diff::splits). A fresh word's is empty.
+  // `previous` cut to one segment per character (recorded in Diff::splits).
   std::function<Segments()> split;
-  // Caret position within this word, when the value has a single claimed word.
+  // Caret position, when the value has a single claimed word.
   std::optional<int> cursor;
-  // In the plugin's namespace ("\0p<name>\0"): a fresh ID with no base, else
-  // one derived from it (upstream pluginIds).
+  // Mints an ID in the plugin's namespace, derived from `base` if given
+  // (upstream pluginIds).
   std::function<Text(const std::optional<Text> &base)> id;
 };
-// A plugin's segmentation, as upstream TorphPlugin has it (plugin.ts): the
-// first plugin, in order, with `segment` whose `claim` takes a word cuts it.
-// The rest combine across the list as upstream's diff does: letters if any
-// plugin says so, the first fold, the smallest maxShift.
+// Upstream TorphPlugin (plugin.ts). The first plugin whose `claim` takes a
+// word cuts it; letters, fold and maxShift combine across plugins as upstream.
 struct SegmentPlugin {
   // Namespaces its IDs and LCS tokens; no NUL.
   Text name;
   std::function<bool(const Text &)> claim;
   std::function<Segments(const Text &, const SegmentContext &)> segment;
-  // LCS identity (claimed words only); empty: the word itself.
+  // LCS identity for claimed words; empty means the word itself.
   std::function<Text(const Text &)> token;
-  // 0–1, or none to defer to the next plugin, then to character similarity.
-  // Asked of every pair, claimed or not.
+  // 0–1, or none to defer to the next plugin, then character similarity.
   std::function<std::optional<double>(const Text &, const Text &)> affinity;
-  // Whether a value could hold a word it claims (gates the diff's fast path);
-  // empty: any value could.
+  // Whether a value could hold a claimed word (gates the diff's fast path).
   std::function<bool(const Text &)> touches;
   bool letters = false;
   std::function<Text(const Text &)> fold;
   double maxShift = std::numeric_limits<double>::infinity();
 };
 struct Options {
-  // The segmentation plugins, in order. None given: classic's numbers (upstream
-  // CLASSIC); empty: the engine alone, no word claimed.
+  // None given: classic's numbers (upstream CLASSIC). Empty: no plugins.
   std::optional<std::vector<SegmentPlugin>> plugins;
-  // The engine's own, combined with the plugins' as theirs are with each other.
   bool letters = false;
   double maxShift = std::numeric_limits<double>::infinity();
   std::function<Text(const Text &)> fold;
@@ -80,10 +72,8 @@ public:
   bool has(const Text &id) const { return used.count(id); }
   Text take(const Text &, const std::set<Text> &held = {});
 };
-// JavaScript's String.prototype.toLowerCase (locale-independent): every
-// one-code-point mapping (tables generated from JavaScript, astral planes
-// included), SpecialCasing's İ → "i̇" (two units) and its Final_Sigma context
-// (Σ → ς after a cased letter with none following, case-ignorables skipped).
+// JavaScript's locale-independent String.prototype.toLowerCase, including
+// SpecialCasing's İ and Final_Sigma.
 Text toLowerCase(const Text &);
 std::pair<std::vector<int>, std::vector<int>> lcs(const std::vector<Text> &,
                                                   const std::vector<Text> &);
@@ -96,9 +86,8 @@ class Engine {
   pluginIds(const SegmentPlugin &, IdAllocator &);
 
 public:
-  // Instance-owned counter; keep this engine alive for the renderer's lifetime.
-  // A new locale's segmentation and decimal separator (upstream `locale`): what
-  // is shown stays, and the next change reads with it.
+  // IDs come from an instance counter, so keep one engine per renderer.
+  // A new locale (upstream `locale`) applies from the next change on.
   void setPlatform(Platform p) { platform = std::move(p); }
   const Text &decimal() const { return platform.decimal; }
   const Text &group() const { return platform.group; }
@@ -107,41 +96,28 @@ public:
   Segments number(const Text &, const Segments &previous = {},
                   std::optional<int> cursor = {}, const Text &decimal = u".",
                   const std::function<Text()> &mintId = {});
-  // odometer's segment(): `previous` is the figure's last segments.
+  // The odometer's segment(); `previous` is the figure's last segments.
   Segments wheels(const Text &, const Segments &previous, int trend,
                   const std::function<Text()> &mintId);
-  // Classic's numbers (upstream plugins/numbers.ts): numeric words cut into
-  // digit and symbol slots. Named "classic", as every look that spreads classic
-  // claims figures here: their IDs keep one namespace.
+  // Upstream plugins/numbers.ts. Named "classic" so figures keep one ID
+  // namespace across every look built on classic.
   SegmentPlugin numbersPlugin();
-  // The odometer's figures (classic's claim, cut as wheels: see wheels()); in
-  // classic's namespace too, so a list's figures keep their IDs whichever claims.
-  // `trend` 0 turns with the value, 1 always up, 2 always down.
+  // Classic's claim cut as wheels, in classic's namespace. `trend`: 0 follows
+  // the value, 1 always up, 2 always down.
   SegmentPlugin odometerPlugin(int trend);
-  // upstream plugins/words: every word claimed and cut whole, so a changed word
-  // swaps rather than morphing the letters it shares. No motion of its own.
+  // Upstream plugins/words: each word cut whole, so a changed word swaps.
   static SegmentPlugin wordsPlugin();
-  // upstream plugins/reveal: every word claimed and cut into its characters
-  // (code points), character i keeping the old word's i-th ID; any two words
-  // pair (affinity 1), so each place keeps its box.
+  // Upstream plugins/reveal: words cut into code points, each keeping the old
+  // word's ID at that position.
   static SegmentPlugin revealPlugin(const Text &name = u"reveal");
-  // upstream plugins/tokens: identifiers and paths (a word with a camelCase
-  // hump, "_" or "/", or a ".", ":" or "-" between word characters) are cut
-  // into camelCase humps, acronyms, digit runs and single separators; a token
-  // the old word had, in order, keeps its ID. Its affinity is the share of
-  // tokens kept.
+  // Upstream plugins/tokens: identifiers and paths cut into humps, acronyms,
+  // digit runs and separators; affinity is the share of tokens kept.
   static SegmentPlugin tokensPlugin();
-  // upstream plugins/rows whole(): the whole value cut by lines, each line one
-  // "row" segment known by its key, line breaks between. A row whose key the
-  // previous value's rows had keeps that row's ID (taken once: a second line
-  // with the same key is a new row; among old rows sharing a key the last
-  // wins, as a Map built from them does); breaks keep the previous breaks' IDs
-  // by position. `keys[i]` is line i's key and `previousKeys` the old rows'
-  // (by ID); absent: the line itself.
-  // upstream plugins/roll whole(): the whole value one "face" segment with a
-  // fresh ID (in roll's namespace), so the old face leaves as the new one
-  // arrives; an empty value none.
+  // Upstream plugins/roll whole(): the value as one "face" with a fresh ID.
   Segments faces(const Text &value, const Segments &previous);
+  // Upstream plugins/rows whole(): one "row" per line, matched by key (the
+  // line itself if `keys` is empty). Among old rows sharing a key the last
+  // wins, as a JS Map does.
   Segments rows(const Text &value, const Segments &previous,
                 const std::vector<Text> &keys = {},
                 const std::map<Text, Text> &previousKeys = {});

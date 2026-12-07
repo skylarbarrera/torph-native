@@ -136,6 +136,5 @@ dependencies {
   // The React Native Gradle plugin supplies the version.
   implementation "com.facebook.react:react-android"
 
-  // Add a dependency on NitroModules
   implementation project(":react-native-nitro-modules")
 }

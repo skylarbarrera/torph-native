@@ -1,9 +1,7 @@
 import UIKit
 internal import TorphCoreKit
 
-/// How text looks: what a <Text> style or a UILabel's font settings give. Optional fields are
-/// unset, as React Native distinguishes unset from a value (an explicit 0 letter spacing turns the
-/// font's kerning off).
+/// How text looks, as a <Text> style gives it; nil fields are unset (0 letterSpacing turns kerning off).
 public struct TorphTextStyle: Equatable, Sendable {
   /// nil: the system font.
   public var fontFamily: String?
@@ -79,19 +77,14 @@ public struct TorphNumberSymbols: Equatable, Sendable {
   }
 }
 
-/// A torph plugin: one member of the plugin list the engine composes. Looks and trend compose as
-/// upstream torph's plugins do (a look's text override wins unless an earlier plugin handles that
-/// phase, so `[.classic, .wave()]` moves text by wave; a later trend adds its flash); markers
-/// (`figure`) and decorations (`fill`) sit beside them. Add your own as static members in an
-/// extension, or name any engine member with `named(_:)`.
+/// One member of the plugin list the engine composes, as upstream torph's plugins compose.
+/// Add your own as static members in an extension, or name any engine member with `named(_:)`.
 public struct TorphPlugin: Equatable, @unchecked Sendable {
   /// The engine's member string: a name with its options as a query.
   public let member: String
   /// rows' key option: what identifies a line between values (a native closure, never serialised).
   public let rowKey: ((String) -> String)?
-  /// mask's `from` as a function: called with the value shown and the new one, it names the side
-  /// the new text comes in from ("below", "above", "left" or "right"); a native closure, never
-  /// serialised.
+  /// mask's `from` as a native closure: (shown, new) -> "below", "above", "left" or "right".
   public let maskFrom: ((_ from: String, _ to: String) -> String)?
 
   public init(named member: String) {
@@ -126,21 +119,18 @@ public struct TorphPlugin: Equatable, @unchecked Sendable {
   public static func blur(amount: String? = nil, rise: String? = nil, stagger: Double? = nil) -> TorphPlugin {
     with("blur", [("amount", amount), ("rise", rise), ("stagger", stagger.map { "\($0)" })])
   }
-  public static func slot(down: Bool = false) -> TorphPlugin { with("slot", [("direction", down ? "down" : nil)]) }
+  public static func slot(direction: String? = nil) -> TorphPlugin { with("slot", [("direction", direction)]) }
   public static func wave(height: String? = nil, stagger: Double? = nil) -> TorphPlugin {
     with("wave", [("height", height), ("stagger", stagger.map { "\($0)" })])
   }
-  /// What arrives comes into place from behind its line, and what leaves goes out of it. `from`:
-  /// "below" (default), "above", "left", "right" or "auto"; `tilt`: how far text tips back, in
-  /// degrees (0 slides flat).
+  /// Text enters from behind its line and leaves into it. `from`: "below" (default), "above", "left", "right" or "auto"; `tilt` in degrees.
   public static func mask(stagger: Double? = nil, cascade: String? = nil, letters: Bool? = nil, from: String? = nil,
                           bounce: Bool? = nil, clear: Double? = nil, tilt: Double? = nil) -> TorphPlugin {
     with("mask", [("tilt", tilt.map { "\($0)" }), ("stagger", stagger.map { "\($0)" }), ("cascade", cascade),
                   ("letters", letters.map { "\($0)" }), ("from", from), ("bounce", bounce.map { "\($0)" }),
                   ("clear", clear.map { "\($0)" })])
   }
-  /// mask, with `from` picking the side per change: called with the value shown and the new one on
-  /// the main thread, it returns "below", "above", "left" or "right".
+  /// mask with a side per change: called on the main thread with (shown, new), returns the side.
   public static func mask(from: @escaping (_ from: String, _ to: String) -> String, stagger: Double? = nil,
                           cascade: String? = nil, letters: Bool? = nil, bounce: Bool? = nil, clear: Double? = nil,
                           tilt: Double? = nil) -> TorphPlugin {
@@ -149,98 +139,71 @@ public struct TorphPlugin: Equatable, @unchecked Sendable {
   }
   /// The whole value is one face of a turning barrel: `direction` "up" (default) or "down".
   public static func roll(direction: String? = nil) -> TorphPlugin { with("roll", [("direction", direction)]) }
-  /// Each place turns over in place to its new character: `stagger` between characters, a share of
-  /// the duration (0.08).
+  /// Each place turns over to its new character; `stagger` is a share of the duration (0.08).
   public static func reveal(stagger: Double? = nil) -> TorphPlugin {
     with("reveal", [("stagger", stagger.map { "\($0)" })])
   }
-  /// Each changing letter steps through look-alike glyphs: `families` (upstream's by default),
-  /// `rate` ms each (45).
+  /// Changing letters step through look-alike glyphs: `families` (upstream's by default), `rate` ms each (45).
   public static func lookalike(families: [String]? = nil, rate: Double? = nil) -> TorphPlugin {
     with("lookalike", [("rate", rate.map { "\($0)" })], lists: families.map { [("families", $0)] } ?? [])
   }
-  /// Arriving text scrambles into place, leaving text scrambles away: `glyphs`, `rate` ms (40),
-  /// `stagger` (0.08).
+  /// Text scrambles in and out: `glyphs`, `rate` ms (40), `stagger` (0.08).
   public static func scramble(glyphs: String? = nil, rate: Double? = nil, stagger: Double? = nil) -> TorphPlugin {
     with("scramble", [("glyphs", glyphs), ("rate", rate.map { "\($0)" }), ("stagger", stagger.map { "\($0)" })])
   }
-  /// A departure board: each place flips round its drum `glyphs` to the new letter, at most
-  /// `flips` (6).
+  /// A departure board: each place flips through `glyphs` to the new letter, at most `flips` (6).
   public static func flap(glyphs: String? = nil, flips: Int? = nil) -> TorphPlugin {
     with("flap", [("glyphs", glyphs), ("flips", flips.map { "\($0)" })])
   }
-  /// New text flickers on like a neon tube warming up, glowing as it does; leaving text buzzes off.
-  /// `color`: the glow (the text's own by default).
+  /// New text flickers on like a neon tube, old text buzzes off; `color` is the glow (the text's own by default).
   public static func neon(color: UIColor? = nil) -> TorphPlugin {
     with("neon", [("color", color.map(css))])
   }
-  // glitch is cut (step 8): its device oracle didn't pass after one optimisation pass (see tools/motion-compare/README.md); the engine keeps glitchSpec, goldens-tested, with no public surface.
+  // glitch has no public plugin; the engine still implements it.
   public static func trend(up: UIColor? = nil, down: UIColor? = nil) -> TorphPlugin {
     with("trend", [("up", up.map(hex)), ("down", down.map(hex))])
   }
   public static func odometer(trend: String? = nil) -> TorphPlugin { with("odometer", [("trend", trend)]) }
-  /// Letter by letter, text inflates in past full size and settles; old text swells and pops away.
-  /// `overshoot`: how far past full size, a share of its size (0.2); `stagger`: between letters, a
-  /// share of the duration (0.1).
+  /// Letters inflate past full size and settle; old text pops away. `overshoot` (0.2), `stagger` (0.1).
   public static func inflate(overshoot: Double? = nil, stagger: Double? = nil) -> TorphPlugin {
     with("inflate", [("overshoot", overshoot.map { "\($0)" }), ("stagger", stagger.map { "\($0)" })])
   }
   /// A letter that only changes case keeps its box, and pops to the new one in place.
   public static let caseless = TorphPlugin(named: "caseless")
-  /// New letters pop in outward from where the text changed. `spread`: most delay per letter
-  /// out from the change, a share of the duration (0.06).
+  /// New letters pop in outward from the change; `spread` is the most delay per letter (0.06).
   public static func ripple(spread: Double? = nil) -> TorphPlugin {
     with("ripple", [("spread", spread.map { "\($0)" })])
   }
-  /// Identifiers and paths change at their joins (getUserName → getUserEmail keeps getUser); it
-  /// moves by the other plugins in the list (or the engine's own).
+  /// Identifiers and paths change at their joins (getUserName → getUserEmail keeps getUser); motion comes from the other plugins.
   public static let tokens = TorphPlugin(named: "tokens")
-  /// Each line is one box, known by its text, so a reordered list slides every row to its new
-  /// place; a kept row whose text changed blinks. (A key function isn't supported natively yet.)
+  /// Each line is one box keyed by its text, so reordered rows slide to their new places; edited rows blink.
   public static let rows = TorphPlugin(named: "rows")
-  /// rows with a `key`: what identifies a line between values (the whole line by default), called
-  /// with each line of every new value, on the main thread.
+  /// rows with a `key` function identifying a line between values, called on the main thread.
   public static func rows(key: @escaping (String) -> String) -> TorphPlugin {
     TorphPlugin(named: "rows", rowKey: key)
   }
-  /// A figure counts through the values between, quick at first and slowing as it arrives: `time`
-  /// in ms (1000), `steps` values on the way (24). Each step is its own morph.
-  /// New text slams down like a rubber stamp, and the line shudders when it lands: `lift`, how much
-  /// bigger it starts (1.8).
+  /// New text slams down like a rubber stamp and the line shudders; `lift` is how much bigger it starts (1.8).
   public static func stamp(lift: Double? = nil) -> TorphPlugin {
     with("stamp", [("lift", lift.map { "\($0)" })])
   }
-  /// Old text backspaces from the end, then the new text types in, caret and all: `keystroke` in ms
-  /// (45).
+  /// Old text backspaces, then new text types in with a caret; `keystroke` in ms (45).
   public static func typewriter(keystroke: Double? = nil) -> TorphPlugin {
     with("typewriter", [("keystroke", keystroke.map { "\($0)" })])
   }
-  /// Leaving text curls up and away like smoke, a letter at a time; new text condenses out of the
-  /// haze: `rise`, how far leaving text rises in em (1.4).
+  /// Leaving text curls away like smoke and new text condenses in; `rise` in em (1.4).
   public static func smoke(rise: Double? = nil) -> TorphPlugin {
     with("smoke", [("rise", rise.map { "\($0)" })])
   }
-  /// Like a cartoon: letters hop to new places, crouching, stretching and landing with a splat; new
-  /// ones drop in and bounce, old ones pop away: `stretch`, the most a letter stretches as a share of
-  /// its size (0.5); `hop`, how high it hops, a CSS length in em or px ("0.6em").
+  /// Cartoon motion: letters hop, stretch and splat; `stretch` as a share of size (0.5), `hop` a CSS length ("0.6em").
   public static func squash(stretch: Double? = nil, hop: String? = nil) -> TorphPlugin {
     with("squash", [("stretch", stretch.map { "\($0)" }), ("hop", hop)])
   }
+  /// A figure counts through the values between: `time` ms (1000), `steps` values (24), each its own morph.
   public static func countup(time: Double? = nil, steps: Int? = nil) -> TorphPlugin {
     with("countup", [("time", time.map { "\($0)" }), ("steps", steps.map { "\($0)" })])
   }
-  /// A host app's counting label: "roll" (default), "direction" or "shift".
-  public static func counter(mode: String? = nil) -> TorphPlugin { with("counter", [("mode", mode)]) }
-  /// A changed word swaps whole, instead of morphing the letters it shares; it moves by the other
-  /// plugins in the list (or the engine's own fade).
+  /// A changed word swaps whole instead of morphing shared letters; motion comes from the other plugins.
   public static let words = TorphPlugin(named: "words")
-  /// A marker: names each figure's parts, 'figure.prefix' … 'figure.suffix', for `markStyles`.
-  public static let figure = TorphPlugin(named: "figure")
-  /// A decoration: fills the text left to right with `colors` (one: solid), replacing its colour.
-  public static func fill(colors: [UIColor]) -> TorphPlugin {
-    with("fill", [], lists: [("colors", colors.map(hex))])
-  }
-
   /// A CSS colour, "#rrggbb" or "#rrggbbaa" (upstream's options are CSS colours).
   private static func css(_ c: UIColor) -> String {
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -256,9 +219,21 @@ public struct TorphPlugin: Equatable, @unchecked Sendable {
   }
 }
 
+// MARK: - Native additions (not in torph; see README "Native additions")
+
+extension TorphPlugin {
+  /// App: a counting label. `mode` "roll" (default), "direction", "shift" or "none".
+  public static func counter(mode: String? = nil) -> TorphPlugin { with("counter", [("mode", mode)]) }
+  /// A marker: names each figure's parts, 'figure.prefix' … 'figure.suffix', for `markStyles`.
+  public static let figure = TorphPlugin(named: "figure")
+  /// App: fills the text left to right with `colors` (one: solid), replacing its colour.
+  public static func fill(colors: [UIColor]) -> TorphPlugin {
+    with("fill", [], lists: [("colors", colors.map(hex))])
+  }
+}
+
 extension TorphTextStyler {
-  /// The value styled run by run (the marks' fields over `style`), nudged points kerned, lines
-  /// aligned by `style.textAlign`.
+  /// The value styled run by run (marks over `style`), nudged points kerned, aligned by `style.textAlign`.
   func attributedString(_ text: String, style: TorphTextStyle, marks: TorphMarks) -> NSAttributedString {
     let ns = text as NSString
     let out = NSMutableAttributedString()
@@ -271,8 +246,7 @@ extension TorphTextStyler {
       if let c = run.color { s.color = c }
       out.append(attributedString(ns.substring(with: run.range), style: s))
     }
-    // React Native's RCTApplyBaselineOffset: one offset for the whole string, from its tallest font,
-    // so a smaller run (a mark's cents) sits on the same baseline rather than centred on its own.
+    // One baseline offset from the tallest font, as React Native, so smaller runs share the baseline.
     if let lineHeight = style.lineHeight, out.length > 0 {
       let height = lineHeight * (style.allowFontScaling ? UIFontMetrics.default.scaledValue(for: 1) : 1)
       var tallest: CGFloat = 0
@@ -281,7 +255,7 @@ extension TorphTextStyler {
       }
       out.addAttribute(.baselineOffset, value: (height - tallest) / 2, range: NSRange(location: 0, length: out.length))
     }
-    // counter's point nudge: the 7 gives up 5pt that the point takes back, so only the point moves.
+    // Counting-label point nudge: the 7 gives up 5pt that the point takes back, so only the point moves.
     for n in marks.pointNudges {
       let at = n.intValue
       guard at > 0, at < out.length else { continue }
@@ -301,11 +275,12 @@ extension TorphTextStyler {
 }
 
 /// torph's options (torph.dev/docs/options).
-public struct TorphMorphOptions: Equatable, Sendable {
-  /// 'classic' | 'blur' | 'slot' | 'slot-down' | 'wave', options as a query ('blur?amount=0.1em').
+public struct TextMorphOptions: Equatable, Sendable {
+  /// Native addition: the plugin list as the engine's string, 'blur?amount=0.1em|words'. Set it with
+  /// `plugins` (TextMorph's `.plugins(_:)`, TextMorphView's `plugins`) rather than by hand.
   public var preset: String
   /// Milliseconds per morph; nil: 400, or a spring's own.
-  public var durationMs: Double?
+  public var duration: Double?
   /// A CSS easing (keyword, cubic-bezier(), linear()) or 'spring(stiffness, damping, mass, precision)'.
   public var ease: String
   /// For splitting words and reading numbers; '' = 'en'.
@@ -315,10 +290,10 @@ public struct TorphMorphOptions: Equatable, Sendable {
   /// Outline the boxes the engine moves.
   public var debug: Bool
 
-  public init(preset: String = "classic", durationMs: Double? = nil, ease: String = "", locale: String = "",
+  public init(preset: String = "classic", duration: Double? = nil, ease: String = "", locale: String = "",
               disabled: Bool = false, respectReducedMotion: Bool = true, debug: Bool = false) {
     self.preset = preset
-    self.durationMs = durationMs
+    self.duration = duration
     self.ease = ease
     self.locale = locale
     self.disabled = disabled
@@ -406,19 +381,18 @@ public final class TorphSystemStyler: TorphTextStyler {
   }
 }
 
-/// A layout system that sizes the view itself (React Native's Yoga): it measures each value
-/// apart from drawing, and eases the size with the morph's clock. Without one, the view sizes
-/// itself (intrinsicContentSize) and eases its own size.
+/// A host layout that owns the view's size (React Native's Yoga) and eases it on the morph's clock.
+/// Without one, the view sizes itself (intrinsicContentSize).
 @MainActor
 public protocol TorphExternalSizing: AnyObject {
   /// The size the current value lays out at (the host's measurement), nil until known.
-  func target(for view: TorphTextView) -> CGSize?
+  func target(for view: TextMorphView) -> CGSize?
   /// The running change began at `startMs` and it is `nowMs`: lay out at once.
-  func tick(_ view: TorphTextView, startMs: Double, nowMs: Double)
+  func tick(_ view: TextMorphView, startMs: Double, nowMs: Double)
   /// Whether the size still eases at `nowMs`.
-  func active(_ view: TorphTextView, nowMs: Double) -> Bool
+  func active(_ view: TextMorphView, nowMs: Double) -> Bool
   /// The view went (unmounted, recycled).
-  func forget(_ view: TorphTextView)
+  func forget(_ view: TextMorphView)
 }
 
 /// Draws a glyph range exactly as RCTParagraphTextView draws its whole range: UIView -drawRect.
@@ -456,16 +430,15 @@ final class TorphDrawView: UIView {
   }
 }
 
-/// Text that morphs to each new value (torph), drawn with TextKit. Use it from UIKit directly,
-/// wrap it for SwiftUI, or through the React Native component.
+/// Text that morphs to each new value (torph). Use it from UIKit, wrap it for SwiftUI, or via React Native.
 @MainActor
-open class TorphTextView: UIView {
+open class TextMorphView: UIView {
   /// The value shown. Set it with `setText`.
   public private(set) var text = ""
-  /// The caret for a single-number value (upstream cursorIndex): caret matching instead of place matching.
-  public private(set) var cursor: Int?
+  /// The caret for a single-number value: caret matching instead of place matching.
+  public private(set) var cursorIndex: Int?
   public var style = TorphTextStyle() { didSet { if style != oldValue { setNeedsRender() } } }
-  public var options = TorphMorphOptions() { didSet { if options != oldValue { setNeedsRender() } } }
+  public var options = TextMorphOptions() { didSet { if options != oldValue { setNeedsRender() } } }
   public var styler: TorphTextStyler = TorphSystemStyler() { didSet { shown = nil; setNeedsRender() } }
   /// The plugin list, as the engine composes it (sets `options.preset`).
   public var plugins: [TorphPlugin] {
@@ -487,8 +460,7 @@ open class TorphTextView: UIView {
   private static func maskFn(_ member: String) -> Bool {
     member.hasPrefix("mask?") && member.split(separator: "?", maxSplits: 1).last!.split(separator: "&").contains("from=fn")
   }
-  /// mask's side for the next change, computed by the host (React Native: on the JS or UI runtime
-  /// with the author's function); nil: `plugins`' closure, else the look's own.
+  /// mask's side for the next change, set by the host (React Native); nil: the `plugins` closure, else the look's own.
   public var maskSide: String? { didSet { if maskSide != oldValue { setNeedsRender() } } }
   /// The side for a change from `from` to `to`: the host's, else the closure's, else none.
   private func side(from: String, to: String) -> String? {
@@ -496,8 +468,7 @@ open class TorphTextView: UIView {
     if let maskSide { return maskSide }
     return maskFrom?(from, to)
   }
-  /// rows' keys for the current text, line by line, computed by the host (React Native: on the JS
-  /// or UI runtime with the author's function); nil: `plugins`' closure, else each line itself.
+  /// rows' keys for the current text, set by the host (React Native); nil: the `plugins` closure, else each line.
   public var rowKeys: [String]? { didSet { if rowKeys != oldValue { setNeedsRender() } } }
   /// rows' keys for `value`: the host's, else the closure's, else none (each line its own key).
   private func rowKeys(for value: String) -> [String]? {
@@ -524,13 +495,11 @@ open class TorphTextView: UIView {
   /// The next change cut a morph short.
   public var onAnimationCancel: (() -> Void)?
 
-  /// What draws: the text at rest and the moving pieces. Normally a plain subview; with a gradient,
-  /// the gradient's mask.
+  /// What draws: the text at rest and the moving pieces; with a fill, the gradient's mask.
   private let canvas = UIView()
   private var gradientView: UIView?
   private let fill = CAGradientLayer()
-  /// The previous value's line box while a change runs: the gradient spans both (their union), as
-  /// reference counting label spans every live string's.
+  /// The previous value's line box while a change runs: the gradient spans both.
   private var morphingFrom: CGRect?
   private lazy var engine = TorphEngineRenderer(host: canvas)
   private let container = TorphContainerSize()
@@ -571,44 +540,26 @@ open class TorphTextView: UIView {
 
   public required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-  /// Shows `text`, morphing from what is shown (the first value appears without motion). Now.
-  public func setText(_ text: String, cursor: Int? = nil) {
+  /// Shows `text`, morphing from what is shown (the first value appears without motion).
+  public func setText(_ text: String, cursorIndex: Int? = nil) {
     self.text = text
     fromHost = true
-    self.cursor = cursor
+    self.cursorIndex = cursorIndex
     render()
   }
 
   /// Sets everything at once and renders on the next run loop turn, with whatever else changed
   /// meanwhile (a host that sets props, then lays out).
-  public func update(text: String, cursor: Int?, style: TorphTextStyle, options: TorphMorphOptions,
+  public func update(text: String, cursorIndex: Int?, style: TorphTextStyle, options: TextMorphOptions,
                      markStyles: [String: TorphMarkStyle] = [:], numberSymbols: TorphNumberSymbols? = nil) {
     self.text = text
     fromHost = true
-    self.cursor = cursor
+    self.cursorIndex = cursorIndex
     self.style = style
     self.options = options
     self.markStyles = markStyles
     self.numberSymbols = numberSymbols
     setNeedsRender()
-  }
-
-  /// Testing: holds every morph `ms` after its change on a virtual clock; NaN resumes the live clock.
-  public func seek(_ ms: Double) {
-    engine.seek(ms)
-  }
-
-  /// Testing: what the screen shows around the view (blur ladder included).
-  public func snapshot(padding: CGFloat = 0) -> UIImage? {
-    guard let window else { return nil }
-    let rect = convert(bounds, to: window).insetBy(dx: -padding, dy: -padding)
-    let format = UIGraphicsImageRendererFormat()
-    format.scale = window.screen.scale
-    format.preferredRange = .standard
-    return UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
-      window.drawHierarchy(in: CGRect(origin: CGPoint(x: -rect.minX, y: -rect.minY), size: window.bounds.size),
-                           afterScreenUpdates: true)
-    }
   }
 
   /// The host is done with the view (React Native: unmounted or recycled).
@@ -655,7 +606,6 @@ open class TorphTextView: UIView {
 
   private func scale() -> CGFloat { window?.screen.scale ?? traitCollection.displayScale }
 
-  /// The value: text and everything that shapes it. A new wrap width is not a new value: it reflows.
   /// The engine's marks for the value: its runs, and the keys for what shapes and what paints it.
   private func currentMarks() -> TorphMarks {
     let symbols = numberSymbols ?? .of(Locale(identifier: options.locale.isEmpty ? "en" : options.locale))
@@ -675,8 +625,7 @@ open class TorphTextView: UIView {
   }
 
   private func styled(_ marks: TorphMarks) -> NSAttributedString {
-    // Under a fill the glyphs are only its mask: drawn black, as the label draws its masking
-    // content, whatever colour the style or marks give them.
+    // Under a fill the glyphs are only its mask, so draw them black.
     guard filled else { return styler.attributedString(text, style: style, marks: marks) }
     var black = style
     black.color = .black
@@ -703,7 +652,7 @@ open class TorphTextView: UIView {
     }
   }
 
-  // MARK: Value tweens (C7, countup)
+  // MARK: Value tweens (countup)
 
   /// A tween in flight: the destination, its steps, the next one due, and when the first landed on
   /// the renderer's clock (each step is due that long after it).
@@ -713,14 +662,14 @@ open class TorphTextView: UIView {
   private var fromHost = false
   /// The value on screen (the last rendered), which mid-tween is a step.
   private var displayed: String?
-  /// Testing: what the last tween did as it started, in order ("a11y <text>", "timer <ms>").
+  /// Testing only: see DEVELOPMENT.md.
   public private(set) var tweenTrace: [String] = []
-  /// While a later step (not the host) changes the text: the renderer's start and cancel stay
-  /// silent, as upstream's passing() does; the tween completes or cancels once.
+  /// While a later step (not the host) changes the text, start and cancel stay silent (upstream's
+  /// passing()); the tween completes or cancels once.
   private var stepping = false
 
-  /// A new value from the host: under countup it counts there from what is shown, step by step
-  /// (upstream morph() → play()); false: it morphs at once.
+  /// A new value from the host: under countup it counts there step by step (upstream morph() → play());
+  /// false: it morphs at once.
   private func beginTween(to destination: String) -> Bool {
     tween = nil
     guard let from = displayed, from != destination, shown != nil else { return false }
@@ -815,11 +764,10 @@ open class TorphTextView: UIView {
     shownPaint = paintKey(marks)
     engineConfigured = options
     if engine.show(text: text, layout: layout, size: size, preset: options.preset, fontSize: style.fontSize,
-                   durationMs: options.durationMs ?? .nan, ease: options.ease, key: key, locale: options.locale,
-                   cursor: cursor, rowKeys: rowKeys(for: text), side: side, disabled: options.disabled,
+                   durationMs: options.duration ?? .nan, ease: options.ease, key: key, locale: options.locale,
+                   cursor: cursorIndex, rowKeys: rowKeys(for: text), side: side, disabled: options.disabled,
                    respectReducedMotion: options.respectReducedMotion, debug: options.debug) {
-      // The previous value's box counts while some of it is still leaving (the label keeps a string
-      // alive through its dying characters).
+      // The previous value's box counts while some of it is still leaving.
       if let previous, engine.leaves { morphingFrom = morphingFrom.map { $0.union(previous) } ?? previous }
       canvas.subviews.filter { ($0 as? TorphDrawView)?.drawsAll == true }.forEach { $0.removeFromSuperview() }
     } else {
@@ -830,7 +778,7 @@ open class TorphTextView: UIView {
   }
 
   /// The options the engine last planned with: new options with the same text still re-plan.
-  private var engineConfigured: TorphMorphOptions?
+  private var engineConfigured: TextMorphOptions?
 
   private func showWhole(_ layout: TorphTextLayout, size: CGSize) {
     canvas.subviews.forEach { $0.removeFromSuperview() }
@@ -843,8 +791,7 @@ open class TorphTextView: UIView {
 
   // MARK: Gradient
 
-  /// The fill decoration: a gradient (or one colour, solid) takes the canvas as its mask, the
-  /// text's coverage, moving pieces included.
+  /// The fill decoration: a gradient (or solid colour) masked by the canvas, moving pieces included.
   private func applyFill() {
     let fillColors = engine.fillColors
     if !fillColors.isEmpty {
@@ -877,8 +824,7 @@ open class TorphTextView: UIView {
     return used.isNull || used.isEmpty ? CGRect(origin: .zero, size: size) : used
   }
 
-  /// Across the current value's lines (and the previous value's while a change runs), widened by
-  /// 5% each side: reference counting label.boundingRectForContent.
+  /// Across the current (and, mid-change, previous) value's lines, widened by 5% each side.
   private func layoutGradient() {
     guard gradientView != nil, let shown else { return }
     var box = Self.lineBox(shown.layout, size: shown.size)
@@ -886,18 +832,17 @@ open class TorphTextView: UIView {
     box = box.insetBy(dx: -box.width * 0.05, dy: 0)
     CATransaction.begin()
     CATransaction.setDisableActions(true)
-    // Tall enough for whatever moves past the line (wheels turning, text rising), as the label's
-    // gradient covers its whole drawing inset.
+    // Tall enough for whatever moves past the line (turning wheels, rising text).
     let height = max(bounds.height, shown.size.height)
     fill.frame = CGRect(x: box.minX, y: -height, width: box.width, height: height * 3)
     CATransaction.commit()
   }
 }
 
-extension TorphTextView: TorphSizeDriver {
+extension TextMorphView: TorphSizeDriver {
   func start(atMs startMs: Double, animated: Bool) {
     guard externalSizing == nil, let shown else { return }
-    container.begin(withTarget: shown.size, valueKey: shown.key, durationMs: options.durationMs ?? .nan,
+    container.begin(withTarget: shown.size, valueKey: shown.key, durationMs: options.duration ?? .nan,
                     ease: options.ease, preset: options.preset, startMs: startMs, animate: animated && animatesSize)
     sizeNow = startMs
     invalidateIntrinsicContentSize()
@@ -926,4 +871,26 @@ extension TorphTextView: TorphSizeDriver {
 }
 
 // Main-actor isolated, so safe to hand between isolation domains; Swift doesn't infer it for an open class.
-extension TorphTextView: @unchecked Sendable {}
+extension TextMorphView: @unchecked Sendable {}
+
+// MARK: - Testing (native addition; not for apps, see DEVELOPMENT.md)
+
+extension TextMorphView {
+  /// Holds every morph `ms` after its change; NaN resumes the live clock.
+  public func seek(_ ms: Double) {
+    engine.seek(ms)
+  }
+
+  /// The view as drawn, padded by `padding`.
+  public func snapshot(padding: CGFloat = 0) -> UIImage? {
+    guard let window else { return nil }
+    let rect = convert(bounds, to: window).insetBy(dx: -padding, dy: -padding)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = window.screen.scale
+    format.preferredRange = .standard
+    return UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
+      window.drawHierarchy(in: CGRect(origin: CGPoint(x: -rect.minX, y: -rect.minY), size: window.bounds.size),
+                           afterScreenUpdates: true)
+    }
+  }
+}

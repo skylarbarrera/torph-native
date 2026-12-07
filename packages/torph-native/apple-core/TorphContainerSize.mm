@@ -32,8 +32,7 @@
     }
   }
   timing.preset = torph::presetNamed(std::string(preset.UTF8String));
-  // The whole key: it separates its parts with NULs, where UTF8String would stop (then every value
-  // of the same text looked the same, and a style change snapped instead of easing).
+  // The whole key: its parts are NUL-separated, where UTF8String would stop.
   NSData *key = [valueKey dataUsingEncoding:NSUTF8StringEncoding];
   _size.begin({target.width, target.height}, std::string(static_cast<const char *>(key.bytes), key.length), timing,
               startMs, animate);

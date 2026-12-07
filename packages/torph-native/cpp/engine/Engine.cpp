@@ -322,8 +322,7 @@ SegmentPlugin Engine::numbersPlugin() {
     return ctx.previous ? number(w, ctx.split(), ctx.cursor, platform.decimal, id)
                         : number(w, {}, std::nullopt, u".", id);
   };
-  // Numbers share too few characters to pair with each other, so they all
-  // collapse to one token.
+  // Numbers share too few characters to pair, so they all share one token.
   p.token = [](const Text &) { return Text(u"#"); };
   // A matching numeric skeleton beats shared characters.
   p.affinity = [](const Text &a, const Text &b) -> std::optional<double> {
@@ -336,8 +335,7 @@ SegmentPlugin Engine::numbersPlugin() {
 
 SegmentPlugin Engine::odometerPlugin(int trend) {
   auto p = numbersPlugin();
-  // Cut from the old word's letters, as the engine always has (upstream reads
-  // `previous` whole; the same characters either way).
+  // Upstream reads `previous` whole; cutting the old letters gives the same characters.
   p.segment = [this, trend](const Text &w, const SegmentContext &ctx) {
     auto id = [&] { return ctx.id(std::nullopt); };
     return wheels(w, ctx.previous ? ctx.split() : Segments{}, trend, id);
@@ -346,8 +344,7 @@ SegmentPlugin Engine::odometerPlugin(int trend) {
 }
 
 namespace {
-// String.prototype.toLowerCase's one-code-point mappings, generated from
-// JavaScript (every code point whose lower case is one code point): runs of
+// toLowerCase's one-code-point mappings, generated from JavaScript: runs of
 // [first, last] mapping by +delta, every `stride`-th code point.
 struct LowerRun {
   char32_t first, last;
@@ -783,9 +780,8 @@ const SegmentPlugin *claimant(const std::vector<SegmentPlugin> &plugins,
 }
 } // namespace
 
-// upstream pluginIds(): IDs for one plugin within one segmentation. Fresh IDs
-// count up for good (here the engine's one counter), so one can't meet an ID a
-// box still carries from an earlier morph.
+// Upstream pluginIds(). Fresh IDs come from the engine's counter, so they never
+// collide with an ID a box still carries from an earlier morph.
 std::function<Text(const std::optional<Text> &)>
 Engine::pluginIds(const SegmentPlugin &plugin, IdAllocator &alloc) {
   Text prefix = Text(u"\0p", 2) + plugin.name + Text(1, u'\0');

@@ -1,9 +1,6 @@
 package torph.core
 
-/**
- * The engine's container size for a self-sizing view (Container.hpp), in px: it eases from the
- * size it has to each new value's, as upstream's root does. Main thread.
- */
+/** The engine's eased container size for a self-sizing view (Container.hpp), in px. Main thread. */
 internal class TorphContainerSize {
   private var ptr = TorphEngine.nativeSizeCreate()
 
@@ -12,7 +9,7 @@ internal class TorphContainerSize {
     ptr = 0
   }
 
-  // A view nobody drops (a plain Android app) still frees its size with it.
+  // Frees native memory even if the view is never explicitly closed.
   @Suppress("deprecation")
   protected fun finalize() = close()
 
@@ -25,10 +22,6 @@ internal class TorphContainerSize {
   fun active(nowMs: Double) = ptr != 0L && TorphEngine.nativeSizeActive(ptr, nowMs)
 }
 
-/**
- * The shared C++ engine's Session (matching + motion) for one text view. Main thread only.
- * After close() every call is a no-op: work posted before a view was dropped can still arrive.
- */
 /** A run of the text and what the marks set on it (null: the base style's). */
 internal class TorphMarkRun(
   val start: Int,
@@ -43,6 +36,10 @@ internal class TorphMarkRun(
 /** The engine's marks for one value (Marks.hpp): its runs, its keys and counter's nudged points. */
 internal class TorphMarks(val runs: List<TorphMarkRun>, val metricKey: String, val paintKey: String, val pointNudges: IntArray)
 
+/**
+ * The C++ engine's Session (matching and motion) for one text view. Main thread only.
+ * Calls after close() are no-ops, since posted work can arrive after a view is dropped.
+ */
 internal class TorphEngine(decimal: String, group: String, locale: String) {
   private var ptr = nativeCreate(decimal, group, locale)
   val closed: Boolean get() = ptr == 0L
@@ -53,26 +50,26 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
   }
 
   fun setPreset(name: String) = !closed && nativeSetPreset(ptr, name)
-  /** A new locale: what is shown stays, the next change reads with it. */
+  /** A new locale applies from the next change. */
   fun setLocale(decimal: String, group: String, locale: String) {
     if (!closed) nativeSetLocale(ptr, decimal, group, locale)
   }
-  /** lineClearPx 0: upstream's own rule (a line plus the slot padding, per change). */
+  /** lineClearPx 0: upstream's rule (a line plus the slot padding). */
   fun configure(durationMs: Double, reducedMotion: Boolean, fontSizePx: Double, lineClearPx: Double, slotTopPx: Double, slotBottomPx: Double, rtl: Boolean) {
     if (!closed) nativeConfigure(ptr, durationMs, reducedMotion, fontSizePx, lineClearPx, slotTopPx, slotBottomPx, rtl)
   }
   /** A spring's own duration, NaN for a curve, or -1 if the engine can't read it. */
   fun setEase(ease: String): Double = if (closed) -1.0 else nativeSetEase(ptr, ease)
   val maxBlur: Double get() = if (closed) 0.0 else nativeMaxBlur(ptr)
-  /** The glyphs the look's slots must clear (its slot padding is measured on them). */
+  /** Glyphs the look's slot padding is measured on. */
   val slotInk: String get() = if (closed) "" else nativeSlotInk(ptr)
-  /** counter: fade what follows the figure's prefix while they overlap (dropped under a fill). */
+  /** counter: fade what follows the figure's prefix while they overlap (not under a fill). */
   val prefixFade: Boolean get() = !closed && nativePrefixFade(ptr)
   /** The fill decoration's colours, ARGB; empty for none. */
   val fill: IntArray get() = if (closed) IntArray(0) else nativeFill(ptr)
   /** The colour the last change flashes (trend), ARGB; 0 for none. */
   val tint: Int get() = if (closed) 0 else nativeTint(ptr)
-  /** C8: neon's glow colour (ARGB; 0: the text's own), then glitch's split pair (right, left) if any. Read once per look. */
+  /** neon's glow colour (ARGB; 0 = text colour), then glitch's split pair (right, left) if any. */
   val shadowColors: IntArray get() = if (closed) IntArray(1) else nativeShadowColors(ptr)
 
   /** The new value's segments, in text order: (id, text). */
@@ -104,7 +101,7 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
     if (!closed) nativeLayout(ptr, geometry, nowMs, letterIds, letterBoxes, joinsNext)
   }
 
-  /** C6: each box's substitutes this change (Frame glyph k draws the k-th), by ID. */
+  /** Each box's substitute texts for this change, by ID (Frame glyph k draws the k-th). */
   fun substitutes(): Map<String, List<String>> {
     if (closed) return emptyMap()
     val flat = nativeSubstitutes(ptr)
@@ -119,30 +116,27 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
     return out
   }
 
-  /** Device px per CSS px: a plugin option given in CSS px (squash's hop) is scaled by it. */
+  /** Device px per CSS px, for plugin options given in CSS px. */
   fun setCssPx(px: Double) {
     if (!closed) nativeSetCssPx(ptr, px)
   }
 
-  /**
-   * Whether a leaving slot box (or one a transform list scales) starts from whole CSS px, as
-   * upstream places it (true, the engine's default), or from where the paragraph drew it.
-   */
+  /** Whether leaving slot boxes start from whole CSS px as upstream (default) or from where they were drawn. */
   fun setWholePixelExits(on: Boolean) {
     if (!closed) nativeSetWholePixelExits(ptr, on)
   }
 
-  /** Testing: the oracle's script clock starts at [origin] ms (scramble's frame grid and seeded RNG). */
+  /** Testing: starts the script clock at [origin] ms (seeds scramble's frame grid and RNG). */
   fun scriptClock(origin: Double) {
     if (!closed) nativeScriptClock(ptr, origin)
   }
 
-  /** mask's `from` as a function: the side it picked for the next change (null: the look's own). */
+  /** Side picked by mask's `from` function for the next change (null: the look's own). */
   fun setSide(side: String?) {
     if (!closed) nativeSetSide(ptr, side ?: "")
   }
 
-  /** TorphFrame.STRIDE floats per frame (see TorphCoreJni.cpp), then their IDs. */
+  /** TorphFrame.STRIDE floats per frame, then their IDs. */
   fun sample(nowMs: Double): Pair<FloatArray, Array<String>> =
     if (closed) FloatArray(0) to emptyArray() else nativeSample(ptr, nowMs) to nativeFrameIds(ptr)
   fun active(nowMs: Double) = !closed && nativeActive(ptr, nowMs)
@@ -180,7 +174,6 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
     }
 
     init {
-      // The engine and its JNI only: no React Native.
       System.loadLibrary("torphcore")
     }
 
@@ -209,8 +202,7 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
     @JvmStatic private external fun nativeTween(from: String, to: String, preset: String): Array<String>
     @JvmStatic private external fun nativeRootOffset(ptr: Long, nowMs: Double): DoubleArray
 
-    /** C7: the values `from` counts through to `to` under the plugin list `preset` (countup), with
-     * each one's time in ms from the start; empty when it doesn't tween. */
+    /** countup: the values from `from` to `to`, each with its time in ms; empty when it doesn't tween. */
     @JvmStatic fun tween(from: String, to: String, preset: String): List<Pair<String, Double>> {
       val flat = nativeTween(from, to, preset)
       return (flat.indices step 2).map { flat[it] to flat[it + 1].toDouble() }
@@ -224,7 +216,7 @@ internal class TorphEngine(decimal: String, group: String, locale: String) {
     @JvmStatic private external fun nativeFrameIds(ptr: Long): Array<String>
     @JvmStatic private external fun nativeActive(ptr: Long, nowMs: Double): Boolean
 
-    /** Testing (TorphFrame.roundTrip): two known Frames through the same writer as `sample`, and their IDs. */
+    /** Testing: two known frames through the same writer as `sample`, for TorphFrame.roundTrip. */
     fun debugFrames(negative: Boolean = false): FloatArray = nativeDebugFrames(negative)
     fun debugFrameIds(): Array<String> = nativeDebugFrameIds()
     @JvmStatic private external fun nativeDebugFrames(negative: Boolean): FloatArray

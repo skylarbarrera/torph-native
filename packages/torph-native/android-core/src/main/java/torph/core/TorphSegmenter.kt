@@ -6,9 +6,8 @@ import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 /**
- * The engine's own segmentation, as upstream exports it: segmentText, diffSegments and
- * segmentNumber, for the testbench's checks. One engine, so a fresh ID never repeats one already
- * handed out. Segments are JSON arrays of { id, string, kind? }; IDs hold NULs, which JSON escapes.
+ * The engine's segmentation as upstream exports it (segmentText, diffSegments, segmentNumber).
+ * Segments are JSON arrays of { id, string, kind? }; IDs may contain NULs.
  */
 class TorphSegmenter {
   private var ptr = nativeCreate()

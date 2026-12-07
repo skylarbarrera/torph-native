@@ -1,5 +1,4 @@
-// torph's core for Android apps: TorphTextView (torph.core) and the engine (libtorphcore.so).
-// No React Native. The React Native module builds on it (../android).
+// torph core for Android: TextMorphView and the native engine. No React Native dependency.
 buildscript {
   repositories {
     google()
@@ -27,7 +26,7 @@ android {
     externalNativeBuild {
       cmake {
         cppFlags "-frtti -fexceptions -Wall -Wextra"
-        // As React Native's library builds it: debug builds run the engine at speed too.
+        // Optimize debug builds too, as React Native does.
         buildTypes {
           debug { cppFlags "-O1 -g" }
           release { cppFlags "-O2" }
@@ -58,6 +57,6 @@ repositories {
 }
 
 dependencies {
-  // React Native's own <Text> is an AppCompatTextView; the core draws with the same.
+  // Matches React Native's <Text>, which is an AppCompatTextView.
   implementation "androidx.appcompat:appcompat:1.7.0"
 }

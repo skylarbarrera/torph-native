@@ -6,18 +6,15 @@
 #include <limits>
 #include <sstream>
 #include <stdexcept>
-// JavaScript reference arithmetic does not fuse multiply-add operations.
-// A fused midpoint can change the 24-step bezier search branch.
+// Match JavaScript arithmetic: a fused multiply-add can change the bezier search.
 #if defined(__clang__)
 #pragma clang fp contract(off)
 #endif
 namespace torph {
 namespace {
-// Times are ms in doubles: a clock that lands exactly on start + duration
-// reads the elapsed time back up to a few ulps short.
+// A clock landing exactly on start + duration can read a few ulps short.
 constexpr double kTimeEpsilon = 1e-9;
-// Frame-grid comparisons: clock times reach 1e7 ms on devices, where a sum is
-// off by ~1e-9 ms (C6's frame grid).
+// Device clocks reach 1e7 ms, where frame-grid sums are off by ~1e-9 ms.
 constexpr double kFrameEpsilon = 1e-6;
 std::string trim(std::string s) {
   auto start = s.find_first_not_of(" \t\r\n");
@@ -188,22 +185,19 @@ std::optional<Curve> parseEasing(const std::string &input) {
     for (size_t j = i; j < next; ++j)
       stops[j] = start + step * (j - i + 1);
   }
-  // Match the source's map against the original predecessor, not an in-place
-  // scan.
+  // Match against the original predecessor, not an in-place scan.
   auto original = stops;
   for (size_t i = 1; i < stops.size(); ++i)
     stops[i] = std::max(original[i], original[i - 1]);
   return linear(values, stops);
 }
-// An effect's keyframe or timing easing: parseEasing's, plus CSS steps()
-// (C1; glitch's and neon's hard cuts). The morph's own ease never steps.
+// parseEasing plus CSS steps() for effect keyframes (glitch, neon). The morph's ease never steps.
 std::optional<Curve> parseEffectEasing(const std::string &input) {
   auto s = trim(input);
   for (char &c : s)
     c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   if (s.starts_with("steps(") && s.back() == ')') {
-    // CSS steps(n[, position]), without the before flag (Web Animations
-    // applies it only at an effect's own start, where fill decides).
+    // CSS steps(n[, position]) without the before flag; fill covers the effect's start.
     auto parts = split(s.substr(6, s.size() - 7), ',');
     if (parts.empty() || parts.size() > 2)
       return {};
@@ -337,7 +331,7 @@ AxisSample Axis::sample(double now) const {
   double elapsed = now - startedAt - delay;
   if (elapsed < 0)
     return {under ? under->sample(now).value : from, 0, false};
-  // A clock that lands on start + duration reads it back a rounding short.
+  // A clock landing on start + duration can read a rounding short.
   if (duration == 0 || elapsed >= duration - kTimeEpsilon)
     return {to, 0, true};
   double t = elapsed / duration;
@@ -401,7 +395,7 @@ void Axis::retarget(double target, double now, double d, Curve easing,
   }
   animate(state.value, target, now, d, std::move(easing));
   // Upstream displays a sampled linear() but computes carry velocity from the
-  // analytic curve. Preserve both rather than silently changing either path.
+  // analytic curve; keep both.
   if (sampled)
     renderedCurve = *sampled;
 }
@@ -445,7 +439,7 @@ std::map<Text, std::optional<Text>> exitAnchors(const std::vector<Text> &ids,
 }
 
 namespace {
-// upstream utils/replace-animate.ts
+// Upstream utils/replace-animate.ts.
 constexpr double kGroupScale = .8, kExitFade = .45, kEnterFade = .35;
 bool isBreak(const Box &b) { return b.segment.text == u"\n"; }
 // Maximal stretches of members adjacent in `all` (upstream replacedRuns).
@@ -480,11 +474,7 @@ constexpr uint32_t kWaitX = 1u << kChannels, kWaitY = 1u << (kChannels + 1);
 double combine(Channel c, double under, double v) {
   return c == Channel::Scale ? under * v : under + v;
 }
-// The CSS property an effect's channel is (upstream animates CSS properties,
-// and animateFrom cancels an animation when a new one shares one): translation
-// and rotation are `transform`, so is a transform's scale; the `scale`
-// property is its own; then opacity, filter (blur), clip-path, colour (tint)
-// and the wheel.
+// The CSS property behind a channel; animateFrom cancels animations that share one.
 enum : uint32_t { kTransform = 1, kScaleProperty = 2, kOpacity = 4, kFilter = 8, kClip = 16, kColor = 32, kWheel = 64, kShadow = 128, kTextShadow = 256 };
 uint32_t propertyOf(Channel c, bool transformScale) {
   switch (c) {
@@ -529,7 +519,7 @@ uint32_t propsOf(const Effect &e) {
       m |= kTransform;
   return m;
 }
-// The channels an effect drives (bits): a transform list drives X and Y.
+// The channels an effect drives (bits); a transform list drives X and Y.
 uint32_t channelsOf(const Effect &e) {
   uint32_t m = 0;
   for (auto &k : e.keyframes)
@@ -552,7 +542,6 @@ std::shared_ptr<const Preset> classic() {
   static const auto preset = std::make_shared<const Preset>(classicPreset());
   return preset;
 }
-// The morph's ease and duration: the preset's spring if it has one.
 std::pair<double, Curve> easeOf(const TransitionOptions &o, const Preset &p) {
   if (p.ease)
     return *p.ease;
@@ -568,7 +557,7 @@ bool jsSpace(char16_t c) {
          (c >= 0x2000 && c <= 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x202F ||
          c == 0x205F || c == 0x3000 || c == 0xFEFF;
 }
-// mulberry32, as the goldens recorder and the oracle page seed Math.random.
+// mulberry32, matching how the goldens recorder seeds Math.random.
 double mulberry(uint32_t &a) {
   a = a + 0x6D2B79F5u;
   uint32_t t = a;
@@ -576,8 +565,7 @@ double mulberry(uint32_t &a) {
   t ^= t + (t ^ (t >> 7)) * (t | 61u);
   return double(t ^ (t >> 14)) / 4294967296.0;
 }
-// upstream lookalike path(): the glyphs between `from` and `to`, along one
-// family, or out of one and into the other, ending on `to`.
+// Upstream lookalike path(): glyphs from `from` to `to` along one family or across two.
 std::vector<Text> lookPath(const Text &from, const Text &to, const std::vector<Text> &families) {
   auto family = [&](const Text &c) -> const Text * {
     for (auto &f : families)
@@ -609,7 +597,7 @@ Text upper(Text t) {
       c = char16_t(c - u'a' + u'A');
   return t;
 }
-// upstream flap drum(): the faces from `from` round to `to`, the last `flips`.
+// Upstream flap drum(): faces from `from` round to `to`, the last `flips`.
 std::vector<Text> drum(const Text &from, const Text &to, const Text &set, int flips) {
   auto end = set.find(upper(to));
   if (to.empty() || end == Text::npos || upper(to).size() != 1)
@@ -626,7 +614,7 @@ std::vector<Text> drum(const Text &from, const Text &to, const Text &set, int fl
   return turns;
 }
 
-// C5: transform lists, as CSS Transforms 2 interpolates them.
+// Transform lists, interpolated as CSS Transforms 2 does.
 using Fn = Transition::Fn;
 using Affine = Transition::Affine;
 constexpr double kPi = 3.14159265358979323846;
@@ -668,8 +656,7 @@ Fn identityOf(const Fn &f) {
     i.v = {1, 0, 0, 1, 0, 0};
   return i;
 }
-// Blink's 2D decomposition (the 3D one's, for a flat matrix): translate,
-// rotate, an xy shear, then scale.
+// Blink's 2D decomposition: translate, rotate, xy shear, then scale.
 struct Decomposed {
   double tx = 0, ty = 0, sx = 1, sy = 1, skew = 0, angle = 0;
 };
@@ -738,15 +725,8 @@ Affine blendLists(std::vector<Fn> a, std::vector<Fn> b, double t) {
 }
 } // namespace
 
-// plugins/glitch frames(): `cuts` sliced frames, each a random band (clip
-// top, then bottom), shove, skew and split, shrinking to nothing by the last
-// cut, and a clean last frame; an arriving box shoved from its layout move
-// back to its place, a leaving one out to it. Draws as upstream's source
-// order: top, split, bottom, shove, skew, then (leaving) whether it dims. The
-// transform is a C5 list per keyframe (`translate(…) skewX(…)`; the last
-// `none`, or the leaving box's translate), so the skew goes through the 2D
-// linear part (Frame::ma…md) about the box's centre. Fills `e.keyframes` and
-// `e.transforms`.
+// Upstream plugins/glitch frames(): `cuts` random sliced frames shrinking to
+// nothing, then a clean one. Draws follow upstream's source order.
 static void glitchFrames(Effect &e, const Effect::Glitch &g, uint32_t &rng) {
   auto random = [&](double min, double max) { return min + mulberry(rng) * (max - min); };
   auto px = [](double v) { return Amount{v, 0, 0, 0, 0}; };
@@ -839,16 +819,14 @@ double Transition::Running::apply(Channel c, double under, double now) const {
     p = 1;
   } else
     p = (local - delay) / duration;
-  // The effect's easing transforms the whole iteration's progress.
   if (easing)
     p = easing(p);
-  // Property-specific keyframes, with neutral ones (the underlying value) at
-  // 0 and 1 where none sets the channel.
+  // Neutral keyframes (the underlying value) at 0 and 1 where none sets the channel.
   struct K {
     double offset, value;
     const Curve *easing;
   };
-  // glitch's cuts can be many: past the buffer, a reused one per thread.
+  // Glitch can have many cuts: past the buffer, reuse one per thread.
   std::array<K, 32> small;
   thread_local std::vector<K> large;
   K *ks = small.data();
@@ -977,8 +955,7 @@ std::optional<Transition::Affine> Transition::Running::applyList(const std::vect
   if (!at)
     return std::nullopt;
   double p = *at;
-  // Property-specific keyframes, neutral ones (the underlying list) at 0
-  // and 1 where none sets the transform.
+  // Neutral keyframes (the underlying list) at 0 and 1 where none sets the transform.
   struct K {
     double offset;
     const std::vector<Fn> *list;
@@ -1067,8 +1044,7 @@ double Transition::value(const Track &t, Channel c, double now) const {
     return c == Channel::X ? m.e : m.f;
   }
   double v = t.channel[at(c)].sample(now).value;
-  // A chained effect that has begun cancelled the ones before it (on what it
-  // animates).
+  // A chained effect that has begun cancelled the earlier ones it overlaps.
   size_t from = 0;
   for (size_t i = 0; i < t.effects.size(); ++i) {
     auto &e = t.effects[i];
@@ -1169,8 +1145,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     return;
   }
   started.clear();
-  // C6 scramble: draws upstream never made (frames from now on, of an
-  // aborted morph) go back to the RNG.
+  // Scramble: return draws upstream never made (future frames of an aborted morph).
   if (!pendingDraws.empty()) {
     for (auto &[at, state] : pendingDraws)
       if (at >= now - kTimeEpsilon) {
@@ -1179,12 +1154,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       }
     pendingDraws.clear();
   }
-  // Split words: their letters take the word's place in the previous layout,
-  // each where it sat inside the word, carrying on from the word's pose.
-  // In rounds: a word that is itself a part of a run reopened this change
-  // splits once the run has given it its own track.
-  // Upstream's hook `was` is the rendered string by ID: a box split from a
-  // word or reopened run has none (its ID wasn't rendered).
+  // Split words: letters take the word's place in the previous layout, carrying
+  // its pose. Split boxes have no upstream `was` (their ID wasn't rendered).
   std::set<Text> splitFrom;
   for (size_t round = 0; round < 4 && !splits.empty(); ++round) {
     std::map<Text, std::vector<Text>> lettersOf;
@@ -1228,8 +1199,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       tracks.erase(word);
     }
   }
-  // Upstream's line for this change (see TransitionOptions::lineClear), set
-  // below.
+  // Upstream's line for this change (see TransitionOptions::lineClear).
   double line = 0;
   auto resolve = [&](const Amount &a, const Box &b) {
     double clear = options.lineClear > 0 ? options.lineClear
@@ -1238,8 +1208,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     return a.px + a.em * options.fontSize + a.clear * clear + a.box * b.height +
            a.width * b.width + a.cssPx * options.cssPx;
   };
-  // The previous in-flow layout (exits and line breaks excluded), as
-  // upstream's measure(); and the in-flow order with line breaks kept.
+  // The previous in-flow layout as upstream's measure(), and the order with breaks kept.
   std::map<Text, Box> was;
   for (auto &id : order) {
     auto &t = tracks.at(id);
@@ -1258,11 +1227,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     }
     line = height / static_cast<double>(lines);
   }
-  // The root's width follows the new value's, as upstream's container. A
-  // right-to-left paragraph hangs from the right edge, so the tracks move to
-  // the new width's frame (drawn offset by width - widthTarget, nothing jumps)
-  // and an arriving box's anchor is measured with the root still at its old
-  // width: its layout move is less the change in width.
+  // The root's width follows the new value's, as upstream's container. RTL boxes
+  // hang from the right edge and are measured against the old width.
   double newWidth = 0;
   for (auto &b : boxes)
     if (!isBreak(b))
@@ -1276,8 +1242,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     for (auto &[id, t] : tracks)
       if (t.phase != Phase::Exit)
         t.x.shift(offsetWas - offsetNow);
-  // Only a real change of width animates: retargeting to the same width would
-  // keep the transition active for a whole duration with nothing moving.
+  // Retargeting to the same width would keep the transition active with nothing moving.
   if (std::abs(newWidth - widthTarget) > 1e-6)
     width.retarget(newWidth, now, d, ease);
   widthTarget = newWidth;
@@ -1298,8 +1263,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     else if (was.count(b.segment.id))
       persistent.insert(b.segment.id);
   }
-  // How far a box moved in layout. A line break has no box, so it moves by
-  // nothing, as upstream's computeDelta on an unmeasured ID.
+  // A line break has no box, so it moves by nothing (upstream computeDelta).
   auto moved = [&](const Text &id) {
     auto a = was.find(id);
     auto b = current.find(id);
@@ -1313,8 +1277,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
   };
   Curve linear = [](double t) { return t; };
 
-  // Arriving runs: a new line break has no measure, so it always counts as
-  // arriving and joins the run, exactly as upstream.
+  // A new line break has no measure, so it always joins an arriving run, as upstream.
   std::map<Text, Centre> enterGroups;
   if (preset->groups)
     for (auto &run :
@@ -1334,7 +1297,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       for (auto &id : run)
         enterGroups[id] = {(l + r) / 2, (t + b) / 2};
     }
-  // Leaving runs: a line break leaves no box to move, so it ends the run.
+  // A line break leaves no box to move, so it ends a leaving run.
   std::set<Text> leaving;
   for (auto &id : inFlow)
     if (!newIds.count(id))
@@ -1357,10 +1320,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         exitGroups[id] = {(l + r) / 2, (t + b) / 2};
     }
 
-  // Staggered boxes are counted per side, without the grouped ones.
-  // A leaving box never comes back: its ID arrives anew beside it while it
-  // carries on leaving, as upstream's reconcileChildren never reuses an
-  // element marked exiting (utils/dom.ts).
+  // Staggered boxes are counted per side, without grouped ones. A leaving box
+  // never comes back (upstream reconcileChildren never reuses an exiting element).
   auto isLeaving = [&](const Track &t) {
     return t.phase == Phase::Exit;
   };
@@ -1377,8 +1338,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
   for (auto &id : inFlow)
     if (leaving.count(id) && !breaks.count(id) && !exitGroups.count(id))
       ++departing;
-  // The line each box sits on: the line breaks before it (upstream lineOf),
-  // in the new order for arriving boxes and the old one for leaving boxes.
+  // The line each box sits on (upstream lineOf): new order for arrivals, old for exits.
   std::map<Text, size_t> newLine, oldLine;
   {
     size_t line = 0;
@@ -1400,8 +1360,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
   auto play = [&](Track &t, const Hook &hook, size_t index, size_t count,
                   bool fresh) {
     if (hook.lens) {
-      // Mid-turn (a rotation still easing), the origin eases from where it
-      // was with the hook's turn; else it is the lens's.
+      // Mid-turn, the origin eases from where it was; else it is the lens's.
       const Tween *turn = nullptr;
       for (auto &tw : hook.tweens)
         if (tw.channel == Channel::RotateX || tw.channel == Channel::RotateY)
@@ -1426,7 +1385,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       t.backfaceHidden = hook.lens->backfaceHidden;
     }
     std::array<bool, kChannels> touched{};
-    // Channels the hook's effects drive hold what they reached instead.
+    // Channels the hook's effects drive hold what they reached.
     for (auto &e : hook.effects)
       for (size_t c = 0; c < kChannels; ++c)
         if (channelsOf(e) & (1u << c))
@@ -1439,11 +1398,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       if (hook.stacks && !tw.from)
         axis.animateOver(to, now, d * tw.duration, tw.curve ? tw.curve : ease, wait);
       else {
-        // With no start of its own, a channel starts where it is only if upstream
-        // reads it back: translation and rotation (transform) and opacity
-        // (animateFrom's first keyframe; a detached exit's left/top and inline
-        // opacity). Anything else (filter, clips, tint, the caret, the scale
-        // property) starts from its underlying value, the cancelled motion gone.
+        // Without its own start, a channel continues only if upstream reads it back:
+        // transform and opacity. Others start from their underlying value.
         bool read = tw.channel == Channel::X || tw.channel == Channel::Y ||
                     tw.channel == Channel::Rotate || tw.channel == Channel::Opacity ||
                     tw.channel == Channel::RotateX || tw.channel == Channel::RotateY ||
@@ -1467,17 +1423,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     }
   };
 
-  // C1: a restarted box's effects are cancelled, as upstream cancels its
-  // animations. What upstream reads back from the screen afterwards carries
-  // on; anything else snaps back to its underlying value:
-  //  - the engine's own motion (animateEnterOrPersist) and a leaving box
-  //    (readDetached) read translation and opacity, and a leaving box the rest
-  //    of its transform (a transform's scale): those channels hold the pose
-  //    they reached (settle's `carry`);
-  //  - a plugin hook's effects (ctx.animate → animateFrom) start from the
-  //    pose instead (`Where`, written into their first keyframe), so the
-  //    channels they animate go back to rest underneath.
-  // The `scale` property, filters and clips are never read back.
+  // A restarted box's effects are cancelled, as upstream cancels its animations.
+  // Channels upstream reads back (translation, opacity) hold their pose; the rest snap back.
   const uint32_t pose = bit(Channel::X) | bit(Channel::Y) | bit(Channel::Opacity);
   auto settle = [&](Track &t, uint32_t carry) {
     if (t.effects.empty())
@@ -1496,12 +1443,10 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       if (driven & carry & (1u << c))
         t.channel[c] = Axis(held[c]);
   };
-  // animateFrom's `where`: a box still in motion, its transform (translation
-  // from its old layout place; a transform's scale) and opacity on screen.
+  // animateFrom's `where`: a moving box's on-screen transform and opacity.
   struct Where {
     double tx = 0, ty = 0, scale = 1, opacity = 1, rotateX = 0, rotateY = 0;
-    // C5: the rest of its transform (a 2D linear part), from transform lists,
-    // and its transform-origin (shares).
+    // The rest of its transform (2D linear part) and its transform-origin (shares).
     std::array<double, 4> linear{1, 0, 0, 1};
     double originX = .5, originY = .5;
     bool moving = false;
@@ -1537,9 +1482,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       m |= channelsOf(e);
     return m;
   };
-  // C4, ripple: where the old and new text first differ, and each new box's
-  // place in the new text (UTF-16; a line break has none), as upstream's
-  // readPlace / placeOf.
+  // Ripple: where old and new text first differ, and each new box's UTF-16 place
+  // (upstream readPlace / placeOf).
   size_t rippleStart = 0, rippleLength = 0;
   std::map<Text, size_t> places;
   {
@@ -1559,15 +1503,13 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       ++rippleStart;
     rippleLength = after.size();
   }
-  // upstream holdContainerSize: an emptied value keeps its size a duration.
+  // Upstream holdContainerSize: an emptied value keeps its size for a duration.
   holdUntil = -std::numeric_limits<double>::infinity();
   if (std::none_of(boxes.begin(), boxes.end(), [](const Box &b) { return !isBreak(b); }))
     holdUntil = now + d;
   std::set<const Effect *> rootStarted; // root effects begun this change
-  // Root effects that have run their course go.
   std::erase_if(rootEffects, [&](const Running &r) { return now >= r.end() - kTimeEpsilon; });
-  // Starts a hook's effects on a box; `delta` is its layout move as upstream
-  // hands it to the hook.
+  // Starts a hook's effects on a box; `delta` is its layout move as upstream passes it.
   auto ceilFrame = [&](double at) {
     if (!options.chainFrames)
       return at;
@@ -1578,12 +1520,11 @@ void Transition::update(const std::vector<Box> &boxes, double now,
                    std::pair<double, double> delta, Phase phase,
                    const Where *from = nullptr, size_t place = 0) {
     for (auto &asked : hook.effects) {
-      // neon: its slide only when there is a move (upstream's `x || y`).
+      // Neon: slide only when there is a move (upstream's `x || y`).
       if (asked.ifMoved && delta.first + (from ? from->tx : 0) == 0 &&
           delta.second + (from ? from->ty : 0) == 0)
         continue;
-      // C8 glitch: this box's cuts, drawn now (upstream's frames(), each
-      // keyframe's Math.random() calls in source order).
+      // Glitch: draw this box's cuts now, in upstream's Math.random() order.
       Effect drawn;
       if (asked.glitch) {
         drawn = asked;
@@ -1592,8 +1533,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       const Effect &e = asked.glitch ? drawn : asked;
       if (e.target == EffectTarget::Mover)
         throw std::invalid_argument("effect target not supported yet");
-      // A root effect starts once per change, with the first box that runs
-      // its hook (stamp's shake: upstream's per-morph `shaken`).
+      // A root effect starts once per change (stamp's shake: upstream's `shaken`).
       if (e.target == EffectTarget::Root) {
         if (!rootStarted.insert(&e).second)
           continue;
@@ -1649,8 +1589,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       for (auto &k : e.keyframes)
         given.push_back(k.offset);
       auto offsets = computedOffsets(given);
-      // The move a delta share is of (upstream's delta, plus the pose on
-      // screen when it asks for `from`).
+      // The move a delta share is of, plus the on-screen pose when it asks for `from`.
       double moveX = delta.first + (e.withFrom && from ? from->tx : 0),
              moveY = delta.second + (e.withFrom && from ? from->ty : 0);
       for (size_t i = 0; i < e.keyframes.size(); ++i) {
@@ -1696,9 +1635,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         }
         r.keys.push_back(std::move(key));
       }
-      // animateFrom: a box still moving starts from where it is. A keyframe
-      // at 0 comes first; the transform's and opacity's are what's on screen
-      // (its layout move added to the translation).
+      // animateFrom: a moving box starts from where it is, via a keyframe at 0.
       if (from && from->moving && e.composite == Composite::Replace && !e.plain) {
         if (r.keys.empty() || r.keys.front().offset > 0) {
           r.keys.insert(r.keys.begin(), Running::Key{0, {}, 0, {}});
@@ -1718,9 +1655,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         uint32_t transform = bit(Channel::X) | bit(Channel::Y) |
                              (e.transformScale ? bit(Channel::Scale) : 0);
         if (r.lists) {
-          // C5: what's on screen, as a matrix: its linear part and its
-          // translation, the layout move added (translate(shift) matrix(…)).
-          // `none` on screen stays a list of its own (no matrix to blend).
+          // On-screen transform as a matrix, layout move added; `none` stays its own list.
           auto &l = from->linear;
           std::vector<Fn> was;
           if (delta.first != 0 || delta.second != 0)
@@ -1734,9 +1669,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           set(Channel::Y, delta.second + from->ty);
           if (e.transformScale)
             set(Channel::Scale, from->scale);
-          // C5: a turn carries on from the angle on screen (upstream's
-          // matrix3d read back, interpolated by decomposition: for one axis,
-          // linearly in the angle). Only for effects that turn.
+          // A turn carries on from the on-screen angle (linear in the angle for one axis).
           uint32_t turns = bit(Channel::RotateX) | bit(Channel::RotateY);
           if (has & turns) {
             set(Channel::RotateX, from->rotateX);
@@ -1764,8 +1697,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       t.effects.push_back(std::move(r));
     }
   };
-  // C6 programs (Hook::glyphs). Scramble's writes are simulated after every
-  // box has had its hook, frame by frame in upstream's callback order.
+  // Glyph programs. Scramble's writes are simulated after every hook, frame by
+  // frame in upstream's callback order.
   struct Scramble {
     Text key, text;
     const Hook::Glyphs *g;
@@ -1777,7 +1710,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     double k = std::floor((at - options.frameOrigin) / options.frameMs + 1e-6) + 1;
     return options.frameOrigin + k * options.frameMs;
   };
-  // Scramble's frame where `until` has passed (it hands back there).
+  // Scramble's frame where `until` has passed.
   auto resolveFrame = [&](double until) {
     double f = frameAfter(now);
     while (f - now < until - kFrameEpsilon)
@@ -1824,8 +1757,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       auto faces = drum(from, text, g.set, g.flips);
       double each = d / double(faces.size());
       Hook turns;
-      // Each face starts when the last finished (its start plus its
-      // duration, added up in turn as the clock does).
+      // Each face starts when the last finished, summed as the clock does.
       double at = now;
       for (size_t k = 0; k < faces.size(); ++k) {
         int glyph = show(faces[k]);
@@ -1848,7 +1780,6 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       begin(t, turns, index, count, delta, phase, nullptr, index);
       return;
     }
-    // Scramble.
     if (phase == Phase::Persist)
       return;
     double start = double(index) * std::min(g.stagger, .5 / std::max(1., double(count) - 1)) * d;
@@ -1858,18 +1789,16 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     Hook life;
     Effect e;
     if (phase == Phase::Enter) {
-      // Hidden until its turn (upstream's opacity 0 → 0 for that long).
+      // Hidden until its turn (upstream's opacity 0 → 0).
       if (start <= 0)
         return;
       e.keyframes = {{std::nullopt, {{Channel::Opacity, Amount{}}}, ""},
                      {std::nullopt, {{Channel::Opacity, Amount{}}}, ""}};
       e.durationMs = start;
     } else {
-      // It goes when its scramble hands back.
       e.keyframes = {{std::nullopt, {{Channel::Opacity, Amount{1, 0, 0, 0, 0}}}, ""},
                      {std::nullopt, {{Channel::Opacity, Amount{1, 0, 0, 0, 0}}}, ""}};
-      // Gone at that frame: a microsecond short, so a sample there (a clock at
-      // 1e7 ms rounds sums by ~1e-9) never still finds it.
+      // A microsecond early, so a sample at that frame never still finds it.
       e.durationMs = resolveFrame(until) - now - kFrameEpsilon;
     }
     life.effects = {e};
@@ -1892,7 +1821,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       again.insert(b.segment.id);
     auto group = enterGroups.find(b.segment.id);
     bool grouped = group != enterGroups.end();
-    // C2: a staying box whose text changed takes its kind's `changed` hook.
+    // A staying box whose text changed takes its kind's `changed` hook.
     const Hook &base = exists ? spec.persist : spec.enter;
     bool changedText = exists && old->second.phase != Phase::Exit &&
                        old->second.box.segment.text != b.segment.text;
@@ -1929,15 +1858,14 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       t = Track{b,   Axis(startX), Axis(startY), channel, Phase::Enter, 0,
                 0, spec.slot,   spec.feather};
     }
-    // Upstream measures a box by its top edge, so a slot's padding is part of
-    // the FLIP move when a box turns into a slot or out of one.
+    // Upstream measures a box by its top edge, so slot padding joins the FLIP move
+    // when a box turns into or out of a slot.
     double slotShift = exists ? (t.slot ? options.slotTop : 0) -
                                     (spec.slot ? options.slotTop : 0)
                               : 0;
     t.slot = spec.slot;
     t.feather = spec.feather;
     t.slotInset = spec.slotInset;
-    // The digit it showed, for a wheel that turns from it.
     Text was = exists && t.phase != Phase::Exit ? t.box.segment.text : Text();
     if (grouped) {
       settle(t, pose);
@@ -1961,11 +1889,9 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       bool unchanged = exists && t.phase != Phase::Exit &&
                        t.box.segment.text == b.segment.text &&
                        t.box.segment.kind == b.segment.kind &&
-                       // Where it is heading, not its last box: a split letter
-                       // starts away from a layout place that did not change.
+                       // Target, not last box: a split letter starts away from an unchanged place.
                        t.x.target() == b.x && t.y.target() == b.y && atRest;
-      // A hook that returns nothing when its box didn't move (squash):
-      // the box is left as it is, its effects running on.
+      // A hook that does nothing when its box didn't move (squash).
       bool still = false;
       if (!unchanged && exists && hook.stillNone) {
         Where w = whereOf(t);
@@ -1978,8 +1904,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         else if (hook.effects.empty())
           settle(t, pose);
         else {
-          // animateFrom: only the animations this motion overlaps (a CSS
-          // property in common) are cancelled; the rest run on.
+          // animateFrom cancels only animations sharing a CSS property.
           uint32_t props = 0;
           for (auto &e : hook.effects)
             props |= propsOf(e);
@@ -1987,8 +1912,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
                        std::all_of(hook.effects.begin(), hook.effects.end(),
                                    [](const Effect &e) { return e.plain || e.chained; });
           if (plain) {
-            // reveal: nothing is cancelled now; what was chained and hasn't
-            // begun never will (its morph was aborted).
+            // Reveal: nothing is cancelled; chained effects not yet begun never start.
             std::erase_if(t.effects, [&](const Running &r) { return r.chained && now < r.start + r.delay - kTimeEpsilon; });
           } else {
             std::erase_if(t.effects, [&](const Running &r) { return (r.props & props) != 0; });
@@ -2020,7 +1944,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         begin(t, hook, step, arriving, delta,
               exists ? Phase::Persist : Phase::Enter, exists ? &where : nullptr,
               exists ? persisting : entering);
-        // C6: its old text until its first effect ends (the half-turn).
+        // Shows its old text until its first effect ends (the half-turn).
         t.subs.clear();
         t.sched.clear();
         t.glyph0 = 0;
@@ -2029,7 +1953,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
             !t.effects.empty()) {
           t.subs = {hookWas};
           t.glyph0 = 1;
-          // The swap runs in the chain's `then`: as its next turn starts.
+          // The swap runs in the chain's `then`, as its next turn starts.
           auto &last = t.effects.back();
           t.sched = {{hook.effects.back().chained ? last.start + last.delay
                                                   : t.effects[t.effects.size() - hook.effects.size()].end(),
@@ -2043,9 +1967,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         if (exists)
           ++persisting;
         t.phase = exists ? Phase::Persist : Phase::Enter;
-        // A wheel turns from the digit it was, or from 0 as it arrives, to its
-        // own; any turn still running is cut (upstream cancels it), and a box
-        // that only moves just slides.
+        // A wheel turns from its old digit (0 on arrival); a running turn is cut, as
+        // upstream cancels it. A box that only moves just slides.
         auto &roll = t.channel[at(Channel::Roll)];
         roll = Axis(0);
         t.rollSteps = 0;
@@ -2065,7 +1988,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
               t.rollDir = forward ? 1 : -1;
               t.rollSteps = forward ? (to - from + 10) % 10 : (from - to + 10) % 10;
             }
-            // Its font's cap height is the renderer's: cents are smaller.
+            // Cap height is the renderer's: cents are smaller.
             t.rollSpacing = spec.wheelByDigit ? -spec.wheelSpacing : spec.wheelSpacing;
             if (t.rollSteps)
               roll.animate(0, t.rollSteps, now, d, ease);
@@ -2074,9 +1997,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       }
       if (!exists)
         ++entering;
-      // Upstream skips a still box only when its rendered string is the new
-      // one; a box split from a word or reopened run has none, so its hook
-      // runs (and counts) even though nothing moves.
+      // Upstream skips a still box only when its rendered string matches; split or
+      // reopened boxes have none, so their hook still runs.
       else if ((unchanged && splitFrom.count(b.segment.id)) || still)
         ++persisting;
     }
@@ -2104,13 +2026,10 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     }
     if (t.phase != Phase::Exit) {
       auto x = t.x.sample(now), y = t.y.sample(now);
-      // Placed on its own as it leaves, it no longer rides the root's width.
       x.value += offsetNow;
-      // Upstream places a leaving box from its rect, unless that differs from
-      // its layout size by half a pixel: a slot padded for its ink does, and
-      // goes from its offsets instead, which are whole pixels.
+      // Upstream places a leaving box from its rect unless that differs from its
+      // layout size by half a pixel (padded slots); then from whole-pixel offsets.
       double snapX = 0, snapY = 0;
-      // Off (wholePixelExits): from its layout rect, where the text drew it.
       bool snap = options.wholePixelExits;
       if (snap && t.slot && options.slotTop + options.slotBottom >= .5) {
         double top = t.box.y - options.slotTop;
@@ -2119,14 +2038,13 @@ void Transition::update(const std::vector<Box> &boxes, double now,
         x.value += snapX;
         y.value += snapY;
       } else if (snap && !options.restPose && (listed(t) || t.base != std::array<double, 4>{1, 0, 0, 1})) {
-        // The same rule for a box a transform list scales or shears (squash, smoke): its rect
-        // differs from its layout size by half a pixel or more, so it leaves from whole pixels.
+        // Same rule for a box a transform list scales or shears (squash, smoke).
         double ox, oy;
         auto m = transformOf(t, now, ox, oy);
         double w = t.box.width, h = t.box.height;
         double rw = std::abs(m.a) * w + std::abs(m.c) * h, rh = std::abs(m.b) * w + std::abs(m.d) * h;
         if (std::abs(rw - w) >= .5 || std::abs(rh - h) >= .5) {
-          // Whole CSS pixels: device units per CSS px (Android px).
+          // Whole CSS pixels in device units.
           double k = options.cssPx;
           snapX = std::round(t.box.x / k) * k - t.box.x;
           snapY = std::round(t.box.y / k) * k - t.box.y;
@@ -2150,15 +2068,13 @@ void Transition::update(const std::vector<Box> &boxes, double now,
       } else {
         auto &hook = preset->kind(t.box.segment.kind).exit;
         bool fx = !hook.effects.empty();
-        // C5: the rest of its transform stays on (readDetached), about its
-        // centre; its translation goes into its place below.
+        // The rest of its transform stays on (readDetached); translation goes into its place.
         if (!options.restPose && (listed(t) || t.base != std::array<double, 4>{1, 0, 0, 1})) {
           double ox, oy;
           auto m = transformOf(t, now, ox, oy);
           t.base = {m.a, m.b, m.c, m.d};
         }
-        // C5: a leaving box that turns starts its turn from the pose on
-        // screen (animateFrom's where), its translation already in its place.
+        // A leaving box that turns starts from its on-screen pose.
         std::optional<Where> turning;
         if (fx && !options.restPose && (touchedBy(hook) & (bit(Channel::RotateX) | bit(Channel::RotateY)))) {
           turning = whereOf(t);
@@ -2170,9 +2086,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           y.value = t.box.y + snapY;
         }
         if (fx) {
-          // Placed where it is on screen, its translation taken into the
-          // place (upstream's detached exit); its effects start over.
-          // A leaving box keeps the rest of its transform too.
+          // Placed where it is on screen, translation folded in (upstream's detached
+          // exit); its effects start over, keeping the rest of its transform.
           settle(t, pose | (t.unscaled ? bit(Channel::Scale) : 0));
           if (options.restPose) {
             x.value = t.box.x + offsetNow + snapX;
@@ -2184,10 +2099,8 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           t.channel[at(Channel::X)] = Axis(0);
           t.channel[at(Channel::Y)] = Axis(0);
         } else if (!t.slot) {
-          // Its translation goes into its place too (readDetached: left/top
-          // from its rect, the transform left without it), so what its hook
-          // does to X and Y is from there (blur's rise away from where it got
-          // to). A slot's offset is its mover's, inside the clip: it stays.
+          // readDetached: left/top from its rect, so the hook's X/Y start from there.
+          // A slot's offset belongs to its mover, inside the clip, so it stays.
           if (!options.restPose) {
             x.value += t.channel[at(Channel::X)].sample(now).value;
             y.value += t.channel[at(Channel::Y)].sample(now).value;
@@ -2195,8 +2108,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           t.channel[at(Channel::X)] = Axis(0);
           t.channel[at(Channel::Y)] = Axis(0);
         }
-        // From where it is on screen (upstream's detached box: left/top from
-        // its rect, translation included), carried by its anchor's move.
+        // From its on-screen rect (upstream's detached box), carried by its anchor.
         double toX = x.value, toY = y.value;
         std::pair<double, double> delta{0, 0};
         if (auto a = anchors.find(id); a != anchors.end() && a->second) {
@@ -2226,8 +2138,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           t.y.animate(y.value, toY, now, d * hook.flipDuration, flip, flipWait);
         play(t, hook, index, departing, false);
         begin(t, hook, index, departing, delta, Phase::Exit, turning ? &*turning : nullptr);
-        // A glyph program cut short leaves its last glyph up (upstream's
-        // writes stop; nothing restores a leaving box's text): it leaves so.
+        // A glyph program cut short leaves its last glyph up, as upstream does.
         int shown = t.glyph0;
         for (auto &[when, k] : t.sched)
           if (when <= now + kFrameEpsilon)
@@ -2248,13 +2159,13 @@ void Transition::update(const std::vector<Box> &boxes, double now,
           for (auto &tw : hook.tweens)
             t.waits |= bit(tw.channel);
         } else {
-          // What the hook's removal waits on besides its fade (Hook::waits).
+          // What removal waits on besides the fade (Hook::waits).
           t.waits = 0;
           for (auto c : hook.waits)
             t.waits |= bit(c);
         }
         t.lingers = hook.lingers;
-        // A leaving wheel stops turning: its own leave takes the glyph.
+        // A leaving wheel stops turning.
         t.channel[at(Channel::Roll)] = Axis(0);
         t.rollSteps = 0;
       }
@@ -2264,8 +2175,7 @@ void Transition::update(const std::vector<Box> &boxes, double now,
     nextOrder.push_back(key);
   }
   tracks = std::move(next);
-  // C6 scramble's writes, every frame from the next, each box in upstream's
-  // callback order (arriving boxes, then leaving ones).
+  // Scramble's writes each frame, in upstream's callback order (arrivals, then exits).
   {
     std::vector<double> last(scrambles.size(), -std::numeric_limits<double>::infinity());
     std::vector<bool> done(scrambles.size(), false);
@@ -2311,7 +2221,6 @@ void Transition::update(const std::vector<Box> &boxes, double now,
 std::vector<Frame> Transition::sample(double now) const {
   finite(now, "time");
   std::vector<Frame> frames;
-  // C6: the glyph shown at `now`.
   auto glyphAt = [](const Track &t, double at) {
     int g = t.glyph0;
     for (auto &[when, k] : t.sched)
@@ -2319,7 +2228,7 @@ std::vector<Frame> Transition::sample(double now) const {
         g = k;
     return g;
   };
-  // A right-to-left paragraph rides the root's width (see update).
+  // Right-to-left boxes ride the root's width (see update).
   double offset = rtl ? width.sample(now).value - widthTarget : 0;
   bool others = moving(now);
   for (auto &id : order) {
@@ -2330,11 +2239,10 @@ std::vector<Frame> Transition::sample(double now) const {
     b.x = t.x.sample(now).value + (t.phase == Phase::Exit ? 0 : offset);
     b.y = t.y.sample(now).value;
     auto v = [&](Channel c) { return value(t, c, now); };
-    // A transform's scale doesn't scale its translation: the frame's offset
-    // is inside the scale, so it is divided out.
+    // A transform's scale doesn't scale its translation, so divide it out.
     double sk = t.unscaled ? v(Channel::Scale) : 1;
     double unscale = t.unscaled && std::abs(sk) > 1e-9 ? 1 / sk : 1;
-    // An effect's scale is about the box's own centre (transform-origin).
+    // An effect's scale is about the box's own centre.
     double ox = t.centred ? b.x + b.width / 2 : t.originX,
            oy = t.centred ? b.y + b.height / 2 : t.originY;
     frames.push_back({b, std::clamp(v(Channel::Opacity), 0., 1.), t.phase,
@@ -2352,7 +2260,7 @@ std::vector<Frame> Transition::sample(double now) const {
                       b.y + t.turnYEase.sample(now).value * b.height, t.turnZ,
                       std::clamp(v(Channel::ClipSides), 0., 1.),
                       glyphAt(t, now), t.backfaceHidden ? 1 : 0});
-    // C5: the linear part of a transform list (or a leaving box's leftover).
+    // The linear part of a transform list (or a leaving box's leftover).
     if (listed(t) || t.base != std::array<double, 4>{1, 0, 0, 1}) {
       double mx, my;
       auto m = transformOf(t, now, mx, my);
@@ -2364,7 +2272,7 @@ std::vector<Frame> Transition::sample(double now) const {
       f.mOriginX = b.x + mx * b.width;
       f.mOriginY = b.y + my * b.height;
     }
-    // C8: only boxes with effects ever have a shadow.
+    // Only boxes with effects ever have a shadow.
     if (!t.effects.empty()) {
       auto &f = frames.back();
       f.glowAlpha = std::clamp(v(Channel::GlowAlpha), 0., 1.);
@@ -2377,7 +2285,7 @@ std::vector<Frame> Transition::sample(double now) const {
 
 bool Transition::active(double now) const {
   finite(now, "time");
-  // A lingering exit only waits on the rest: it ends with them.
+  // A lingering exit only waits on the rest.
   return moving(now);
 }
 
@@ -2413,7 +2321,6 @@ bool Transition::moving(double now) const {
     for (auto &e : t.effects)
       if (now < e.end() - kTimeEpsilon)
         return true;
-    // C6: glyphs still to come.
     if (!t.sched.empty() && now < t.sched.back().first - kFrameEpsilon)
       return true;
     if (!t.x.sample(now).settled || !t.y.sample(now).settled)

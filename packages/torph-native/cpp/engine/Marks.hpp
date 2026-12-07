@@ -81,11 +81,8 @@ std::vector<StyledRun> resolveRuns(const Text &, const std::vector<Mark> &,
 std::string metricKey(const std::vector<StyledRun> &);
 std::string paintKey(const std::vector<StyledRun> &);
 
-// counter's point nudge (a reference counting label): the index
-// of a figure's point drawn 5pt left, when the character right before it is a
-// 7, the point's resolved font differs from the whole digits' (family, size or
-// weight) and the whole digits' size is over 50. `base` is the surface's own
-// style beneath the runs.
+// The odometer preset's point nudge: the index of a point drawn 5pt left, when
+// it follows a 7, its font differs from the whole digits' and they are over 50pt.
 std::vector<uint32_t> pointNudges(const Text &, const std::vector<Mark> &,
                                   const std::vector<StyledRun> &,
                                   const StyleFields &base);

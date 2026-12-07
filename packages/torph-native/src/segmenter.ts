@@ -1,42 +1,51 @@
-// The engine's own segmentation, in upstream's shapes (torph's segmentText, diffSegments and
-// segmentNumber, as packages/test-cases injects them): what the testbench's checks run against.
-// No JavaScript reimplementation: every result is the native engine's, through TorphSegmenter.
+// The native engine's segmentation in upstream's shapes and names (segmentText, diffSegments,
+// segmentNumber), used by the testbench's checks.
 import { TorphSegmenter } from './specs/TorphNative.nitro';
 
-export type EngineSegment = { id: string; string: string; kind?: string };
-export type EngineNumberSegment = { id: string; string: string; kind: 'digit' | 'symbol' };
-export type EngineDiff = { segments: EngineSegment[]; splits: Map<string, EngineSegment[]> };
+export type Segment = { id: string; string: string; kind?: string };
+export type NumberSegment = { id: string; string: string; kind: 'digit' | 'symbol' };
+export type DiffResult = { segments: Segment[]; splits: Map<string, Segment[]> };
 
+/** Native addition: one engine's segmentation, with its own ID counter. */
 export type EngineSegmentation = {
-  segmentText: (value: string, locale?: Intl.LocalesArgument) => EngineSegment[];
-  diffSegments: (oldSegments: EngineSegment[], newText: string, locale?: Intl.LocalesArgument) => EngineDiff;
-  segmentNumber: (value: string, prevSegments?: EngineNumberSegment[], cursorIndex?: number, decimalChar?: string) => EngineNumberSegment[];
+  segmentText: (value: string, locale?: Intl.LocalesArgument) => Segment[];
+  diffSegments: (oldSegments: Segment[], newText: string, locale?: Intl.LocalesArgument) => DiffResult;
+  segmentNumber: (value: string, prevSegments?: NumberSegment[], cursorIndex?: number, decimalChar?: string) => NumberSegment[];
 };
 
 const localeOf = (locale?: Intl.LocalesArgument) =>
   locale === undefined ? '' : typeof locale === 'string' ? locale : Array.isArray(locale) ? String(locale[0] ?? '') : locale.toString();
 
-const encode = (segments: readonly EngineSegment[]) =>
+const encode = (segments: readonly Segment[]) =>
   JSON.stringify(segments.map((s) => (s.kind ? { id: s.id, string: s.string, kind: s.kind } : { id: s.id, string: s.string })));
 
 /**
- * One engine, as upstream has one module: its ID counter carries from call to call, so a fresh ID
- * never repeats one already handed out. IDs are the engine's: text IDs are the text ("hello",
- * "space-5", "hello:2"), plugin IDs '\0pclassic\0<n>' and bare numbers' '\0n<n>', upstream's own
- * namespaces; only the counter values differ, and upstream's checks compare IDs, never read them.
+ * Native addition. One engine instance, so its ID counter carries across calls and fresh IDs never repeat.
+ * ID formats match upstream; only counter values may differ.
  */
 export function engineSegmentation(): EngineSegmentation {
   const native = new TorphSegmenter();
   return {
-    segmentText: (value, locale) => JSON.parse(native.segmentText(value, localeOf(locale))) as EngineSegment[],
+    segmentText: (value, locale) => JSON.parse(native.segmentText(value, localeOf(locale))) as Segment[],
     diffSegments: (oldSegments, newText, locale) => {
       const out = JSON.parse(native.diffSegments(encode(oldSegments), newText, localeOf(locale))) as {
-        segments: EngineSegment[];
-        splits: [string, EngineSegment[]][];
+        segments: Segment[];
+        splits: [string, Segment[]][];
       };
       return { segments: out.segments, splits: new Map(out.splits) };
     },
     segmentNumber: (value, prevSegments, cursorIndex, decimalChar = '.') =>
-      JSON.parse(native.segmentNumber(value, prevSegments ? encode(prevSegments) : '', cursorIndex ?? NaN, decimalChar)) as EngineNumberSegment[],
+      JSON.parse(native.segmentNumber(value, prevSegments ? encode(prevSegments) : '', cursorIndex ?? NaN, decimalChar)) as NumberSegment[],
   };
 }
+
+let shared: EngineSegmentation | undefined;
+const engine = () => (shared ??= engineSegmentation());
+
+/** torph's `segmentText`, run by the native engine; its third argument (the plugin list) isn't taken. */
+export const segmentText: EngineSegmentation['segmentText'] = (value, locale) => engine().segmentText(value, locale);
+/** torph's `diffSegments`, run by the native engine; its fourth argument (`DiffOptions`) isn't taken. */
+export const diffSegments: EngineSegmentation['diffSegments'] = (oldSegments, newText, locale) => engine().diffSegments(oldSegments, newText, locale);
+/** torph's `segmentNumber`, run by the native engine. */
+export const segmentNumber: EngineSegmentation['segmentNumber'] = (value, prevSegments, cursorIndex, decimalChar) =>
+  engine().segmentNumber(value, prevSegments, cursorIndex, decimalChar);

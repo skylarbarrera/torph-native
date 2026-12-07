@@ -23,9 +23,8 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
 
-// React Native's `internal` text spans (views/text/internal/span), byte-for-byte in behaviour: RN
-// keeps them internal, and exact parity needs the same span set and priorities. The letter spacing
-// and line height spans are plain Android and live in the core (torph.core).
+// Copies of React Native's internal text spans (views/text/internal/span): RN keeps them internal,
+// and parity with <Text> needs the same spans and priorities.
 
 internal class TorphStyleSpan(
   private val style: Int,
@@ -91,7 +90,7 @@ internal object TorphReactStyler : TorphTextStyler {
     }
     ops.add(AbsoluteSizeSpan(fontSizePx))
     val weight = if (s.fontWeight.isNaN()) ReactConstants.UNSET else s.fontWeight.toInt()
-    // As RN 0.88: fontVariant rides on CustomStyleSpan, so alone (no family or weight) it is dropped.
+    // As in RN: fontVariant rides on CustomStyleSpan, so without a family or weight it is dropped.
     if (weight != ReactConstants.UNSET || s.fontFamily != null) {
       ops.add(TorphStyleSpan(ReactConstants.UNSET, weight, s.fontFamily, assets, s.fontFeatureSettings))
     }

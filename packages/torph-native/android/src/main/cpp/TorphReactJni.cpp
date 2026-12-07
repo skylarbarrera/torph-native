@@ -5,7 +5,7 @@
 #include <jni.h>
 #include <string>
 
-// ── The container: the view's own size, eased as upstream's root (see TorphContainer.hpp) ──
+// The container: the view's own size, eased as upstream's root (see TorphContainer.hpp).
 extern "C" {
 
 JNIEXPORT void JNICALL Java_com_margelo_nitro_torphnative_TorphReactSizing_nativeTick(JNIEnv *, jclass, jint tag,

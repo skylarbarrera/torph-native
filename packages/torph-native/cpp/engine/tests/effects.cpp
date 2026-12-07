@@ -1,4 +1,4 @@
-// C1 effect tracks: Web Animations sampling, lifetime and interruption, through
+// Effect tracks: Web Animations sampling, lifetime and interruption, through
 // inflate (upstream plugins/inflate). Reference values are hand-derived from the
 // Web Animations spec; tools/motion-compare/goldens holds the engine to
 // upstream's recorded traces.
@@ -242,7 +242,7 @@ int main() {
       }
   }
 
-  // C5 transform lists (smoke, squash): function by function while the lists
+  // Transform lists (smoke, squash): function by function while the lists
   // match; past the first mismatch, by matrix decomposition (translate,
   // rotate, shear, scale, each linear). The linear part goes out about the
   // effect's origin, shares of the box (here its baseline).

@@ -35,10 +35,10 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/** One measured text: the full-width TextView whose Layout every piece of it draws from. */
 /** A wheel window's vertical fade: clear at `top` and `bottom` (px), opaque `edge` (share) in. */
 internal class Fade(val top: Float, val bottom: Float, val edge: Float)
 
+/** One measured text: the full-width TextView whose Layout every piece draws from. */
 internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val width: Int, val height: Int) {
   val layout: Layout get() = view.layout
   /** The paint TextLine would draw [start, end) with: the view's, then each character style. */
@@ -48,7 +48,7 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
     return p
   }
 
-  /** counter's point nudge at `index` (TorphPointNudgeSpan), px; 0 for none. */
+  /** counter's point nudge at `index`, px; 0 for none. */
   fun nudge(index: Int): Float =
     if (index < 0 || index >= spanned.length) 0f else spanned.getSpans(index, index + 1, TorphPointNudgeSpan::class.java).firstOrNull()?.dx ?: 0f
 
@@ -92,7 +92,7 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
   private fun advance(start: Int, end: Int, lineStart: Int, lineEnd: Int, rtl: Boolean): Float =
     styleRuns(start, end).sumOf { (s, e) -> paint(s, e).getRunAdvance(spanned, s, e, lineStart, lineEnd, rtl, e).toDouble() }.toFloat()
 
-  /** The run's typographic box: its advance and its line's height (RN's own layout, nothing added). */
+  /** The run's typographic box: its advance and its line's height. */
   fun box(start: Int, end: Int): RectF {
     if (end <= start || spanned[start] == '\n') return RectF()
     val line = layout.getLineForOffset(start)
@@ -120,8 +120,7 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
     if (color != null) p.color = color
     val x = layout.getPrimaryHorizontal(start) + nudge(start)
     if (fade != null) {
-      // The window's vertical fade in the glyphs' own paint: its colour, its alpha ramped to clear at
-      // both ends (what a layer masked destination-in draws, without the layer).
+      // The wheel window's fade as an alpha ramp in the glyph paint, avoiding a masked layer.
       val clear = p.color and 0x00FFFFFF
       p.shader = LinearGradient(0f, fade.top - view.extendedPaddingTop, 0f, fade.bottom - view.extendedPaddingTop,
         intArrayOf(clear, p.color, p.color, clear), floatArrayOf(0f, fade.edge, 1f - fade.edge, 1f), Shader.TileMode.CLAMP)
@@ -132,7 +131,7 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
     canvas.restore()
   }
 
-  /** Draws [start, end) where the whole line's shaping puts it (P0: pixel-identical to <Text>), in `color` if given. */
+  /** Draws [start, end) where the whole line's shaping puts it (matches <Text>), in `color` if given. */
   fun draw(canvas: Canvas, start: Int, end: Int, color: Int? = null, tint: Int = 0, amount: Float = 0f, blur: MaskFilter? = null, alpha: Float = 1f) {
     val line = layout.getLineForOffset(start)
     val lineStart = layout.getLineStart(line)
@@ -143,13 +142,12 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
     val rtl = layout.isRtlCharAt(start)
     canvas.save()
     canvas.translate(view.compoundPaddingLeft.toFloat(), view.extendedPaddingTop.toFloat())
-    // Each style run in its own paint, where the line's shaping puts it (a style confined to some
-    // characters neither recolours nor reshapes the rest).
+    // Each style run in its own paint, so a style on some characters doesn't affect the rest.
     for ((s, re) in styleRuns(start, e)) {
       val p = paint(s, re)
       if (color != null) p.color = color
       if (amount > 0f) p.color = mixColor(p.color, tint, amount)
-      // C8: a shadow copy (neon's glow) in a colour of its own, its alpha that colour's times the run's.
+      // A shadow copy (neon's glow), its alpha scaled by the run's.
       if (blur != null) p.maskFilter = blur
       if (alpha < 1f) p.alpha = (p.alpha * alpha).roundToInt()
       val lead = layout.getPrimaryHorizontal(s) + nudge(s)
@@ -170,7 +168,6 @@ internal fun mixColor(a: Int, b: Int, t: Float): Int {
   return Color.argb((alpha * 255).roundToInt(), ch(Color.red(a), Color.red(b)), ch(Color.green(a), Color.green(b)), ch(Color.blue(a), Color.blue(b)))
 }
 
-/** One drawable unit: a segment, or segments joined because the font draws them as one glyph. */
 /** What a morph is asked for: the look, its timing, and upstream's options. */
 internal data class MorphOptions(
   val preset: String = "classic",
@@ -178,19 +175,20 @@ internal data class MorphOptions(
   val ease: String = "",
   /** Everything that shapes the text: the same text in a new style is a new value. */
   val key: String = "",
-  /** Upstream's locale: words and numbers; '' = "en". */
+  /** For words and numbers; '' = "en". */
   val locale: String = "",
   /** The caret, for a single-number value; null = place matching. */
   val cursor: Int? = null,
   /** rows' keys for the text, line by line; null = each line its own key. */
   val rowKeys: List<String>? = null,
-  /** mask's `from` as a function: the side it picked for this change; null = the look's own. */
+  /** Side picked by mask's `from` function; null = the look's own. */
   val side: String? = null,
   val disabled: Boolean = false,
   val respectReducedMotion: Boolean = true,
   val debug: Boolean = false,
 )
 
+/** One drawable unit: a segment, or segments the font draws as one glyph. */
 internal class TorphUnit(val id: String, val start: Int, val end: Int, val rect: RectF, val source: TorphSource)
 
 /** Testing: each grapheme of [start, end) and its typographic box in [source]'s px; line breaks left out. */
@@ -213,10 +211,7 @@ internal fun graphemeBoxes(source: TorphSource, start: Int, end: Int): List<Pair
   return out
 }
 
-/**
- * Whoever owns the view's size, on the morph's clock: the view itself (self-sizing) or a host
- * layout (React Native). A change starts it; each frame ticks it until it settles.
- */
+/** Drives the view's size on the morph's clock: the view itself, or a host layout (React Native). */
 internal interface TorphSizeDriver {
   fun start(startMs: Double, animated: Boolean)
   fun tick(startMs: Double, nowMs: Double)
@@ -226,15 +221,13 @@ internal interface TorphSizeDriver {
 /** Draws the shared engine's frames: two views per unit while a morph runs, as on iOS. */
 internal class TorphEngineRenderer(private val host: android.view.ViewGroup, private val context: Context) {
   var driver: TorphSizeDriver? = null
-  // Freed when the view is dropped, and made again if Fabric shows the view once more.
+  // Freed on drop; recreated if Fabric shows the view again.
   private var session: TorphEngine? = null
   private val engine: TorphEngine
     get() = session ?: TorphEngine(decimalOf(locale), groupOf(locale), locale.ifEmpty { "en" }).also {
       session = it
-      // Lengths are device px here; an option in CSS px (squash's hop) is the density's worth.
       it.setCssPx(context.resources.displayMetrics.density.toDouble())
-      // A leaving box starts where the paragraph drew it, not snapped to whole CSS px as upstream
-      // places it: at the change from rest a snapped box would jump up to half a px (as iOS).
+      // Don't snap leaving boxes to whole CSS px: it would jump up to half a px at the change from rest.
       it.setWholePixelExits(false)
       preset = ""
       previous = emptyMap()
@@ -247,23 +240,23 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
 
   private var preset = ""
   private var ease = ""
-  /** A spring ease sets the duration (upstream): its own, or NaN for a curve. */
+  /** A spring's own duration, or NaN for a curve. */
   private var springDuration = Double.NaN
-  /** The session's locale: a new one starts a new session (its words and numbers read differently). */
+  /** A new locale starts a new session. */
   private var locale = ""
 
-  // Upstream's callbacks: a morph began, finished (all at rest, the container too), or was cut short.
+  // Upstream's callbacks: start, complete (all at rest, container included), cancel.
   var onStart: (() -> Unit)? = null
   var onComplete: (() -> Unit)? = null
   var onCancel: (() -> Unit)? = null
   private var morphing = false
-  /** Upstream: a change while disabled draws plain text, so the change after it appears without a morph. */
+  /** As upstream: after a change while disabled, the next change also appears without a morph. */
   private var skipNext = false
   private var debug = false
   private var previous = mapOf<String, TorphUnit>() // raw segments of the last change, by ID
   private val sources = HashMap<String, TorphUnit>()
   private val pieces = HashMap<String, Piece>()
-  /** Paragraphs made so far: one nothing draws from any more takes the next value (made once, not per value). */
+  /** Reusable paragraphs; an unused one takes the next value. */
   private val paragraphs = ArrayList<TorphParagraph>()
 
   private fun paragraph(spanned: Spannable): TorphParagraph {
@@ -280,22 +273,19 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
   private var ticking = false
   var onSettle: (() -> Unit)? = null
 
-  /** Testing: NaN runs live; a number holds every morph that many ms after its change (see seek). */
+  /** Testing: NaN runs live; otherwise morphs are held this many ms after their change. */
   private var frozenAt = Double.NaN
-  /** The virtual clock's time of the last change, while frozen, and the text it changed to. */
+  /** Testing: virtual-clock time of the last change while frozen. */
   private var changedAt = 0.0
-  /** Testing, script mode (see seekScript): the virtual clock's time at script time 0, or NaN. */
+  /** Testing, script mode: virtual-clock time at script time 0, or NaN. */
   private var scriptBase = Double.NaN
-  /** Testing, script mode: the script's time now, ms. */
+  /** Testing, script mode: current script time, ms. */
   private var scriptTime = 0.0
-  /**
-   * While frozen: the virtual clock's time now. Legacy seek holds each morph `frozenAt` after its
-   * own change; a script holds one clock that every change lands on.
-   */
+  /** Testing: virtual-clock time now (per-change for seek, one shared clock for script mode). */
   private val heldAt get() = if (scriptBase.isNaN()) changedAt + frozenAt else scriptBase + scriptTime
   /** Testing, script mode: each drawn piece's phase (0 enter, 1 persist, 2 exit) and opacity. */
   internal val scriptPhases = HashMap<String, Pair<Int, Float>>()
-  /** Testing (script captures): the text last planned. */
+  /** Testing, script mode: the text last planned. */
   internal var scriptText = ""
     private set
 
@@ -306,32 +296,28 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
   private var plannedKey: String? = null
   private var startedAt = Double.NaN
 
-  /** Freezes morphs `ms` after their change on a virtual clock; NaN resumes the live clock. */
+  /** Testing: freezes morphs `ms` after their change; NaN resumes the live clock. */
   fun seek(ms: Double) {
-    // A negative `ms` is script mode: seek(-1 - t) holds the script's clock at t (seekScript).
+    // seek(-1 - t) enters script mode at t.
     if (ms < 0) return seekScript(-1 - ms)
     scriptBase = Double.NaN
     val wasFrozen = !frozenAt.isNaN()
     frozenAt = ms
     if (ms.isNaN()) {
-      // The virtual clock means nothing to the live one: settle whatever was held.
+      // Settle whatever was held on the virtual clock.
       if (wasFrozen && pieces.isNotEmpty()) {
         stop()
         onSettle?.invoke()
       }
       return
     }
-    // Held: the live loop must not draw over it.
+    // Stop the live loop so it doesn't draw over the held frame.
     ticking = false
     Choreographer.getInstance().removeFrameCallback(tick)
     if (session != null) draw(changedAt + ms)
   }
 
-  /**
-   * Testing, script mode: one virtual clock, held at script time [t] (ms). A change lands at the
-   * script's time now, with no jump, so a second change mid-motion interrupts it exactly as it
-   * would live. The first call starts the script past everything shown so far (at rest at t 0).
-   */
+  /** Testing: script mode, one virtual clock held at [t] ms that every change lands on. */
   fun seekScript(t: Double) {
     if (scriptBase.isNaN()) {
       scriptBase = maxOf(changedAt, System.nanoTime() / 1e6) + 1e7
@@ -347,16 +333,11 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     if (session != null) draw(heldAt)
   }
 
-  /** Testing, script mode: the view everything draws in, and each piece's id, text and view. */
+  /** Testing, script mode: the host view and each piece's id, text and view. */
   internal val scriptHost get() = host
   internal fun scriptPieces(): List<Triple<String, String, View>> =
     pieces.map { (id, piece) -> Triple(id, piece.text, piece.outer as View) }
-  /**
-   * Testing, script mode: each character of piece [id] (a grapheme at a time) and its typographic
-   * box (its shaped advance and its line's height) where it is drawn now, in [scriptHost]'s px:
-   * through the glyphs' turn or linear matrix, then the piece's own move and scale. Null while it
-   * draws a substitute (C6) or a wheel.
-   */
+  /** Testing, script mode: each grapheme of piece [id] and its drawn box in host px; null for substitutes or wheels. */
   internal fun scriptGlyphs(id: String): List<Pair<String, RectF>>? = pieces[id]?.glyphBoxes()
   private var fontSize = 14f
 
@@ -374,13 +355,13 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     session = null
   }
 
-  /** The whole view's offset from root effects (stamp's shake), px: the host draws its children by it. */
+  /** The whole view's offset from root effects (stamp's shake), px. */
   var rootX = 0f
     private set
   var rootY = 0f
     private set
 
-  /** Values shown so far: the second is the first change (the perf gate's setup). */
+  /** Values shown so far; the second is the first change. */
   private var valuesShown = 0
 
   /** Matches and plans a change, laid out at `width` × `height` px (the new value's own size); true while it animates. */
@@ -389,8 +370,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     val key = options.key.ifEmpty { text }
     val first = key != plannedKey && ++valuesShown == 2
     val morphing = plan(text, spanned, paint, options, width, height)
-    // The first change's setup (matching, measuring, planning), in µs, per plugin list: the bench
-    // reads it from a trace (tools: countup-bench.ts), and it costs nothing untraced.
+    // Testing: the first change's setup time in µs, as a trace counter.
     if (first) android.os.Trace.setCounter("torph.setup:${options.preset}", (System.nanoTime() - began) / 1000)
     return morphing
   }
@@ -403,14 +383,14 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     val key = options.key.ifEmpty { text }
     debug = options.debug
     if (options.locale != locale) {
-      // Upstream reconfigures and morphs on: the session reads the next change with the new locale.
+      // As upstream: the next change reads with the new locale.
       locale = options.locale
       session?.setLocale(decimalOf(locale), groupOf(locale), locale.ifEmpty { "en" })
     }
     if (presetName != preset) {
       if (!engine.setPreset(presetName)) engine.setPreset("classic")
       preset = presetName
-      // C8: the look's shadow colours, once per look.
+      // The look's shadow colours, read once per look.
       val shadows = engine.shadowColors
       glowColor = shadows.getOrElse(0) { 0 }
       splitColors = if (shadows.size >= 3) shadows[1] to shadows[2] else null
@@ -423,42 +403,39 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     fontSize = fontSizePx
     android.os.Trace.beginSection("r.paragraph")
     val view = paragraph(spanned)
-    // At the new value's own size: mid-change the view's bounds are the container's eased size.
+    // Measure at the new value's own size; mid-change the view's bounds are the eased size.
     view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
     view.layout(0, 0, width, height)
     android.os.Trace.endSection()
     val source = TorphSource(spanned, view, width, height)
     android.os.Trace.beginSection("r.configure0")
     val systemReduced = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    // Upstream's gate: disabled, or the system's reduced motion while it's respected, swaps without a morph.
+    // As upstream: disabled, or reduced motion while respected, swaps without a morph.
     val still = options.disabled || (options.respectReducedMotion && systemReduced)
     val reduced = still || (skipNext && key != plannedKey)
     reducedMotion = reduced
     slotClip = if (text.isEmpty()) SlotClip(0f, 0f) else slotClipOf(paint, source.line(0).height(), engine.slotInk.ifEmpty { SLOT_INK })
-    // Upstream's root takes dir="auto": the paragraph runs the way its first strong character does
-    // (RN's own paragraph stays LTR, which draws the same at rest but moves differently).
+    // Upstream's root is dir="auto": direction follows the first strong character.
     val rtl = TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(text, 0, text.length)
     android.os.Trace.endSection()
     engine.configure(if (!springDuration.isNaN()) springDuration else if (durationMs.isNaN()) 400.0 else durationMs, reduced, fontSizePx.toDouble(), 0.0, slotClip.top.toDouble(), slotClip.bottom.toDouble(), rtl)
-    // (a reference counting label)'s prefix: the characters before the first digit (or space), if any.
+    // counter's prefix: the characters before the first digit or space, if any.
     var end = 0
     while (end < text.length && !text[end].isDigit() && text[end] != ' ') end++
     prefixEnd = if (end > 0 && end < text.length) end else -1
 
-    // The same value again (the view resizing as its container eases re-renders it) is the change
-    // already running: planning it again would restart its curve mid-flight.
+    // Same value again (e.g. a resize re-render): replanning would restart the curve mid-flight.
     if (key == plannedKey && (pieces.isNotEmpty() || ticking)) {
       if (!frozenAt.isNaN()) draw(heldAt)
       return pieces.isNotEmpty()
     }
     val change = key != plannedKey
     plannedKey = key
-    // Frozen, each change lands long after the last, so the old value is at rest.
-    // The virtual clock starts past the live one: what was shown before freezing is in its past.
+    // Frozen: each change lands long after the last, so the old value is at rest.
     val live = System.nanoTime() / 1e6
     val now = when {
       frozenAt.isNaN() -> live
-      // A script: the change lands on the script's clock as it reads now.
+      // Script mode: the change lands at the script's current time.
       !scriptBase.isNaN() -> (scriptBase + scriptTime).also { changedAt = it }
       else -> (maxOf(changedAt, live) + 1e7).also { changedAt = it }
     }
@@ -471,7 +448,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     val raw = ArrayList<TorphUnit>(segments.size)
     val geometry = FloatArray(segments.size * 5)
     var at = 0
-    // A "0" in each style run: the characters between two span transitions share one paint.
+    // Width of a "0" per style run (characters between span transitions share one paint).
     var runEnd = -1
     var zero = 0f
     segments.forEachIndexed { i, (id, string) ->
@@ -479,7 +456,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       raw += unit
       geometry[i * 5] = unit.rect.left; geometry[i * 5 + 1] = unit.rect.top
       geometry[i * 5 + 2] = unit.rect.width(); geometry[i * 5 + 3] = unit.rect.height()
-      // counter's place slides: the advance of a "0" in this segment's own style.
+      // counter's place slides use the advance of a "0" in this segment's style.
       geometry[i * 5 + 4] = if (string.isEmpty() || string == "\n") 0f else {
         if (at >= runEnd) {
           runEnd = spanned.nextSpanTransition(at, spanned.length, CharacterStyle::class.java)
@@ -517,33 +494,29 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     android.os.Trace.endSection()
     android.os.Trace.beginSection("r.layout+sample")
     engine.layout(geometry, now, letterIds.toTypedArray(), letterBoxes.toFloatArray(), joins)
-    // C6: substitutes are recorded once per change, as their pieces are made; a piece still on screen
-    // (a leaving box) takes this change's list, which starts with the glyph it was left showing.
+    // Substitutes are recorded once per change; leaving pieces take this change's list too.
     substitutes = engine.substitutes()
     for ((id, piece) in pieces) piece.inner.substitute(substitutes[id] ?: emptyList())
-    // Whether anything leaves (the previous value stays on screen while it does).
     val planned = engine.sample(now)
     leaves = !reduced && planned.first.let { f -> (0 until f.size / STRIDE).any { f[it * STRIDE + TorphFrame.PHASE] > 1.5f } }
     carryReborn(planned.first, planned.second)
-    // A run drawn whole that this change reopens: its parts draw from where they sat in it (the
-    // previous change's own segments).
+    // A run drawn whole that this change reopens: its parts draw from where they sat in it.
     for (id in planned.second) if (!sources.containsKey(id)) (previous[id] ?: joinedOf(id))?.let { sources[id] = it }
     android.os.Trace.endSection()
     val drawnBefore = HashMap(raw.associateBy { it.id })
-    // What the session drew: runs the change leaves alone and ligatures are one box each.
+    // Untouched runs and ligatures are one box each.
     android.os.Trace.beginSection("r.groups")
     liveIds = HashSet()
     for ((id, i, j) in engine.groups()) {
       val unit = if (i == j) raw[i] else {
         val r = RectF(raw[i].rect)
         for (k in i + 1..j) r.union(raw[k].rect)
-        // A joined box (a ligature, a run) is drawn from here if it leaves with the next change.
+        // A joined box draws from here if it leaves with the next change.
         TorphUnit(id, raw[i].start, raw[j].end, r, source).also { drawnBefore[id] = it }
       }
       if (segments[i].second != "\n") {
         liveIds += unit.id
         sources[unit.id] = unit
-        // A persisting unit draws from the new layout from now on.
         pieces.remove(unit.id)?.remove()
       }
     }
@@ -555,7 +528,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     driver?.start(now, !reduced)
     if (change) {
       skipNext = still
-      // Upstream's callbacks: only a change that morphs (not the first value, not a still one).
+      // Callbacks fire only for a change that morphs (not the first value, not a still one).
       if (!reduced && hadValue) {
         if (morphing) onCancel?.invoke()
         morphing = true
@@ -567,7 +540,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       hadValue = true
     }
     if (!frozenAt.isNaN()) {
-      // Held: one frame at the frozen time, no ticking. Settled there, it is plain text again.
+      // Frozen: draw one frame at the held time, no ticking.
       draw(heldAt)
       return pieces.isNotEmpty()
     }
@@ -585,9 +558,8 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
   private var hadValue = false
 
   /**
-   * A box the engine joined over the previous change's segments ("\u0000l" then the parts' IDs,
-   * NUL-separated: a ligature, a run) that leaves before it was ever drawn as one: its parts' union,
-   * read greedily against the IDs drawn last (a part's own ID may hold NULs).
+   * A joined box ("\u0000l" + NUL-separated part IDs) that leaves before it was drawn as one: the
+   * union of its parts, matched greedily since part IDs may contain NULs.
    */
   private fun joinedOf(id: String): TorphUnit? {
     if (!id.startsWith("\u0000l")) return null
@@ -605,9 +577,9 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     return TorphUnit(id, parts.minOf { it.start }, parts.maxOf { it.end }, r, parts[0].source)
   }
 
-  /** Whether the container is still easing; ticks its clock (one more tick lands it exactly). */
+  /** Whether the container is still easing. */
   private var sizing = false
-  /** With motion off, the container lands at once too (the shadow node can't read the setting). */
+  /** With motion off, the container lands at once too. */
   private var reducedMotion = false
   private fun container(nowMs: Double): Boolean {
     val driver = driver
@@ -628,9 +600,9 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     pieces.clear()
   }
 
-  /** C6: the last change's substitutes per box (reveal, lookalike, scramble, flap), by ID. */
+  /** The last change's substitutes per box (reveal, lookalike, scramble, flap), by ID. */
   private var substitutes: Map<String, List<String>> = emptyMap()
-  /** C8: neon's glow colour (ARGB; 0: each run's own) and glitch's split pair (right, left), per look. */
+  /** neon's glow colour (ARGB; 0 = each run's own) and glitch's split pair (right, left). */
   private var glowColor = 0
   private var splitColors: Pair<Int, Int>? = null
 
@@ -643,8 +615,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     }
     val (f, ids) = engine.sample(nowMs)
     val tint = engine.tint
-    // Root effects (stamp's shake) move the whole view, not its boxes: the host draws its
-    // children offset (TorphTextView.dispatchDraw).
+    // Root effects move the whole view; the host offsets its children (TextMorphView.dispatchDraw).
     val shake = engine.rootOffset(nowMs)
     if (shake[0].toFloat() != rootX || shake[1].toFloat() != rootY) {
       rootX = shake[0].toFloat()
@@ -669,7 +640,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     for (id in gone) pieces.remove(id)?.remove()
     sources.keys.retainAll(seen)
     if (!engine.active(nowMs)) {
-      // The text is at rest; the frame loop runs on only while the container still eases.
+      // At rest; keep ticking only while the container eases.
       pieces.values.forEach { it.remove() }
       pieces.clear()
       if (!sizing) halt()
@@ -677,10 +648,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     }
   }
 
-  /**
-   * A leaving box whose ID the change brings back carries on leaving under `id\u0000xN` (the
-   * engine's rename): it keeps the source and piece it was drawn from, before the arriving one takes `id`.
-   */
+  /** A leaving box whose ID returns keeps leaving as `id\u0000xN` (the engine's rename), with its source and piece. */
   private fun carryReborn(f: FloatArray, ids: Array<String>) {
     for ((n, id) in ids.withIndex()) {
       if (f[n * STRIDE + TorphFrame.PHASE] < 1.5f || sources.containsKey(id)) continue
@@ -697,13 +665,10 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
   private var prefixEnd = -1
   /** The fill decoration's colours, ARGB (empty: none). */
   val fill: IntArray get() = session?.fill ?: IntArray(0)
-  /** The units the current value shows (not the ones leaving it). */
+  /** The units the current value shows (not leaving ones). */
   private var liveIds = HashSet<String>()
 
-  /**
-   * Same shape, new paint: the units still showing this value draw from `source` from now on;
-   * leaving ones keep what they were drawn from. False when nothing is moving.
-   */
+  /** Same shape, new paint: current units draw from `source`, leaving ones keep theirs. False when nothing moves. */
   fun repaint(source: TorphSource): Boolean {
     for (id in liveIds) {
       val unit = sources[id] ?: continue
@@ -718,9 +683,8 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     private set
 
   /**
-   * reference counting label.drawElements: while the prefix's last character overlaps any
-   * other (arriving, staying or leaving), everything but the prefix is drawn through a mask that
-   * opens from that character's middle over its right half. The prefix is drawn on top.
+   * counter: while the prefix's last character overlaps another, everything but the prefix is
+   * masked from that character's middle over its right half. The prefix draws on top.
    */
   private fun applyPrefixFade(f: FloatArray, ids: Array<String>) {
     var last: Piece? = null
@@ -740,7 +704,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       ?.let { it.left + it.width() / 2 }
     for ((piece, _) in others) piece.fade(edge, (lastInk?.width() ?: 0f) / 2)
     last?.fade(null, 0f)
-    // The prefix draws on top. Reordering asks for a layout of the whole window: only when needed.
+    // Reordering triggers a whole-window layout, so only do it when needed.
     last?.outer?.let { if (host.indexOfChild(it) != host.childCount - 1) it.bringToFront() }
   }
 
@@ -752,22 +716,19 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     }
     ticking = false
     Choreographer.getInstance().removeFrameCallback(tick)
-    // Everything at rest, the container included: upstream's complete.
+    // All at rest, container included: upstream's complete.
     if (morphing) {
       morphing = false
       onComplete?.invoke()
     }
   }
 
-  /** How far a slot's box reaches past its line, above and below, in px (whole points, as upstream rounds). */
+  /** How far a slot's box reaches past its line, above and below, in px (whole points, as upstream). */
   private data class SlotClip(val top: Float, val bottom: Float)
   private var slotClip = SlotClip(0f, 0f)
   private val density get() = context.resources.displayMetrics.density
 
-  /**
-   * Upstream's slotClip (utils/slot.ts + the slot rule in styles.ts): the digits' ink reach from
-   * the line's centre plus the 0.15em fade band, past half the line, rounded up to whole points.
-   */
+  /** Upstream's slotClip (utils/slot.ts, styles.ts): digit ink reach plus the 0.15em fade band, past half the line. */
   private fun slotClipOf(paint: TextPaint, line: Float, glyphs: String): SlotClip {
     val ink = Rect()
     paint.getTextBounds(glyphs, 0, glyphs.length, ink)
@@ -793,9 +754,9 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     return it.next() == s.length
   }
 
-  /** Exact: shaped together the pair takes fewer glyphs than apart. */
+  /** Whether the pair shapes into fewer glyphs together than apart. */
   private fun ligated(p: TextPaint, font: String, a: String, b: String): Boolean {
-    // Remembered per font and pair: a scrub shapes the same digit pairs value after value.
+    // Cached per font and pair: scrubbing reshapes the same digit pairs repeatedly.
     val key = "$font|$a|$b"
     ligatures[key]?.let { return it }
     fun glyphs(t: String) = android.graphics.text.TextRunShaper.shapeTextRun(t, 0, t.length, 0, t.length, 0f, 0f, false, p).glyphCount()
@@ -816,7 +777,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       inner.invalidate()
     }
     val start get() = unit.start
-    /** What it draws (testing). */
+    /** Testing: what it draws. */
     val text get() = inner.shownSubstitute ?: unit.source.spanned.subSequence(unit.start, unit.end).toString()
     /** The paragraph it draws from. */
     val view get() = unit.source.view
@@ -855,9 +816,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         val b = band(unit.source.line(unit.start))
         Rect(pad.left, floor(b.top).toInt(), pad.right, ceil(b.bottom).toInt())
       } else Rect(pad)
-      // Upstream clips a pixel inside the slot's box (clip-path: inset(1px …)); the inline axis
-      // stays open. Its 0.15em edge fade applies only to a slot marked moving, which a hook
-      // returning its motion gets: mask's do; numbers' (classic's digits) return none.
+      // Upstream clips a pixel inside the slot's box vertically (clip-path: inset(1px …)).
       outer.clipChildren = false
       outer.clipToPadding = false
       if (debug) {
@@ -871,8 +830,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         val inset = if (slotInset <= 0f) 0 else (slotInset * density).toInt().coerceAtLeast(1)
         slotClip = Rect(-outerRect.width(), inset, outerRect.width() * 2, outerRect.height() - inset)
         outer.clipBounds = slotClip
-        // Upstream fades a slot's edges only while it is marked moving: a look whose hooks
-        // return their motion (mask) does; classic's digits never are.
+        // Upstream fades slot edges only for slots marked moving (mask's, not classic's digits).
         outer.feather = if (feather) 0.15f * fontSize else 0f
       }
       outer.addView(inner)
@@ -891,7 +849,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
 
     fun remove() = host.removeView(outer)
 
-    /** Testing (scriptGlyphs): its graphemes' typographic boxes where they are drawn now, host px. */
+    /** Testing: its graphemes' boxes as drawn now, host px (for scriptGlyphs). */
     fun glyphBoxes(): List<Pair<String, RectF>>? {
       if (inner.shownSubstitute != null || inner.rollSteps > 0) return null
       return graphemeBoxes(unit.source, unit.start, unit.end).map { (g, r) ->
@@ -907,7 +865,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       }
     }
 
-    /** C5: the linear part's matrix, reused every frame; `linear` while it is on the glyphs. */
+    /** The 2D linear matrix, reused every frame; `linear` while it is applied. */
     private val linearMatrix = android.graphics.Matrix()
     private val linearValues = FloatArray(9)
     private var linear = false
@@ -915,7 +873,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     fun apply(f: FloatArray, o: Int, tintColor: Int) {
       // trend: the change's colour over the glyphs, fading back to the text's own.
       val tint = if (tintColor == 0) 0f else (f[o + TorphFrame.TINT] * 255).toInt() / 255f
-      // C6: its substitute (reveal's old character) until the half-turn.
+      // Its substitute (e.g. reveal's old character) until the half-turn.
       val glyph = f[o + TorphFrame.GLYPH].toInt()
       if (glyph != inner.swapped) {
         inner.swapped = glyph
@@ -932,7 +890,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         inner.tintColor = tintColor
         inner.invalidate()
       }
-      // C8: neon's glow and glitch's split, drawn under the glyphs (Glyphs.onDraw); identity skips.
+      // neon's glow and glitch's split, drawn under the glyphs (Glyphs.onDraw).
       val glow = f[o + TorphFrame.GLOW]
       val glowAlpha = f[o + TorphFrame.GLOW_ALPHA]
       val split = f[o + TorphFrame.SPLIT]
@@ -955,9 +913,8 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         inner.rollSpacing = f[o + TorphFrame.ROLL_SPACING]
         inner.invalidate()
       }
-      // The frame's order: the layout move, then a scale about the frame's origin (given where the
-      // box has moved to). A view scales about its pivot before it translates, so the pivot is that
-      // origin taken back by the move, in the outer view's own coordinates.
+      // The frame moves, then scales about its origin; a view scales before translating, so the
+      // pivot is that origin minus the move.
       val moveX = f[o + TorphFrame.X] - unit.rect.left
       val moveY = f[o + TorphFrame.Y] - unit.rect.top
       outer.translationX = moveX
@@ -966,22 +923,19 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       outer.pivotY = f[o + TorphFrame.ORIGIN_Y] - moveY - outerRect.top
       outer.scaleX = f[o + TorphFrame.SCALE]
       outer.scaleY = f[o + TorphFrame.SCALE]
-      // On the glyphs, not the outer view: a view under 1 alpha draws into a layer the size of its
-      // own bounds (HWUI's promotedToLayer), which would cut off glyphs slid past the outer box by
-      // dx (stamp's anchor slide). The glyphs' own box moves with them, so nothing is cut.
-      // C5: backface-visibility: hidden, turned past edge-on.
+      // Alpha on the glyphs, not the outer view: HWUI's alpha layer would clip glyphs slid past its bounds.
+      // backface-visibility: hidden, turned past edge-on.
       val back = f[o + TorphFrame.BACKFACE_HIDDEN] > 0.5f &&
         kotlin.math.cos(Math.toRadians(f[o + TorphFrame.ROTATE_X].toDouble())) * kotlin.math.cos(Math.toRadians(f[o + TorphFrame.ROTATE_Y].toDouble())) < 0
       inner.alpha = if (back) 0f else f[o + TorphFrame.OPACITY]
-      // C10: mask's sideways clip, the box's own four edges (inset(0 0 0 0)), over the slot's.
+      // mask's sideways clip: the box's own four edges.
       val clipSides = f[o + TorphFrame.CLIP_SIDES] > 0.5f
       if (clipSides != sides) {
         sides = clipSides
         outer.clipBounds = if (clipSides) Rect(floor(unit.rect.left - outerRect.left).toInt(), 0,
           ceil(unit.rect.right - outerRect.left).toInt(), outerRect.height()) else slotClip
       }
-      // C5: a 3D turn is drawn through a perspective matrix on the glyphs' canvas (Glyphs.turn),
-      // its offset inside the lens; flat, the view's own translation and rotation.
+      // A 3D turn draws through a perspective matrix (Glyphs.turn); flat, the view's own transform.
       val rx = f[o + TorphFrame.ROTATE_X]
       val ry = f[o + TorphFrame.ROTATE_Y]
       if (rx != 0f || ry != 0f) {
@@ -997,8 +951,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
           f[o + TorphFrame.TURN_Z], f[o + TorphFrame.DX], f[o + TorphFrame.DY])
       } else {
         inner.flat()
-        // C5: a 2D linear part (smoke's skew, squash's uneven scale and lean) about its origin, inside
-        // the offset: one matrix on the glyphs' render node (no redraw), skipped at identity.
+        // The 2D linear part (smoke's skew, squash's stretch) as one render-node matrix; skipped at identity.
         val ma = f[o + TorphFrame.MA]
         val mb = f[o + TorphFrame.MB]
         val mc = f[o + TorphFrame.MC]
@@ -1036,12 +989,11 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         val bottom = unit.rect.bottom - pad.top - clipBottom * unit.rect.height()
         Rect(0, top.toInt(), pad.width(), maxOf(top, bottom).toInt())
       } else null
-      // A new RenderEffect only when the radius moves by a quarter pixel: one per frame per piece stalls frames.
+      // New RenderEffect only per quarter-pixel change: one per frame per piece stalls frames.
       val blur = (f[o + TorphFrame.BLUR] * 4).toInt() / 4f
       if (blur != shownBlur) {
         shownBlur = blur
-        // CSS blur(r) is a Gaussian with σ = r; Android's blur takes a radius it turns into
-        // σ = 0.57735·radius + 0.5 (uirenderer's convertRadiusToSigma), so it is given that inverse.
+        // CSS blur(r) has σ = r; Android maps radius to σ = 0.57735·radius + 0.5, so invert that.
         val radius = if (blur > 0.5f) (blur - 0.5f) / 0.57735f else blur * 0.01f
         inner.setRenderEffect(if (blur > 0f) RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.DECAL) else null)
       }
@@ -1067,7 +1019,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       if (!edge.isNaN()) {
         val w = width.toFloat()
         val h = height.toFloat()
-        // The piece and a piece's size around it: all a turning wheel's window can reach.
+        // Pad by the piece's size: all a turning wheel's window can reach.
         val save = canvas.saveLayer(-w, -h, w * 2, h * 2, null)
         if (feather > 0f && height > 0) featherDraw(canvas) else super.dispatchDraw(canvas)
         val ramp = maxOf(edgeWidth, 0.001f)
@@ -1095,24 +1047,16 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
 
   @SuppressLint("ViewConstructor")
   private class Glyphs(context: Context, var unit: TorphUnit, private val pad: Rect) : View(context) {
-    /**
-     * typewriter's caret: upstream's `box-shadow: 0.06em 0 0 0 currentColor` on an inline-block box,
-     * whose visible part is a bar 0.06em wide just past the box's right edge, its full height, in the
-     * text's colour; partway (the shadow interpolating from none) that share of its width and alpha.
-     */
+    /** typewriter's caret: upstream's `box-shadow: 0.06em 0 0 0 currentColor`, a bar past the box's right edge. */
     var caret = 0f
     private val caretPaint = Paint()
     var tint = 0f
     var tintColor = 0
-    /**
-     * C8 neon: upstream's `text-shadow: 0 0 r currentColor, 0 0 4r currentColor`, two blurred copies
-     * of the glyphs under them in `glowColor` (0: each run's own colour) at `glowAlpha`; a CSS
-     * shadow's blur radius r is a Gaussian of σ = r/2.
-     */
+    /** neon: upstream's `text-shadow: 0 0 r currentColor, 0 0 4r currentColor` (CSS shadow σ = r/2). */
     var glow = 0f
     var glowAlpha = 0f
     var glowColor = 0
-    /** C8 glitch: `split` px right in the first colour and left in the second, under the glyphs. */
+    /** glitch: copies `split` px right in the first colour and left in the second, under the glyphs. */
     var split = 0f
     var splitColors: Pair<Int, Int>? = null
     var roll = 0f
@@ -1125,19 +1069,15 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     private data class Wheel(val unit: TorphUnit, val from: Int, val dir: Int, val steps: Int, val spacing: Float)
     private class WheelMetrics(val step: Float, val fade: Float, val begin: RectF, val end: RectF)
     private var wheel: Pair<Wheel, WheelMetrics>? = null
-    /** C6: the substitute drawn instead of the unit's own glyphs (1-based; 0: its own). */
+    /** The substitute drawn instead of the unit's glyphs (1-based; 0: its own). */
     var swapped = 0
     private class Shaped(val text: String, val glyphs: IntArray, val positions: FloatArray, val font: android.graphics.fonts.Font?)
     private var shapes: Array<Shaped> = emptyArray()
     private var swapPaint: Paint? = null
-    /** The substitute while it is drawn (testing). */
+    /** Testing: the substitute while it is drawn. */
     val shownSubstitute: String? get() = shapes.getOrNull(swapped - 1)?.text
 
-    /**
-     * Shapes each substitute once, in the style of the unit's first character where that character
-     * sits (one font run each; substitutes are a character or a few): frames then draw its glyphs
-     * with no text layout. At most [MAX_SUBSTITUTES] per box.
-     */
+    /** Shapes each substitute once in the unit's first character's style, so frames skip text layout. */
     fun substitute(texts: List<String>) {
       val source = unit.source
       val p = source.paint(unit.start, unit.start + 1)
@@ -1155,16 +1095,14 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       swapPaint = p
     }
 
-    /** C5: the turn's projective matrix, in this view's own coordinates (reused: no per-frame allocation). */
+    /** The turn's projective matrix, reused to avoid per-frame allocation. */
     private val turnMatrix = android.graphics.Matrix()
     private val turnValues = FloatArray(9)
     private var turned = false
 
     /**
-     * CSS's `perspective(d) translate(dx, dy) rotateX(rx) rotateY(ry)` about the origin (ox, oy, oz)
-     * (this view's px; oz toward the viewer), as the plane's homography: a point p goes to
-     * o + project(R·(p − o) + (dx, dy, 0)), project dividing by w = 1 − z/d. Exact, the same matrix
-     * as Camera at z = −d·density/72 inches, without its axis and sign conventions.
+     * CSS `perspective(d) translate(dx, dy) rotateX(rx) rotateY(ry)` about (ox, oy, oz) as a plane
+     * homography: p → o + project(R·(p − o) + (dx, dy, 0)), dividing by w = 1 − z/d.
      */
     fun turn(rx: Float, ry: Float, d: Float, ox: Float, oy: Float, oz: Float, dx: Float, dy: Float) {
       val a = Math.toRadians(rx.toDouble())
@@ -1188,7 +1126,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       invalidate()
     }
 
-    /** Testing: maps points from this view's drawing (after its own pad offset) to its frame, as drawn now. */
+    /** Testing: maps points from this view's drawing to its frame, as drawn now. */
     fun mapDrawn(pts: FloatArray) {
       if (turned) turnMatrix.mapPoints(pts)
       animationMatrix?.mapPoints(pts)
@@ -1214,15 +1152,13 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         canvas.drawRect(r.right, r.top, r.right + 0.06f * p.textSize * caret, r.bottom, caretPaint)
       }
       if (rollSteps > 0) {
-        // The column of digits from rollFrom, one per line (or counter's pitch), `roll` of them turned.
+        // A column of digits from rollFrom, `roll` of them turned.
         var step = unit.rect.height()
         var fade = 0f
         var window: RectF? = null
         if (rollSpacing != 0f) {
-          // (a reference counting label), in points: a cap height plus a gap of
-          // ceil(0.66 cap) per digit, seen through the ink grown by the gap less a point (0.8 of a
-          // gap past 30), in the digit's own style.
-          // The same turn every frame: its glyph outlines are measured once.
+          // counter wheel: pitch is cap height plus ceil(0.66 cap), seen through the ink grown by the gap.
+          // Glyph outlines are measured once per turn.
           val key = Wheel(unit, rollFrom, rollDir, rollSteps, rollSpacing)
           val m = wheel?.takeIf { it.first == key }?.second ?: run {
             val density = resources.displayMetrics.density
@@ -1242,7 +1178,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
           val end = m.end
           var box = end
           if (rollSpacing > 0) {
-            // With the value: the old digit's ink easing into the new one's as it turns.
+            // The old digit's ink eases into the new one's as it turns.
             val begin = m.begin
             val t = roll / rollSteps
             box = RectF(begin.left + (end.left - begin.left) * t, begin.top + (end.top - begin.top) * t,
@@ -1250,12 +1186,11 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
           }
           window = RectF(box.left - box.width() / 2, box.top - fade, box.right + box.width() / 2, box.bottom + fade)
         }
-        // trend: the same digits again in the tint, `tint` of the way, as the glyphs at rest take it.
+        // trend: the digits again in the tint, `tint` of the way.
         val tinted = if (tint > 0f && tintColor != 0)
           Color.argb((Color.alpha(tintColor) * tint).toInt(), Color.red(tintColor), Color.green(tintColor), Color.blue(tintColor))
         else null
-        // Seen through its window, faded at its top and bottom: each digit in a faded paint, or with
-        // a tint over it, the two masked together as one layer.
+        // Faded at the window's top and bottom; with a tint, both are masked together as one layer.
         val e = window?.let { (fade / maxOf(it.height(), 1f)).coerceAtMost(0.5f) } ?: 0f
         val layer = if (window != null && tinted != null) canvas.saveLayer(window, null) else null
         val fadeOf = window?.takeIf { layer == null }?.let {
@@ -1280,24 +1215,23 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         return
       }
       if (swapped > 0) {
-        // A substitute isn't clipped to the paragraph: on the web it overflows its box (a wide glyph
-        // in a narrow letter's place). Shown even when it shaped to nothing (a space).
+        // Substitutes aren't clipped to the paragraph: on the web they overflow their box.
         shapes.getOrNull(swapped - 1)?.let { sh ->
           sh.font?.let { canvas.drawGlyphs(sh.glyphs, 0, sh.positions, 0, sh.glyphs.size, it, swapPaint!!) }
         }
         canvas.restore()
         return
       }
-      // C8 neon: the halo, outside the text's own clip (a shadow overflows its box on the web).
+      // neon's halo, outside the text's clip (a shadow overflows its box on the web).
       if (glow > 0f && glowAlpha > 0f) {
         val color = if (glowColor != 0) glowColor else null
         // Outer (4r) first, as CSS paints a shadow list last to first.
         unit.source.draw(canvas, unit.start, unit.end, color, blur = blurOf(4f * glow), alpha = glowAlpha)
         unit.source.draw(canvas, unit.start, unit.end, color, blur = blurOf(glow), alpha = glowAlpha)
       }
-      // RN's <Text> never draws ink outside its frame; the clip moves with the glyphs.
+      // RN's <Text> never draws ink outside its frame.
       canvas.clipRect(0, 0, unit.source.width, unit.source.height)
-      // C8 glitch: the chromatic split, two glyph copies under the glyphs (the box's clips apply).
+      // glitch's chromatic split, under the glyphs.
       val pair = splitColors
       if (split != 0f && pair != null) {
         canvas.save()
@@ -1307,9 +1241,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         unit.source.draw(canvas, unit.start, unit.end, pair.first)
         canvas.restore()
       }
-      // trend: CSS animates the text's colour itself, `tint` of the way from each run's own colour
-      // to the tint, per channel, and draws the glyphs once in it (a tinted copy laid over them would
-      // darken every antialiased edge).
+      // trend: blend each run's colour toward the tint, as CSS does; an overlaid copy would darken edges.
       if (tint > 0f && tintColor != 0) unit.source.draw(canvas, unit.start, unit.end, tint = tintColor, amount = tint)
       else unit.source.draw(canvas, unit.start, unit.end)
       canvas.restore()
@@ -1317,18 +1249,15 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
   }
 
   private companion object {
-    /** Floats per frame from the engine (TorphCoreJni.cpp; fields in TorphFrame). */
+    /** Floats per frame from the engine (fields in TorphFrame). */
     const val STRIDE = TorphFrame.STRIDE
 
-    /**
-     * C8: a mask filter for a CSS shadow blur radius `r` px (σ = r/2), by quarter pixel, made once:
-     * Android's blur radius becomes σ = 0.57735·radius + 0.5 (Skia's ConvertRadiusToSigma).
-     */
+    /** A cached mask filter for CSS shadow blur `r` px (σ = r/2), per quarter pixel. */
     private val blurs = HashMap<Int, BlurMaskFilter>()
     fun blurOf(r: Float): BlurMaskFilter? {
       val key = (r * 4).roundToInt()
       if (key <= 0) return null
-      // Bounded: a glow easing to none passes through many radii.
+      // Bounded, since a fading glow passes through many radii.
       if (blurs.size > 64 && key !in blurs) blurs.clear()
       return blurs.getOrPut(key) {
         val sigma = key / 8f
@@ -1345,7 +1274,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       return -r.top
     }
 
-    /** C6: substitutes shaped per box, at most (a bound on the cache; scramble writes ~6, flap ≤ flips). */
+    /** Max substitutes shaped per box (cache bound). */
     const val MAX_SUBSTITUTES = 64
 
     /** What a slot holds unless its kind says otherwise (upstream DIGIT_INK). */

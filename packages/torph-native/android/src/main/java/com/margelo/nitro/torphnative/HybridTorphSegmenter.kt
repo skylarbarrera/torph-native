@@ -3,7 +3,7 @@ package com.margelo.nitro.torphnative
 import com.facebook.proguard.annotations.DoNotStrip
 import torph.core.TorphSegmenter
 
-/** JavaScript's `new TorphSegmenter()`: the engine's own segmentation (torph.core.TorphSegmenter). */
+/** Backs JS `new TorphSegmenter()` with torph.core.TorphSegmenter. */
 @DoNotStrip
 class HybridTorphSegmenter : HybridTorphSegmenterSpec() {
   companion object : HybridTorphSegmenterSpec.Companion {

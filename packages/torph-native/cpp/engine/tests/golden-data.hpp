@@ -1,7 +1,6 @@
 #pragma once
-// Upstream reference data, read at run time from tab-separated files written by
-// export-motion.ts and export-anchors.ts. Kept out of the compiled sources: as
-// initializer lists they made every (sanitizer) build of the tests slow.
+// Upstream reference data, read at run time from the TSV files written by
+// export-motion.ts and export-anchors.ts (kept out of the sources for build time).
 #include "Motion.hpp"
 #include <cstdlib>
 #include <fstream>

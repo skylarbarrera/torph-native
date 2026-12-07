@@ -8,7 +8,7 @@ const provenance=JSON.parse(readFileSync(new URL('./upstream.json',import.meta.u
 for(const [file,hash] of Object.entries(provenance.sha256)){
  if(createHash('sha256').update(readFileSync(`${source}/${file}`)).digest('hex')!==hash)throw new Error(`Upstream source differs from pinned commit: ${file}`);
 }
-const binary=resolve(process.argv[3]??'/private/tmp/torph-engine-test');
+const binary=resolve(process.argv[3]??new URL('../build/torph_engine_driver',import.meta.url).pathname);
 const { CASES }=await import(pathToFileURL(`${source}/packages/test-cases/src/cases.ts`).href);
 const { NUMBER_CASES }=await import(pathToFileURL(`${source}/packages/test-cases/src/number-cases.ts`).href);
 const { verifyIdsKeepText }=await import(pathToFileURL(`${source}/packages/test-cases/src/verify.ts`).href);

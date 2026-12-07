@@ -3,9 +3,8 @@ import CoreGraphics
 
 /// iOS has no public per-layer blur: a blurred segment shows a pre-blurred copy of its glyphs.
 enum TorphBlur {
-  /// A Gaussian of standard deviation `sigmaPx` (CSS blur(r) has σ = r). Downsampled so σ is about
-  /// 2px, then three tent passes whose variances add up to σ² (close to a Gaussian). The GPU scales
-  /// it back up: a blur has no detail to lose, and the work drops with the square of the factor.
+  /// A Gaussian with σ = `sigmaPx` (CSS blur(r) has σ = r): downsampled so σ is about 2px, then three
+  /// tent passes whose variances sum to σ². The GPU scales it back up.
   static func blurred(_ image: CGImage, sigmaPx: CGFloat) -> CGImage? {
     guard sigmaPx > 0.25 else { return image }
     let factor = min(1, 2 / sigmaPx)

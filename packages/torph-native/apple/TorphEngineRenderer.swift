@@ -3,11 +3,8 @@ import QuartzCore
 import UIKit
 internal import TorphCoreKit
 
-/// The ink of `string` as CoreText shapes and draws it in `font`, in font space (y up from the
-/// baseline), every glyph at the origin: the font's feature settings applied (fontVariant's
-/// tabular figures pick other glyphs, "one.tf" for "1"), where a cmap lookup
-/// (CTFontGetGlyphsForCharacters) would measure the default ones. A run in a fallback face is
-/// measured in that face. Nil when nothing draws.
+/// Ink bounds of `string` as CoreText shapes it in `font`, in font space (y up from the baseline).
+/// Shaping applies font features (tabular figures are other glyphs), unlike a cmap lookup. Nil when nothing draws.
 func shapedInk(_ font: UIFont, _ string: String) -> CGRect? {
   let line = CTLineCreateWithAttributedString(NSAttributedString(string: string, attributes: [.font: font]))
   var box = CGRect.null
@@ -19,14 +16,13 @@ func shapedInk(_ font: UIFont, _ string: String) -> CGRect? {
     let attributes = CTRunGetAttributes(run) as NSDictionary
     let face = attributes[kCTFontAttributeName as String].map { $0 as! CTFont } ?? (font as CTFont)
     let ink = CTFontGetBoundingRectsForGlyphs(face, .horizontal, glyphs, nil, count)
-    // A blank glyph (a space) still counts, at its origin, as a cmap lookup measured it.
+    // A blank glyph (a space) still counts, at its origin.
     if !ink.isNull { box = box.union(ink) }
   }
   return box.isNull ? nil : box
 }
 
-/// Whoever owns the view's size, on the morph's clock: the view itself (self-sizing) or a host
-/// layout (React Native). A change starts it; each frame ticks it until it settles.
+/// Owns the view's size on the morph's clock: the view itself (self-sizing) or a host layout (React Native).
 @MainActor
 protocol TorphSizeDriver: AnyObject {
   func start(atMs startMs: Double, animated: Bool)
@@ -34,17 +30,15 @@ protocol TorphSizeDriver: AnyObject {
   func active(nowMs: Double) -> Bool
 }
 
-/// Draws the shared engine's frames: one two-layer view per segment while a morph runs.
-/// The outer layer is the slot (layout move, group scale, opacity, line clip); the inner one
-/// draws the glyphs and takes the preset's own offset, rotation and clip, as upstream splits
-/// a slot from its mover.
+/// Draws the engine's frames: one two-layer view per segment while a morph runs. The outer layer is
+/// the slot (move, scale, opacity, line clip); the inner one is upstream's mover (offset, rotation, clip).
 @MainActor
 final class TorphEngineRenderer {
   private unowned let host: UIView
-  /// Upstream's locale (words and numbers, "en" by default): a new one starts a new morpher.
+  /// Upstream's locale ("en" by default): a new one starts a new morpher.
   private var locale = ""
   private let morpher = TorphMorpher(locale: Locale(identifier: "en"))
-  // Upstream's callbacks: a morph began, finished (all at rest, the container too), or was cut short.
+  // Upstream's callbacks: start, complete (all at rest, container included), cancel.
   var onStart: (() -> Void)?
   var onComplete: (() -> Void)?
   var onCancel: (() -> Void)?
@@ -57,7 +51,7 @@ final class TorphEngineRenderer {
   /// With motion off (or disabled), the container lands at once too.
   private var still = false
   private var preset = ""
-  /// C8: neon's glow colour (nil: the text's own) and glitch's split pair (right, left), per look.
+  /// neon's glow colour (nil: the text's own) and glitch's split pair (right, left).
   private var glowColor: UIColor?
   private var splitColors: [UIColor] = []
   private var ease = ""
@@ -66,20 +60,19 @@ final class TorphEngineRenderer {
   /// What each shown or leaving segment draws: the layout it was measured in.
   private var sources: [String: (segment: TorphMorphSegment, layout: TorphTextLayout, size: CGSize)] = [:]
   var onSettle: (() -> Void)?
-  /// Testing: nan runs live; a number holds every morph that many ms after its change (see seek).
+  /// Testing only (seek): see DEVELOPMENT.md.
   private var frozenAt = Double.nan
-  /// The virtual clock's time of the last change, while frozen, and the text it changed to.
+  /// Testing only: the virtual clock's time of the last change.
   private var changedAt = 0.0
-  /// Testing, script mode (see seekScript): the virtual clock's time at script time 0, or nan.
+  /// Testing only (seekScript): see DEVELOPMENT.md.
   private var scriptBase = Double.nan
-  /// Testing, script mode: the script's time now, ms.
+  /// Testing only: the script's time now, ms.
   private var scriptTime = 0.0
-  /// While frozen: the virtual clock's time now. Legacy seek holds each morph `frozenAt` after its
-  /// own change; a script holds one clock that every change lands on.
+  /// Testing only: the held virtual-clock time.
   private var heldAt: Double { scriptBase.isNaN ? changedAt + frozenAt : scriptBase + scriptTime }
-  /// Testing, script mode: each drawn piece's phase (0 enter, 1 persist, 2 exit) and opacity.
+  /// Testing only: each drawn piece's phase (0 enter, 1 persist, 2 exit) and opacity.
   private(set) var scriptPhases: [String: (phase: Int, opacity: CGFloat)] = [:]
-  /// Testing (script captures): the text last planned.
+  /// Testing only: the text last planned.
   private(set) var scriptText = ""
   /// What the running morph was planned for, and when it started (the container's clock).
   private var plannedKey: String?
@@ -93,14 +86,13 @@ final class TorphEngineRenderer {
       sizing = false
       return
     }
-    // With motion off the container lands at once too (a host layout can't read the setting).
+    // With motion off the container lands at once (a host layout can't read the setting).
     let at = still ? startedAt + 1e9 : now
     driver.tick(startMs: startedAt, nowMs: at)
     sizing = driver.active(nowMs: at)
   }
 
-  /// Freezes morphs `ms` after their change on a virtual clock; nan resumes the live clock.
-  /// A negative `ms` is script mode: `seek(-1 - t)` holds the script's clock at `t` (seekScript).
+  /// Testing only: see DEVELOPMENT.md.
   func seek(_ ms: Double) {
     if ms < 0 {
       seekScript(-1 - ms)
@@ -122,9 +114,7 @@ final class TorphEngineRenderer {
     draw(at: changedAt + ms)
   }
 
-  /// Testing, script mode: one virtual clock, held at script time `t` (ms). A change lands at the
-  /// script's time now, with no jump, so a second change mid-motion interrupts it exactly as it
-  /// would live. The first call starts the script past everything shown so far (at rest at t 0).
+  /// Testing only: see DEVELOPMENT.md.
   func seekScript(_ t: Double) {
     if scriptBase.isNaN {
       scriptBase = max(changedAt, CACurrentMediaTime() * 1000) + 1e7
@@ -139,19 +129,17 @@ final class TorphEngineRenderer {
     link = nil
     draw(at: heldAt)
   }
-  /// Testing, script mode: the view's drawing surface and what each piece draws.
+  /// Testing only: the drawing surface and what each piece draws.
   var scriptHost: UIView { host }
   func scriptPieces() -> [(id: String, text: String, view: UIView)] {
     pieces.compactMap { id, piece -> (id: String, text: String, view: UIView)? in
       guard let source = sources[id] else { return nil }
-      // What it shows: its substitute while that is drawn (C6).
+      // Its substitute while that is drawn.
       let text = piece.shownSubstitute ?? source.layout.attributedSubstring(with: source.segment.characterRange).string
       return (id, text, piece.outer)
     }
   }
-  /// Testing, script mode: a piece's glyphs where they are drawn now, each its character and its
-  /// typographic box in the piece's mover (`view`) coordinates; nil for a piece drawing a
-  /// substitute (C6), whose glyphs aren't its text's.
+  /// Testing only: a piece's glyph boxes in its mover's coordinates; nil while it draws a substitute.
   func scriptGlyphs(_ id: String) -> (view: UIView, glyphs: [(text: String, rect: CGRect)])? {
     guard let piece = pieces[id], piece.shownSubstitute == nil, let source = sources[id] else { return nil }
     // The layer moves by whole pixels; the rest of the move (`shift`) is drawn into its bitmap.
@@ -160,10 +148,8 @@ final class TorphEngineRenderer {
     return (piece.inner, glyphs)
   }
 
-  /// Testing: each character of `range` (a composed sequence at a time) and its typographic box in
-  /// `layout`'s coordinates: its glyph's origin, its shaped advance (features and kerning
-  /// attributes applied) and its line's height; line breaks left out. Not TextKit's glyph bounding
-  /// rect, which on a line with a fallback face (emoji, Hebrew) spans far past the glyph.
+  /// Testing only: each character's typographic box in `layout` coordinates. Not TextKit's glyph
+  /// bounding rect, which spans far past the glyph on a line with a fallback face.
   static func glyphRects(_ layout: TorphTextLayout, _ range: NSRange) -> [(text: String, rect: CGRect)] {
     let styled = layout.attributedSubstring(with: range)
     let string = styled.string as NSString
@@ -186,8 +172,7 @@ final class TorphEngineRenderer {
     TorphBridgeTest.runOnce()
   }
 
-  /// The larger of `size` and `layout`'s own drawn size: the paragraph a piece drawn from an older
-  /// layout may draw in.
+  /// The larger of `size` and `layout`'s drawn size: the paragraph a piece from an older layout may draw in.
   private static func covering(_ size: CGSize, _ layout: TorphTextLayout) -> CGSize {
     let used = layout.usedSize
     return CGSize(width: max(size.width, used.width.rounded(.up)), height: max(size.height, used.height.rounded(.up)))
@@ -227,26 +212,24 @@ final class TorphEngineRenderer {
     let reduced = stillNow || (skipNext && key != plannedKey)
     still = reduced
     morpher.reducedMotion = reduced
-    // A slot's box: its line grown by the digits' ink reach (upstream's slot clip). The clear a
-    // digit slides is upstream's own rule from there (lineClear 0).
+    // A slot's box: its line grown by the digits' ink reach (upstream's slot clip).
     let line = layout.lineRect(forCharacterRange: NSRange(location: 0, length: min(1, (text as NSString).length)))
     let ink = morpher.slotInk.isEmpty ? Self.slotInk : morpher.slotInk
     slotClip = line.height > 0 ? Self.slotClip(font: layout.font(at: 0), ink: ink, line: line.height) : (0, 0)
     morpher.lineClear = 0
-    // Leaving slots start where the resting text drew them: upstream's whole CSS pixel (its
-    // offsets) is up to half a point off, a visible twitch on the first frame.
+    // Leaving slots start where the resting text drew them: upstream's whole-pixel offsets would twitch.
     morpher.wholePixelExits = false
     morpher.slotTop = slotClip.top
     morpher.slotBottom = slotClip.bottom
     // Upstream's root takes dir="auto": the paragraph runs the way its first strong character does.
     morpher.rtl = Self.firstStrongIsRTL(text)
-    // (a reference counting label)'s prefix: the characters before the first digit (or space), if any.
+    // Counting-label prefix: the characters before the first digit (or space), if any.
     let units = Array(text.utf16)
     var end = 0
     while end < units.count, !(units[end] >= 0x30 && units[end] <= 0x39), units[end] != 0x20 { end += 1 }
     prefixEnd = end > 0 && end < units.count ? end : nil
-    // The same value again (the view resizing as its container eases re-renders it) is the change
-    // already running: planning it again would restart its curve mid-flight.
+    // The same value again (a re-render while the container eases) is the running change:
+    // planning it again would restart its curve.
     if key == plannedKey && (!pieces.isEmpty || link != nil) {
       if !frozenAt.isNaN {
         draw(at: heldAt)
@@ -265,14 +248,13 @@ final class TorphEngineRenderer {
       changedAt = scriptBase + scriptTime
       now = changedAt
     } else {
-      // The virtual clock starts past the live one: what was shown before freezing is in its past.
+      // The virtual clock starts past the live one, so earlier values are in its past.
       changedAt = max(changedAt, CACurrentMediaTime() * 1000) + 1e7
       now = changedAt
     }
     morpher.side = side
     let segments = morpher.setText(text, layout: layout, nowMs: now, cursor: cursor ?? -1, rowKeys: rowKeys)
-    // C6: substitutes are shaped once per change, as their pieces are made; a piece still on screen
-    // (a leaving box) takes this change's list, which starts with the glyph it was left showing.
+    // Substitutes are shaped once per change; a piece still on screen takes this change's list.
     substitutes = morpher.substitutes
     for (id, piece) in pieces { piece.resubstitute(substitutes[id] ?? []) }
     let planned = morpher.sample(atMs: now)
@@ -293,12 +275,10 @@ final class TorphEngineRenderer {
     }
     // Letters of a split word that leave are drawn from the old layout.
     for letter in morpher.leavingLetters {
-      // Clipped to its own (old) paragraph, not the new one: a leaving letter past the new text's
-      // width would be cut off.
+      // Clipped to its old paragraph: a leaving letter past the new text's width would be cut off.
       sources[letter.identifier] = (letter, letter.layout, Self.covering(size, letter.layout))
     }
-    // A run drawn whole that this change reopens: its parts draw from where they sat in it (the
-    // previous change's own segments).
+    // A run drawn whole that this change splits: its parts draw from the previous change's segments.
     for frame in planned where sources[frame.identifier] == nil {
       if let part = morpher.earlierSegment(withIdentifier: frame.identifier) {
         sources[frame.identifier] = (part, part.layout, Self.covering(size, part.layout))
@@ -315,7 +295,7 @@ final class TorphEngineRenderer {
     sizing = true
     driver?.start(atMs: now, animated: !reduced)
     if !frozenAt.isNaN {
-      // Held: one frame at the frozen time, no display link. Settled there, it is plain text again.
+      // Held: one frame at the frozen time, no display link.
       draw(at: heldAt)
       return !pieces.isEmpty
     }
@@ -345,7 +325,7 @@ final class TorphEngineRenderer {
     draw(at: CACurrentMediaTime() * 1000)
   }
 
-  /// C6: the last change's substitutes per box (reveal, lookalike, scramble, flap), by identifier.
+  /// The last change's substitutes per box (reveal, lookalike, scramble, flap), by identifier.
   private var substitutes: [String: [String]] = [:]
 
   private func draw(at now: Double) {
@@ -394,8 +374,8 @@ final class TorphEngineRenderer {
     }
   }
 
-  /// A leaving box whose ID the change brings back carries on leaving under `id\0xN` (the engine's
-  /// rename): it keeps the source and piece it was drawn from, before the arriving one takes `id`.
+  /// A leaving box whose ID the change brings back keeps leaving under `id\0xN` (the engine's rename),
+  /// with its source and piece, before the arriving one takes `id`.
   private func carryReborn(_ frames: [TorphMorphFrame]) {
     for frame in frames where frame.phase == 2 && sources[frame.identifier] == nil {
       guard let mark = frame.identifier.range(of: "\u{0}x", options: .backwards) else { continue }
@@ -406,16 +386,15 @@ final class TorphEngineRenderer {
     }
   }
 
-  /// Where the current value's prefix ends (UTF-16), for counter's prefix fade.
+  /// Where the current value's prefix ends (UTF-16), for the counting-label prefix fade.
   private var prefixEnd: Int?
   /// The fill decoration's colours (empty: none).
   var fillColors: [UIColor] { morpher.fillColors }
   /// The segments the current value shows (not the ones leaving it).
   private var live = Set<String>()
 
-  /// Same shape, new paint: the pieces still showing this value draw from `layout` from now on;
-  /// leaving pieces keep the layout they were drawn from. False when nothing is moving (draw the
-  /// text whole instead).
+  /// Same shape, new paint: pieces showing this value draw from `layout`; leaving ones keep theirs.
+  /// False when nothing is moving (draw the text whole instead).
   func repaint(layout: TorphTextLayout) -> Bool {
     for id in live {
       guard let source = sources[id] else { continue }
@@ -427,9 +406,8 @@ final class TorphEngineRenderer {
   /// Whether the change last planned has anything leaving (the previous value stays on screen).
   private(set) var leaves = false
 
-  /// reference counting label.drawElements: while the prefix's last character overlaps any
-  /// other (arriving, staying or leaving), everything but the prefix is drawn through a mask that
-  /// opens from that character's middle over its right half.
+  /// While the prefix's last character overlaps any other, everything else is masked open from
+  /// that character's middle over its right half.
   private func applyPrefixFade(_ frames: [TorphMorphFrame]) {
     var last: (piece: Piece, ink: CGRect)?
     var others: [(Piece, CGRect?)] = []
@@ -479,12 +457,11 @@ final class TorphEngineRenderer {
   /// What a slot holds unless its kind says otherwise (upstream DIGIT_INK).
   private static let slotInk = "0123456789$€£¥%,."
 
-  /// Upstream's slotClip (utils/slot.ts + the slot rule in styles.ts): the digits' ink reach from
-  /// the line's centre plus the 0.15em fade band, past half the line, rounded up to whole points.
+  /// Upstream's slotClip (utils/slot.ts, styles.ts): the digits' ink reach from the line's centre
+  /// plus the 0.15em fade band, past half the line, rounded up.
   private static func slotClip(font: UIFont?, ink slotInk: String, line: CGFloat) -> (top: CGFloat, bottom: CGFloat) {
     guard let font else { return (0, 0) }
-    // The glyphs' ink in font space: y up from the baseline (maxY above it, minY below), as
-    // shaped with the font's features (tabular figures are other glyphs).
+    // Ink in font space, shaped with the font's features.
     guard let ink = shapedInk(font, slotInk) else { return (0, 0) }
     // The content area is centred in the line box: its centre sits (ascent - descent) / 2 above the baseline.
     let centre = (font.ascender + font.descender) / 2
@@ -499,8 +476,7 @@ final class TorphEngineRenderer {
   private static func firstStrongIsRTL(_ text: String) -> Bool {
     for scalar in text.unicodeScalars {
       let v = scalar.value
-      // Hebrew, Arabic, Syriac, Thaana, NKo, Samaritan, Mandaic, their presentation forms, and the
-      // RTL astral blocks: strong R or AL.
+      // Strong R/AL blocks: Hebrew, Arabic, Syriac, Thaana, NKo and related, plus RTL astral blocks.
       if (0x0590...0x08FF).contains(v) || (0xFB1D...0xFDFF).contains(v) || (0xFE70...0xFEFF).contains(v)
         || (0x10800...0x10FFF).contains(v) || (0x1E800...0x1EFFF).contains(v) {
         return true
@@ -536,12 +512,11 @@ final class TorphEngineRenderer {
       piece.outer.layer.borderColor = UIColor(red: 1, green: 0.23, blue: 0.19, alpha: 0.63).cgColor
     }
     if slot {
-      // Upstream clips a pixel inside the slot's box (clip-path: inset(1px …)) and leaves the
-      // inline axis open. Its 0.15em edge fade applies only to a slot marked moving, which a hook
-      // returning its motion gets: mask's do; numbers' (classic's digits) return none.
+      // Upstream clips 1px inside the slot (clip-path: inset(1px …)), inline axis open; its 0.15em
+      // edge fade applies only to slots marked moving.
       let h = outerRect.height
       let mask = feather ? CAGradientLayer() : CALayer()
-      // Upstream's inset(1px …); odometer's wheels inset(0 …).
+      // Upstream's inset(1px …); odometer wheels use inset(0 …).
       let inset = frameInset
       mask.frame = CGRect(x: -outerRect.width, y: inset, width: outerRect.width * 3, height: max(0, h - 2 * inset))
       if let gradient = mask as? CAGradientLayer {
@@ -587,7 +562,7 @@ final class TorphEngineRenderer {
     let outerRect: CGRect
     let padded: CGRect
     private let mask = CALayer()
-    /// The slot's mask, its inset and its feather (pt); mask's sideways clip (C10) reshapes it.
+    /// The slot's mask, its inset and its feather (pt); mask's sideways clip reshapes it.
     var slotMask: (layer: CALayer, inset: CGFloat, feather: CGFloat)?
     private var sides = false
     private let maxBlur: CGFloat
@@ -635,10 +610,8 @@ final class TorphEngineRenderer {
     /// odometer: the turning column, drawn in place of the glyphs while a wheel turns.
     private var wheel: WheelView?
 
-    /// typewriter's caret: upstream's `box-shadow: 0.06em 0 0 0 currentColor` on an inline-block
-    /// box, whose visible part is a bar 0.06em wide just past the box's right edge, its full
-    /// height, in the text's colour; partway (the shadow interpolating from none) that share of
-    /// its width and alpha. It moves with the box (the inner layer).
+    /// typewriter's caret: upstream's `box-shadow: 0.06em 0 0 0 currentColor`, a bar just past the box's
+    /// right edge; partway, that share of its width and alpha.
     var caretColor: UIColor = .black
     var caretEm: CGFloat = 14
     private var caretLayer: CALayer?
@@ -662,9 +635,8 @@ final class TorphEngineRenderer {
       layer.backgroundColor = caretColor.withAlphaComponent(alpha * amount).cgColor
     }
 
-    /// C6: the substitutes (reveal's old character, lookalike's steps, scramble's glyphs, flap's
-    /// faces), each a CTLine made once per change (at most 64), drawn in place of the glyphs while a
-    /// frame's `glyph` names one: no text layout per frame, one small redraw when it changes.
+    /// Substitutes (reveal, lookalike, scramble, flap), one CTLine each per change (at most 64), drawn
+    /// in place of the glyphs while a frame's `glyph` names one.
     private var swap: SwapView?
     private var swapTexts: [String] = []
     /// The substitute while it is shown (testing).
@@ -707,16 +679,13 @@ final class TorphEngineRenderer {
       applyCaret(f.caret)
       applyGlow(f.glow, f.glowAlpha, glowColor)
       applySplit(f.split, splitColors)
-      // The frame's order: the layout move, then a scale about the frame's origin (given where the
-      // box has moved to). The layer scales about its centre first and translates after, so the
+      // Move, then scale about the frame's origin. The layer scales about its centre first, so the
       // move is scaled too: p' = o + s·(p + move − o).
       let s = f.scale
       var tx = s * (f.box.minX - rect.minX) + (1 - s) * (f.originX - outerRect.midX)
       var ty = s * (f.box.minY - rect.minY) + (1 - s) * (f.originY - outerRect.midY)
       if s == 1 {
-        // The layer moves by whole device pixels; the rest is drawn into its bitmap, so the glyphs
-        // land where CoreGraphics would put them drawn in place (as UIKit text drawn at a fractional
-        // origin), not resampled between pixels.
+        // Move by whole pixels and draw the remainder into the bitmap, so glyphs aren't resampled.
         travel = CGPoint(x: tx, y: ty)
         let wholeX = (tx * scale).rounded(.down) / scale, wholeY = (ty * scale).rounded(.down) / scale
         subpixel(CGPoint(x: tx - wholeX, y: ty - wholeY))
@@ -727,18 +696,16 @@ final class TorphEngineRenderer {
         : CATransform3DScale(CATransform3DMakeTranslation(tx, ty, 0), s, s, 1)
       outer.layer.opacity = Float(f.opacity)
       if f.rotateX != 0 || f.rotateY != 0 {
-        // C5: CSS's `perspective(d) translate(dx, dy) rotateX rotateY` about the turn's origin, which
-        // is relative to the layer's anchor (the inner view's centre, moved by the outer's travel).
+        // CSS `perspective(d) translate(dx, dy) rotateX rotateY` about the turn's origin, relative to the layer's anchor.
         inner.layer.transform = Self.turn(f, origin: CGPoint(x: f.turnX - padded.midX - tx, y: f.turnY - padded.midY - ty))
       } else if f.ma != 1 || f.mb != 0 || f.mc != 0 || f.md != 1 {
-        // C5: a 2D linear part (smoke's skew, squash's uneven scale and lean) about its origin, inside
-        // the offset, relative to the layer's anchor as the turn's origin is. Skipped at identity.
+        // A 2D linear part (smoke's skew, squash's scale and lean) about its origin; skipped at identity.
         inner.layer.transform = Self.linear(f, origin: CGPoint(x: f.mOriginX - padded.midX - tx, y: f.mOriginY - padded.midY - ty))
       } else {
         inner.layer.transform = CATransform3DRotate(CATransform3DMakeTranslation(f.dx, f.dy, 0), f.rotate * .pi / 180, 0, 0, 1)
       }
       applySides(f.clipSides > 0.5)
-      // C5: backface-visibility: hidden, turned past edge-on.
+      // backface-visibility: hidden, turned past edge-on.
       let back = f.backfaceHidden == 1 && cos(f.rotateX * .pi / 180) * cos(f.rotateY * .pi / 180) < 0
       if inner.isHidden != back { inner.isHidden = back }
       if f.clipTop > 0 || f.clipBottom > 0 {
@@ -752,8 +719,7 @@ final class TorphEngineRenderer {
         inner.layer.mask = nil
       }
       applyBlur(f.blur)
-      // C6: the substitute in place of the glyphs until the half-turn (after blur and tint, which
-      // set the glyphs' visibility each frame).
+      // The substitute replaces the glyphs (after blur and tint, which set their visibility each frame).
       if let swap {
         let on = f.glyph > 0
         if on, swap.index != f.glyph {
@@ -766,8 +732,7 @@ final class TorphEngineRenderer {
       }
     }
 
-    /// C5: T(dx, dy)·T(o)·L·T(−o), L the frame's CSS matrix(ma, mb, mc, md), as CoreAnimation's
-    /// row-vector matrix. Scalars only.
+    /// T(dx, dy)·T(o)·L·T(−o), L the CSS matrix(ma, mb, mc, md), as CoreAnimation's row-vector matrix.
     static func linear(_ f: TorphMorphFrame, origin o: CGPoint) -> CATransform3D {
       var t = CATransform3DIdentity
       t.m11 = f.ma; t.m12 = f.mb
@@ -803,8 +768,7 @@ final class TorphEngineRenderer {
       return t
     }
 
-    /// C10: mask's sideways clip, the box's own four edges (inset(0 0 0 0)) instead of the slot's
-    /// inset(1px −100vw); the feather's ramp still spans the box.
+    /// mask's sideways clip: the box's own edges (inset(0)) instead of the slot's inset(1px −100vw).
     private var tileMask: CALayer?
     private func applySides(_ on: Bool) {
       guard on != sides else { return }
@@ -866,8 +830,7 @@ final class TorphEngineRenderer {
       edgeMask = mask
       // The outer view's own coordinates: its frame, moved by the whole-pixel part of the travel.
       let origin = outerRect.minX + outer.layer.transform.m41
-      // Sized to the piece (a mask far past it would exceed the GPU's texture limits): clear left of
-      // the edge, opening over `width`, opaque from there to the piece's right side.
+      // Sized to the piece: a mask far past it would exceed the GPU's texture limits.
       let bounds = outer.bounds
       let left = min(max(edge - origin, bounds.minX), bounds.maxX)
       let ramp = max(width, 0.001)
@@ -955,9 +918,8 @@ final class TorphEngineRenderer {
         inner.layer.addSublayer(layer)
         tintLayer = layer
       }
-      // CSS animates the text's colour itself: per channel, `amount` of the way from the text's own
-      // colour to the tint, and draws the glyphs once in it. So the glyphs' shape is filled with the
-      // mix and the own-colour glyphs hidden (a tint laid over them would darken every antialiased edge).
+      // CSS animates the text colour itself, so fill the glyph shape with the mix and hide the
+      // own-colour glyphs (an overlay would darken antialiased edges).
       tintLayer?.backgroundColor = Self.mix(textColor, color, amount).cgColor
       tintLayer?.opacity = 1
       tinting = true
@@ -990,9 +952,8 @@ final class TorphEngineRenderer {
         blurLayer?.isHidden = true
         return
       }
-      // CSS blur(r) is a Gaussian with σ = r. Each quarter point of σ is blurred once (from the
-      // sharp glyphs, kept for the piece's life) and shown alone: no cross-fade between two radii,
-      // which loses ink wherever both are opaque.
+      // CSS blur(r) is a Gaussian with σ = r. Each quarter point of σ is blurred once and shown alone:
+      // cross-fading two radii loses ink where both are opaque.
       let quantum = Int((blur * 4).rounded())
       if sharp == nil {
         let format = UIGraphicsImageRendererFormat()
@@ -1023,9 +984,8 @@ final class TorphEngineRenderer {
       blurLayer?.isHidden = false
     }
 
-    // C8, upstream's text-shadow, as layers under the glyphs: each a colour masked by the glyphs'
-    // shape (drawn once per piece), or by a blur of it per quarter point of σ (made once each):
-    // a frame only moves layers, sets an opacity, or swaps in a made image.
+    // Upstream's text-shadow, as layers under the glyphs masked by their shape (or a cached blur of it):
+    // a frame only moves layers, sets opacity or swaps an image.
     /// The glyphs' shape, as drawn when it was taken (its subpixel shift then).
     private var shape: (image: CGImage, shift: CGPoint)?
     private func glyphShape() -> (image: CGImage, shift: CGPoint)? {
@@ -1057,8 +1017,7 @@ final class TorphEngineRenderer {
       return CGPoint(x: glyphs.frame.midX + dx + moved.x, y: glyphs.frame.midY + moved.y)
     }
 
-    /// glitch: `split` points right in the first colour and left in the second (text-shadow
-    /// `±split 0` in each: copies of the glyphs in that colour, unblurred). The box's clips apply.
+    /// glitch: text-shadow `±split 0` in two colours, as unblurred copies of the glyphs.
     private var splitLayers: [CALayer] = []
     private func applySplit(_ split: CGFloat, _ colors: [UIColor]) {
       guard split != 0, colors.count == 2 else {
@@ -1075,8 +1034,7 @@ final class TorphEngineRenderer {
       for layer in splitLayers where layer.isHidden { layer.isHidden = false }
     }
 
-    /// neon: `text-shadow: 0 0 r c, 0 0 4r c` (r = glow, c the glow colour, else the text's), at
-    /// `alpha`: two copies blurred σ = r/2 and 2r (a CSS shadow's blur radius is 2σ).
+    /// neon: `text-shadow: 0 0 r c, 0 0 4r c`, as two copies blurred σ = r/2 and 2r (CSS blur radius is 2σ).
     private var glowLayers: [CALayer] = []
     private var shownGlow: [Int] = [-1, -1]
     private var glowImages: [Int: CGImage] = [:]
@@ -1126,11 +1084,7 @@ final class TorphEngineRenderer {
     private var shownBlur = -1
   }
 
-  /// A turning wheel: the digits from `from`, one per line (or `pitch`), `roll` of them turned, each
-  /// drawn in its character's own style at its place (a one-digit layout, baseline on the line's).
-  /// With a `fade`, it shows through its digit's ink grown that far above and below, the band
-  /// fading out (counter: (a reference counting label)'s gradient mask).
-  /// C6: one substitute string, drawn where its box's first character sits.
+  /// One substitute string, drawn where its box's first character sits.
   final class SwapView: UIView {
     var lines: [CTLine] = []
     var index = 0
@@ -1151,6 +1105,8 @@ final class TorphEngineRenderer {
     }
   }
 
+  /// A turning wheel: the digits from `from`, one per line (or pitch), `roll` of them turned. With a
+  /// fade, it shows through the digit's ink grown above and below, the band fading out.
   final class WheelView: UIView {
     var layout: TorphTextLayout?
     var characterIndex = 0
@@ -1158,10 +1114,9 @@ final class TorphEngineRenderer {
     var line: CGFloat = 0
     var roll: CGFloat = 0
     var from = 0, dir = 1, steps = 0
-    /// Frame.rollSpacing: 0, one line per digit; else the gap as a share of the cap height, signed.
+    /// rollSpacing: 0 for one line per digit; else the gap as a signed share of the cap height.
     var spacing: CGFloat = 0
-    /// (a reference counting label): a cap height plus a gap of ceil(0.66 cap) per digit,
-    /// seen through the ink grown by the gap less a pixel (0.8 of a gap past 30). In its own font.
+    /// Pitch: a cap height plus a gap of ceil(spacing × cap); the fade is the gap less a pixel (0.8 gap past 30).
     private var metrics: (pitch: CGFloat, fade: CGFloat) {
       guard spacing != 0, let (one, _) = digit(0), let font = one.font(at: 0) else { return (0, 0) }
       let gap = (font.capHeight * abs(spacing)).rounded(.up)
@@ -1195,10 +1150,8 @@ final class TorphEngineRenderer {
       return box.insetBy(dx: -box.width / 2, dy: -fade)
     }
 
-    /// The fade, as the label rasters it (a reference counting label): black, clear to
-    /// opaque over `fade` at the top and bottom, opaque between; drawn as a clip, so it also works
-    /// where the whole text is itself a mask (a gradient fill). Kept for the turn: a window that
-    /// moves stretches the one raster, as the label's directional wheel does.
+    /// The fade mask, clear to opaque over `fade` at top and bottom. Drawn as a clip so it also works
+    /// when the text is itself a mask (a fill); kept for the turn.
     private var raster: (key: String, image: CGImage)?
     private func fadeImage(size: CGSize) -> CGImage? {
       let key = "\(from) \(dir) \(steps) \(spacing)"
@@ -1220,7 +1173,6 @@ final class TorphEngineRenderer {
       return image
     }
 
-    /// The window moved: redraw.
     func updateWindow() {
       setNeedsDisplay()
     }
@@ -1268,7 +1220,7 @@ final class TorphEngineRenderer {
       if let window = windowRect, let context {
         guard let image = fadeImage(size: window.size) else { return }
         context.saveGState()
-        // As the label clips (the raster is symmetric, so UIKit's flip doesn't show).
+        // The raster is symmetric, so UIKit's flip doesn't matter.
         context.clip(to: window, mask: image)
       }
       let clipped = windowRect != nil

@@ -1,10 +1,7 @@
 import Foundation
 internal import TorphCoreKit
 
-/// Testing: the ObjC++ → Swift Frame bridge round trip. TorphMorphFrame.debugFrames builds two
-/// torph::Frames with every field set by name to a distinct value (frame 1 = frame 0 + 100, its
-/// rollDir, bools and phase swapped) through the initializer sampleAtMs uses; this reads each
-/// property the renderer reads and checks it holds its own field's value.
+/// Testing only: see DEVELOPMENT.md.
 enum TorphBridgeTest {
   static func roundTrip(negative: Bool = false) -> String {
     let frames = TorphMorphFrame.debugFramesNegative(negative)
@@ -51,16 +48,14 @@ enum TorphBridgeTest {
 
   nonisolated(unsafe) private static var ran = false
 
-  /// Launched with `-torphBridgeTest YES` (tools/motion-compare/bridge.ts): once per process, the
-  /// result to the log (TorphBridge).
+  /// Testing only: see DEVELOPMENT.md.
   static func runOnce() {
     guard !ran else { return }
     ran = true
     guard UserDefaults.standard.bool(forKey: "torphBridgeTest") else { return }
-    // The negative control (-torphBridgeNegative YES): turnX and turnY written swapped; must FAIL.
+    // Negative control: turnX and turnY swapped; must fail.
     let negative = UserDefaults.standard.bool(forKey: "torphBridgeNegative")
-    // The unified log cuts a message near 1 KB: a long result goes in numbered parts, joined again
-    // by tools/motion-compare/bridge.ts.
+    // The unified log truncates near 1 KB, so long results go out in numbered parts.
     let result = roundTrip(negative: negative)
     let parts = stride(from: 0, to: result.count, by: 600).map { start -> String in
       let a = result.index(result.startIndex, offsetBy: start)

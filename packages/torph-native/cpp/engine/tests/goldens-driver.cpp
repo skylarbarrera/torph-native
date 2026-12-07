@@ -19,8 +19,7 @@
 //   a11y <text>, timer <ms>   a tween's start, in order
 //   effect <id> <text> <phase> <delayMs> <durationMs> <easing> <fill> <composite> <props> <n> <offset>...
 //   frame <ms> <active> <rootX> <rootY> <n> { <id> <text> <phase> <cx> <cy> <width> <opacity> <scale> <caret> <rotateX> <rotateY> <clipSides> <perspective> <turnX> <turnY> <turnZ> <blur> <ma> <mb> <mc> <md> <glow> <glowAlpha> <split> <clipTop> <clipBottom> }
-//   (C5: the centre is carried through the linear part about its origin first.)
-// where cx, cy are the box's visual centre and width its visual width.
+// where cx, cy are the box's visual centre (through its linear part) and width its visual width.
 // clang-format on
 #include "Session.hpp"
 #include "Tween.hpp"
@@ -209,7 +208,7 @@ int main() {
       out << '\n';
     }
   };
-  // C7 (upstream play()/passing()): a tween's steps, each at its time on the
+  // Upstream play()/passing(): a tween's steps, each at its time on the
   // clock; at a change's time the change goes first (it cancels them).
   ValueTween tween;
   auto countup = composed->look->countup;
@@ -251,19 +250,18 @@ int main() {
         << rootY << ' ' << frames.size();
     for (auto &f : frames) {
       double k = f.scale;
-      // A leaving slot box slid wholly out of its band (mask's exits; the fake measure has no slot
-      // padding), or all the way past its own edges under the sideways clip, draws nothing: it is reported
-      // transparent, as upstream has removed it by then (the engine keeps it to the change's end).
+      // A leaving box slid wholly out of its band or past its sideways clip is reported transparent:
+      // upstream has removed it by then, while the engine keeps it to the change's end.
       bool masked = f.phase == torph::Phase::Exit && f.slot &&
                     (std::abs(f.dy) >= f.box.height - 1e-6 ||
                      (f.clipSides > .5 && std::abs(f.dx) >= f.box.width + .2 * fontSize - 1e-6));
-      // C5: the box's centre through its linear part, about the part's origin.
+      // The box's centre through its linear part, about the part's origin.
       double cx0 = f.box.x + f.box.width / 2, cy0 = f.box.y + f.box.height / 2;
       double lx = f.mOriginX + f.ma * (cx0 - f.mOriginX) + f.mc * (cy0 - f.mOriginY) - cx0;
       double ly = f.mOriginY + f.mb * (cx0 - f.mOriginX) + f.md * (cy0 - f.mOriginY) - cy0;
       double left = f.originX + k * (f.box.x + lx + f.dx - f.originX);
       double top = f.originY + k * (f.box.y + ly + f.dy - f.originY);
-      // C6: what it shows (a substitute while Frame::glyph is 1).
+      // What it shows (a substitute while Frame::glyph is 1).
       const auto &subs = s.substitutes();
       auto sub = subs.find(f.box.segment.id);
       const Text &shown = f.glyph > 0 && sub != subs.end() && size_t(f.glyph) <= sub->second.size()
@@ -276,7 +274,7 @@ int main() {
           << f.rotateY << ' ' << f.clipSides << ' ' << f.perspective << ' '
           << f.turnX - f.box.x << ' ' << f.turnY - f.box.y << ' ' << f.turnZ << ' ' << f.blur
           << ' ' << f.ma << ' ' << f.mb << ' ' << f.mc << ' ' << f.md
-          // C8: the text-shadow (neon's glow, glitch's split) and clip band.
+          // The text-shadow (neon's glow, glitch's split) and clip band.
           << ' ' << f.glow << ' ' << f.glowAlpha << ' ' << f.split << ' '
           << f.clipTop << ' ' << f.clipBottom;
     }

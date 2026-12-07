@@ -10,20 +10,12 @@
 #include "Container.hpp"
 
 /**
- * React Native's side of the container size (engine Container.hpp: the size model itself).
- * The view's own size, animated as upstream's container: when the value changes, the root
- * eases from its old size to the new one (transitionContainerSize), and the layout around it
- * follows every frame.
- *
- * The shadow node owns the size: it measures the new text (the target) and reports, to Yoga,
- * the size on two axes that ease towards it (the engine's Axis, with upstream's momentum carry).
- * The platform renderer owns the clock: it says when the morph started and what time it is,
- * on the same clock as the engine (live or the testing seek). Each tick re-applies the node's
- * state with an immediate update, so Fabric commits, lays out and mounts synchronously on the
- * calling (main) thread, with no trip through JavaScript.
- *
- * Until the renderer starts a change, the node holds the size it had, so the new value never
- * shows at its final size first; a hold nobody starts is let go after a short while.
+ * React Native's side of the container size (the model is engine Container.hpp): the view eases
+ * to each new value's size as upstream's transitionContainerSize does.
+ * The shadow node measures the target and reports the eased size to Yoga; the renderer owns the
+ * clock and ticks, and each tick re-applies state synchronously on the main thread (no JS hop).
+ * Until the renderer starts a change, the old size is held so the new value never flashes at its
+ * final size; an unstarted hold is released after a short timeout.
  */
 namespace margelo::nitro::torphnative::container {
 

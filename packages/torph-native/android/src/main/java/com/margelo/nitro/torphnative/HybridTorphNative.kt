@@ -9,20 +9,20 @@ import com.facebook.react.uimanager.ThemedReactContext
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.callAndForget
-import torph.core.TorphMorphOptions
+import torph.core.TextMorphOptions
 import torph.core.TorphMarkStyle
 import torph.core.TorphNumberSymbols
 import torph.core.TorphTextAlign
 import torph.core.TorphTextStyle
-import torph.core.TorphTextView
+import torph.core.TextMorphView
 import java.io.ByteArrayOutputStream
 
-/** Nitro's object: plain stored props, handed to the core view (torph.core) once per commit. */
+/** Nitro view: stores props and hands them to the core TextMorphView once per commit. */
 @DoNotStrip
 class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec() {
   companion object : HybridTorphNativeSpec.Companion {}
 
-  private val morph = TorphTextView(context).apply {
+  private val morph = TextMorphView(context).apply {
     styler = TorphReactStyler
     externalSizing = TorphReactSizing
   }
@@ -60,11 +60,11 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
     morph.onAnimationCancel = { onAnimationCancel.callAndForget() }
   }
 
-  /** Unmounted: the shadow node's size entry and the engine go with it. */
+  /** Releases the shadow node's size entry and the engine. */
   override fun onDropView() = morph.drop()
 
   override fun afterUpdate() {
-    // NaN and '' are unset, as <Text> leaves an unset style prop empty.
+    // NaN and '' mean unset.
     val style = TorphTextStyle(
       fontFamily = fontFamily.ifEmpty { null },
       fontSize = fontSize.toFloat(),
@@ -81,7 +81,6 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
       },
       fontVariant = fontVariant.split(' ').filter { it.isNotEmpty() }.ifEmpty { null },
     )
-    // The plugins' named ranges, as the core view takes them ('' and NaN unset).
     val marks = markStyles.associate { m ->
       m.name to TorphMarkStyle(
         fontFamily = m.fontFamily.ifEmpty { null },
@@ -91,39 +90,37 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
         letterSpacing = if (m.letterSpacing.isNaN()) null else m.letterSpacing.toFloat(),
       )
     }
-    // JS read them from Intl: the shadow node measures with the same ones.
+    // Same symbols the shadow node measures with.
     val symbols = TorphNumberSymbols(numberSymbols.decimal, numberSymbols.group)
-    val options = TorphMorphOptions(
+    val options = TextMorphOptions(
       preset = preset,
-      durationMs = if (duration.isNaN()) null else duration,
+      duration = if (duration.isNaN()) null else duration,
       ease = ease,
       locale = locale,
       disabled = disabled,
       respectReducedMotion = respectReducedMotion,
       debug = debug,
     )
-    // The prop is what shows, unless native code set text since and the prop hasn't changed.
+    // Native-set text wins until the `text` prop changes.
     nativeText?.let { if (it.base != text) nativeText = null }
     val shown = nativeText
     val cursor = if (shown != null) shown.cursor else if (cursorIndex.isNaN()) null else cursorIndex.toInt()
-    // rows' keys for what shows: native code's with its text, else the prop's.
     morph.rowKeys = if (shown != null) shown.keys else rowKeys.takeIf { it.isNotEmpty() }?.toList()
-    // mask's side likewise.
     morph.maskSide = if (shown != null) shown.side else maskSide.ifEmpty { null }
     morph.update(shown?.text ?: text, cursor, style, options, marks, symbols)
   }
 
-  /** Text native code set (a shared value), standing in for the `text` prop until that prop changes. */
+  /** Text set from native (a shared value), used until the `text` prop changes. */
   private class NativeText(val base: String, val text: String, val cursor: Int?, val keys: List<String>?, val side: String? = null)
   private var nativeText: NativeText? = null
 
   override fun showText(text: String, cursorIndex: Double) = show(text, cursorIndex, null)
 
-  /** As showText, with rows' keys a worklet computed on the UI runtime. */
+  /** As showText, with rows' keys. */
   override fun showTextWithKeys(text: String, cursorIndex: Double, rowKeys: Array<String>) =
     show(text, cursorIndex, rowKeys.toList())
 
-  /** As showTextWithKeys, with mask's side (its `from` worklet's result on the UI runtime). */
+  /** As showTextWithKeys, with mask's side. */
   override fun showTextWithSide(text: String, cursorIndex: Double, rowKeys: Array<String>, side: String) =
     show(text, cursorIndex, rowKeys.takeIf { it.isNotEmpty() }?.toList(), side)
 
@@ -131,24 +128,23 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
     val set = NativeText(this.text, text, if (cursorIndex.isNaN()) null else cursorIndex.toInt(), keys, side)
     val apply = {
       nativeText = set
-      // The shadow node measures it first (an immediate commit), then the view morphs to it.
+      // The shadow node measures first, then the view morphs.
       android.os.Trace.beginSection("torph.sizing")
       TorphReactSizing.setText(morph, set.base, set.text)
       android.os.Trace.endSection()
       android.os.Trace.beginSection("torph.setText")
-      // rows' keys travel with the change.
       morph.rowKeys = set.keys
       morph.maskSide = set.side
       morph.setText(set.text, set.cursor)
       android.os.Trace.endSection()
     }
-    // A worklet calls on the UI (main) thread: show it in this frame.
+    // Worklets call on the main thread: apply within this frame.
     if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) apply() else morph.post { apply() }
   }
 
   override fun seek(ms: Double) = morph.seek(ms)
 
-  /** What the screen shows (blur and all, as RenderEffect never reaches a software canvas), two frames on. */
+  /** Testing: copies the screen (software canvases miss RenderEffect blur), two frames on. */
   override fun snapshot(padding: Double): Promise<String> {
     val promise = Promise<String>()
     val window = context.currentActivity?.window
@@ -157,7 +153,7 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
       return promise
     }
     if (padding < 0) {
-      // Testing: snapshot(-1 - p) is a scripted view's capture, box by box, as JSON (TorphScriptProbe).
+      // snapshot(-1 - p): script-mode capture as JSON (TorphScriptProbe).
       val px = ((-1 - padding) * context.resources.displayMetrics.density).toInt()
       morph.post {
         torph.core.TorphScriptProbe.capture(morph, window, px) { json ->

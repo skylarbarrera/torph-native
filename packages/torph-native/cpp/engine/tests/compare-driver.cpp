@@ -1,5 +1,5 @@
 // clang-format off
-// Motion comparison driver (tools/motion-compare): replays one change through
+// Motion comparison driver: replays one change through
 // Session with the browser's own segmentation and measured boxes, and prints
 // every segment's visual pose at each requested time.
 //

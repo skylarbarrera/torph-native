@@ -1,14 +1,14 @@
 package com.margelo.nitro.torphnative
 
 import torph.core.TorphExternalSizing
-import torph.core.TorphTextView
+import torph.core.TextMorphView
 
 /**
- * Yoga owns the size: the shadow node measures each value and eases it (cpp/TorphContainer), on
- * the morph's clock, found by the view's React tag. The shadow node works in dp; the view in px.
+ * Yoga owns the size: the shadow node (cpp/TorphContainer) measures and eases it on the morph's
+ * clock. The shadow node works in dp, the view in px.
  */
 internal object TorphReactSizing : TorphExternalSizing {
-  override fun target(view: TorphTextView): IntArray? {
+  override fun target(view: TextMorphView): IntArray? {
     if (view.id <= 0) return null
     val t = nativeTarget(view.id)
     if (t[0].isNaN()) return null
@@ -16,18 +16,18 @@ internal object TorphReactSizing : TorphExternalSizing {
     return intArrayOf(Math.round(t[0] * density).toInt(), Math.round(t[1] * density).toInt())
   }
 
-  override fun tick(view: TorphTextView, startMs: Double, nowMs: Double) {
+  override fun tick(view: TextMorphView, startMs: Double, nowMs: Double) {
     if (view.id > 0) nativeTick(view.id, startMs, nowMs)
   }
 
-  override fun active(view: TorphTextView, nowMs: Double) = view.id > 0 && nativeActive(view.id, nowMs)
+  override fun active(view: TextMorphView, nowMs: Double) = view.id > 0 && nativeActive(view.id, nowMs)
 
-  override fun forget(view: TorphTextView) {
+  override fun forget(view: TextMorphView) {
     if (view.id > 0) nativeForget(view.id)
   }
 
-  /** Native code set the text: the shadow node measures it (an immediate commit), standing in for the prop `base`. */
-  fun setText(view: TorphTextView, base: String, text: String) {
+  /** Text set from native code: the shadow node measures it in place of the `base` prop. */
+  fun setText(view: TextMorphView, base: String, text: String) {
     if (view.id > 0) nativeSetText(view.id, base, text)
   }
 

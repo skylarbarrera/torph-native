@@ -2,7 +2,8 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-torph-native": ["./src/index"]
+      "react-native-torph-native": ["./src/index"],
+      "react-native-torph-native/additions": ["./src/additions"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
@@ -27,5 +28,6 @@
     "strict": true,
     "target": "ESNext",
     "verbatimModuleSyntax": true
-  }
+  },
+  "exclude": ["node_modules", "lib", "cpp", "android", "android-core", "android-compose"]
 }

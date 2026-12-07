@@ -39,10 +39,7 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/**
- * How text looks. Sizes are in sp (scaled with the user's font size when [allowFontScaling]),
- * as React Native's <Text> takes them; null is unset (an explicit 0 letter spacing differs).
- */
+/** Text style, as React Native's <Text> takes it. Sizes in sp; null is unset (0 letter spacing is a value). */
 data class TorphTextStyle(
   /** A font family name; null for the system font. [typeface] wins when both are set. */
   val fontFamily: String? = null,
@@ -55,16 +52,13 @@ data class TorphTextStyle(
   val letterSpacing: Float? = null,
   val color: Int = Color.BLACK,
   val allowFontScaling: Boolean = true,
-  /** Where lines sit in the view's width; null: the start (React Native's unset textAlign). */
+  /** null: the start. */
   val textAlign: TorphTextAlign? = null,
   /** React Native's fontVariant names ('tabular-nums', 'small-caps', …); null or empty: the font's own. */
   val fontVariant: List<String>? = null,
 )
 
-/**
- * [TorphTextStyle.fontVariant] as Paint.fontFeatureSettings, as React Native writes it
- * (TextAttributeProps.setFontVariant); null when nothing is set.
- */
+/** fontVariant as Paint.fontFeatureSettings, as React Native writes it; null when unset. */
 fun torphFontFeatures(variant: List<String>?): String? {
   if (variant.isNullOrEmpty()) return null
   val ordinals = listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -107,33 +101,24 @@ data class TorphNumberSymbols(val decimal: String, val group: String) {
 }
 
 /**
- * A torph plugin: one member of the plugin list the engine composes. Looks and trend compose as
- * upstream torph's plugins do (a look's text override wins unless an earlier plugin handles that
- * phase, so [classic, wave()] moves text by wave; a later trend adds its flash); markers
- * ([figure]) and decorations ([fill]) sit beside them. Add your own as extension functions on the
- * companion, or name any engine member with the constructor.
+ * One member of the plugin list the engine composes, as upstream torph does. Add your own as
+ * extension functions on the companion, or name any engine member with the constructor.
  */
 data class TorphPlugin(
   /** The engine's member string: a name with its options as a query. */
   val member: String,
 ) {
-  /** rows' key option: what identifies a line between values (a native closure, never serialised). */
+  /** rows' key option (never serialised). */
   var rowKey: ((String) -> String)? = null
     private set
   internal fun rowKeyFrom(key: (String) -> String) { rowKey = key }
-  /**
-   * mask's `from` as a function: called with the value shown and the new one, it names the side
-   * the new text comes in from ("below", "above", "left" or "right"); a native closure, never serialised.
-   */
+  /** mask's `from` function: (shown, new) to "below", "above", "left" or "right" (never serialised). */
   var maskFrom: ((from: String, to: String) -> String)? = null
     private set
   internal fun maskFromOf(pick: (from: String, to: String) -> String) { maskFrom = pick }
 
   companion object {
-    /**
-     * Values are percent-encoded (so "&", "|", "=", "?", "%" and "," survive); a list is its
-     * encoded items joined by ",". The engine decodes them.
-     */
+    /** Percent-encodes values; list items are joined by ",". */
     private fun with(name: String, vararg options: Pair<String, Any?>): TorphPlugin {
       val query = options.filter { it.second != null }.joinToString("&") { (k, v) ->
         val value = if (v is List<*>) v.joinToString(",") { encode(it.toString()) } else encode(v.toString())
@@ -154,106 +139,72 @@ data class TorphPlugin(
       return out.toString()
     }
     private fun hex(c: Int) = if (Color.alpha(c) == 255) String.format("%06X", c and 0xFFFFFF) else String.format("%08X", c)
-    /** A CSS colour, "#rrggbb" or "#rrggbbaa" (upstream's options are CSS colours). */
+    /** "#rrggbb" or "#rrggbbaa". */
     private fun css(c: Int) = if (Color.alpha(c) == 255) String.format("#%06X", c and 0xFFFFFF)
       else String.format("#%06X%02X", c and 0xFFFFFF, Color.alpha(c))
 
     val classic = TorphPlugin("classic")
     fun blur(amount: String? = null, rise: String? = null, stagger: Double? = null) =
       with("blur", "amount" to amount, "rise" to rise, "stagger" to stagger)
-    fun slot(down: Boolean = false) = with("slot", "direction" to (if (down) "down" else null))
+    fun slot(direction: String? = null) = with("slot", "direction" to direction)
     fun wave(height: String? = null, stagger: Double? = null) = with("wave", "height" to height, "stagger" to stagger)
-    /**
-     * What arrives comes into place from behind its line, and what leaves goes out of it. [from]:
-     * "below" (default), "above", "left", "right" or "auto"; [tilt]: how far text tips back, in
-     * degrees (0 slides flat).
-     */
+    /** Text enters and leaves from behind its line. [from]: "below" (default), "above", "left", "right" or "auto". */
     fun mask(stagger: Double? = null, cascade: String? = null, letters: Boolean? = null, from: String? = null,
              bounce: Boolean? = null, clear: Double? = null, tilt: Double? = null) =
       with("mask", "tilt" to tilt, "stagger" to stagger, "cascade" to cascade, "letters" to letters, "from" to from,
         "bounce" to bounce, "clear" to clear)
-    /**
-     * mask, with [from] picking the side per change: called with the value shown and the new one on
-     * the view's thread, it returns "below", "above", "left" or "right".
-     */
+    /** mask with [from] picking the side per change, called on the view's thread. */
     fun mask(from: (from: String, to: String) -> String, stagger: Double? = null, cascade: String? = null,
              letters: Boolean? = null, bounce: Boolean? = null, clear: Double? = null, tilt: Double? = null) =
       mask(stagger, cascade, letters, "fn", bounce, clear, tilt).also { it.maskFromOf(from) }
-    /** The whole value is one face of a turning barrel: [direction] "up" (default) or "down". */
+    /** The whole value turns like a barrel: [direction] "up" (default) or "down". */
     fun roll(direction: String? = null) = with("roll", "direction" to direction)
-    /** Each place turns over in place to its new character: [stagger] between characters, a share (0.08). */
+    /** Each place turns over to its new character; [stagger] defaults to 0.08. */
     fun reveal(stagger: Double? = null) = with("reveal", "stagger" to stagger)
-    /** Each changing letter steps through look-alike glyphs: [families] (upstream's by default), [rate] ms each (45). */
+    /** Changing letters step through look-alike glyphs, [rate] ms each (45). */
     fun lookalike(families: List<String>? = null, rate: Double? = null) = with("lookalike", "families" to families, "rate" to rate)
-    /** Arriving text scrambles into place, leaving text scrambles away: [glyphs], [rate] ms (40), [stagger] (0.08). */
+    /** Text scrambles in and out: [rate] ms (40), [stagger] (0.08). */
     fun scramble(glyphs: String? = null, rate: Double? = null, stagger: Double? = null) =
       with("scramble", "glyphs" to glyphs, "rate" to rate, "stagger" to stagger)
-    /** A departure board: each place flips round its drum [glyphs] to the new letter, at most [flips] (6). */
+    /** Departure board: each place flips through [glyphs], at most [flips] (6) times. */
     fun flap(glyphs: String? = null, flips: Int? = null) = with("flap", "glyphs" to glyphs, "flips" to flips)
     fun trend(up: Int? = null, down: Int? = null) = with("trend", "up" to up?.let(::hex), "down" to down?.let(::hex))
-    /** New text flickers on like a neon tube warming up, glowing as it does; leaving text buzzes off. [color]: the glow (the text's own). */
+    /** Text flickers on like a neon tube; [color] is the glow (default: the text colour). */
     fun neon(color: Int? = null) = with("neon", "color" to color?.let(::css))
-    // glitch is cut (step 8): its device oracle didn't pass after one optimisation pass (see tools/motion-compare/README.md); the engine keeps glitchSpec, goldens-tested, with no public surface.
     fun odometer(trend: String? = null) = with("odometer", "trend" to trend)
-    /**
-     * Letter by letter, text inflates in past full size and settles; old text swells and pops away.
-     * [overshoot]: how far past full size, a share of its size (0.2); [stagger]: between letters, a
-     * share of the duration (0.1).
-     */
+    /** Letters inflate past full size and settle; old ones pop away. [overshoot] 0.2, [stagger] 0.1. */
     fun inflate(overshoot: Double? = null, stagger: Double? = null) =
       with("inflate", "overshoot" to overshoot, "stagger" to stagger)
     /** A letter that only changes case keeps its box, and pops to the new one in place. */
     val caseless = TorphPlugin("caseless")
-    /**
-     * New letters pop in outward from where the text changed. [spread]: most delay per letter out
-     * from the change, a share of the duration (0.06).
-     */
+    /** New letters pop in outward from the change; [spread] is the max delay per letter (0.06). */
     fun ripple(spread: Double? = null) = with("ripple", "spread" to spread)
-    /**
-     * Identifiers and paths change at their joins (getUserName → getUserEmail keeps getUser); it
-     * moves by the other plugins in the list (or the engine's own).
-     */
+    /** Identifiers change at their joins (getUserName → getUserEmail keeps getUser). No motion of its own. */
     val tokens = TorphPlugin("tokens")
-    /**
-     * Each line is one box, known by its text, so a reordered list slides every row to its new
-     * place; a kept row whose text changed blinks. (A key function isn't supported natively yet.)
-     */
+    /** Each line is one box, so reordered rows slide to their new places. */
     val rows = TorphPlugin("rows")
-    /**
-     * rows with a [key]: what identifies a line between values (the whole line by default), called
-     * with each line of every new value, on the view's thread.
-     */
+    /** rows with a [key] identifying each line, called on the view's thread. */
     fun rows(key: (String) -> String) = TorphPlugin("rows").also { it.rowKeyFrom(key) }
-    /**
-     * A figure counts through the values between, quick at first and slowing as it arrives: [time]
-     * in ms (1000), [steps] values on the way (24). Each step is its own morph.
-     */
+    /** A figure counts through intermediate values: [time] ms (1000), [steps] (24). */
     fun countup(time: Double? = null, steps: Int? = null) = with("countup", "time" to time, "steps" to steps)
-    /** New text slams down like a rubber stamp, and the line shudders when it lands: [lift] (1.8). */
+    /** New text slams down like a stamp; [lift] (1.8) is its starting scale. */
     fun stamp(lift: Double? = null) = with("stamp", "lift" to lift)
-    /** Old text backspaces from the end, then the new text types in, caret and all: [keystroke] ms (45). */
+    /** Old text backspaces, new text types in: [keystroke] ms (45). */
     fun typewriter(keystroke: Double? = null) = with("typewriter", "keystroke" to keystroke)
-    /**
-     * Leaving text curls up and away like smoke, a letter at a time; new text condenses out of the
-     * haze: [rise], how far leaving text rises in em (1.4).
-     */
+    /** Leaving text curls away like smoke; [rise] in em (1.4). */
     fun smoke(rise: Double? = null) = with("smoke", "rise" to rise)
-    /**
-     * Like a cartoon: letters hop to new places, crouching, stretching and landing with a splat; new
-     * ones drop in and bounce, old ones pop away: [stretch], the most a letter stretches as a share
-     * of its size (0.5); [hop], how high it hops, a CSS length in em or px ("0.6em").
-     */
+    /** Cartoon squash and stretch: [stretch] (0.5), [hop] as a CSS length ("0.6em"). */
     fun squash(stretch: Double? = null, hop: String? = null) = with("squash", "stretch" to stretch, "hop" to hop)
-    /** A host app's counting label: "roll" (default), "direction" or "shift". */
-    fun counter(mode: String? = null) = with("counter", "mode" to mode)
-    /**
-     * A changed word swaps whole, instead of morphing the letters it shares; it moves by the other
-     * plugins in the list (or the engine's own fade).
-     */
+    /** A changed word swaps whole instead of morphing shared letters. No motion of its own. */
     val words = TorphPlugin("words")
-    /** A marker: names each figure's parts, 'figure.prefix' … 'figure.suffix', for markStyles. */
+
+    // ---- Native additions: not in torph (see README "Native additions") ----
+
+    /** App: an odometer for counting labels; [mode] "roll" (default), "direction", "shift" or "none". */
+    fun counter(mode: String? = null) = with("counter", "mode" to mode)
+    /** Marker: names each figure's parts ('figure.prefix' … 'figure.suffix') for markStyles. */
     val figure = TorphPlugin("figure")
-    /** A decoration: fills the text left to right with [colors] (one: solid), replacing its colour. */
+    /** App: fills the text left to right with [colors] (one = solid). */
     fun fill(colors: List<Int>) = with("fill", "colors" to colors.map { hex(it) })
   }
 }
@@ -274,7 +225,7 @@ internal fun TorphTextStyler.styled(context: Context, text: String, style: Torph
     )
     out.append(build(context, text.substring(run.start, run.end), s))
   }
-  // counter's point nudge: the point drawn 5pt left, nothing after it moving.
+  // counter draws the decimal point 5dp left without moving what follows.
   for (at in marks.pointNudges) {
     if (at <= 0 || at >= out.length) continue
     out.setSpan(TorphPointNudgeSpan(-5f * context.resources.displayMetrics.density), at, at + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -285,7 +236,7 @@ internal fun TorphTextStyler.styled(context: Context, text: String, style: Torph
       TorphTextAlign.CENTER -> Layout.Alignment.ALIGN_CENTER
       TorphTextAlign.RIGHT -> Layout.Alignment.ALIGN_OPPOSITE
     }
-    // A marker the paragraph reads into its gravity (as React Native aligns), not a layout span.
+    // A marker read into the paragraph's gravity, as React Native aligns; not a layout span.
     out.setSpan(TorphAlignSpan(a), 0, out.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
   }
   return out
@@ -294,18 +245,18 @@ internal fun TorphTextStyler.styled(context: Context, text: String, style: Torph
 /** The value's textAlign, read into the paragraph's gravity. */
 class TorphAlignSpan(val alignment: Layout.Alignment)
 
-/**
- * counter's point nudge: its character is drawn `dx` px off its place, layout and kerning
- * untouched (a marker the renderer and the paragraph read; it changes no metrics).
- */
+/** counter: draws its character `dx` px off its place without changing metrics. */
 class TorphPointNudgeSpan(val dx: Float)
 
 /** torph's options (torph.dev/docs/options). */
-data class TorphMorphOptions(
-  /** 'classic' | 'blur' | 'slot' | 'slot-down' | 'wave', options as a query ('blur?amount=0.1em'). */
+data class TextMorphOptions(
+  /**
+   * Native addition: the plugin list as the engine's string, 'blur?amount=0.1em|words'. Set it with
+   * `plugins` (TextMorph's parameter, TextMorphView's property) rather than by hand.
+   */
   val preset: String = "classic",
   /** Milliseconds per morph; null: 400, or a spring's own. */
-  val durationMs: Double? = null,
+  val duration: Double? = null,
   /** A CSS easing (keyword, cubic-bezier(), linear()) or 'spring(stiffness, damping, mass, precision)'. */
   val ease: String = "",
   /** For splitting words and reading numbers; '' = 'en'. */
@@ -321,10 +272,7 @@ interface TorphTextStyler {
   fun build(context: Context, text: String, style: TorphTextStyle): Spannable
 }
 
-/**
- * Android's own styling, laid out as React Native and the web lay text out: a set line height
- * centres the font's line in it (half-leading), with React Native's rounding.
- */
+/** Plain Android styling, with React Native's half-leading line height and rounding. */
 object TorphSystemStyler : TorphTextStyler {
   override fun build(context: Context, text: String, style: TorphTextStyle): Spannable {
     val metrics = context.resources.displayMetrics
@@ -378,16 +326,15 @@ class TorphLineHeightSpan(height: Float) : LineHeightSpan {
 }
 
 /**
- * A layout system that sizes the view itself (React Native's Yoga): it measures each value apart
- * from drawing and eases the size on the morph's clock. Without one, the view sizes itself
- * (onMeasure) and eases its own size. Sizes in px.
+ * An outside layout system (e.g. Yoga) that measures and eases the view's size. Without one, the
+ * view sizes itself in onMeasure. Sizes in px.
  */
 interface TorphExternalSizing {
   /** The size the current value lays out at, px: [width, height], or null until known. */
-  fun target(view: TorphTextView): IntArray?
-  fun tick(view: TorphTextView, startMs: Double, nowMs: Double)
-  fun active(view: TorphTextView, nowMs: Double): Boolean
-  fun forget(view: TorphTextView)
+  fun target(view: TextMorphView): IntArray?
+  fun tick(view: TextMorphView, startMs: Double, nowMs: Double)
+  fun active(view: TextMorphView, nowMs: Double): Boolean
+  fun forget(view: TextMorphView)
 }
 
 /** A paragraph configured as a freshly created ReactTextView after its first update (RN 0.86). */
@@ -401,14 +348,12 @@ internal class TorphParagraph(context: Context, spanned: Spannable) : AppCompatT
     show(spanned)
   }
 
-  /** A new value in this paragraph (a snap reuses the view rather than making another). */
+  /** Shows a new value, reusing this view. */
   fun show(spanned: Spannable) {
-    // A detached paragraph taking a new value: TextView reads its params to relayout (the
-    // defaults a FrameLayout child gets, so attaching it later changes nothing).
+    // TextView needs layout params to relayout while detached; use a FrameLayout child's defaults.
     if (layoutParams == null) layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
     setText(spanned)
-    // textAlign as React Native sets it, by gravity (TextLayoutManager.getTextGravity); an LTR
-    // paragraph with none: LEFT, whatever the script.
+    // textAlign via gravity, as React Native's TextLayoutManager.getTextGravity; unset is LEFT.
     val align = spanned.getSpans(0, spanned.length, TorphAlignSpan::class.java).firstOrNull()?.alignment
     val horizontal = when (align) {
       Layout.Alignment.ALIGN_CENTER -> Gravity.CENTER_HORIZONTAL
@@ -418,12 +363,10 @@ internal class TorphParagraph(context: Context, spanned: Spannable) : AppCompatT
     gravity = horizontal or (gravity and Gravity.VERTICAL_GRAVITY_MASK)
   }
 
-  // The owner measures and places this view itself: a new value marks it for that, without a
-  // layout pass up the whole window.
+  // The owner lays this view out itself, so avoid a layout pass up the whole window.
   override fun requestLayout() = forceLayout()
 
-  // A nudged point: the runs either side drawn as TextView would draw them (whole-line shaping),
-  // the point between them its nudge off its place.
+  // With a nudged point: draw the runs either side normally and the point offset.
   override fun onDraw(canvas: android.graphics.Canvas) {
     val spanned = text as? Spannable ?: return super.onDraw(canvas)
     val nudge = spanned.getSpans(0, spanned.length, TorphPointNudgeSpan::class.java).firstOrNull()
@@ -434,16 +377,13 @@ internal class TorphParagraph(context: Context, spanned: Spannable) : AppCompatT
   }
 }
 
-/**
- * Text that morphs to each new value (torph), drawn with Android's own text stack. Use it from
- * Android views directly, wrap it for Compose, or through the React Native component.
- */
-open class TorphTextView(context: Context) : FrameLayout(context) {
+/** Text that morphs to each new value, drawn with Android's own text stack. */
+open class TextMorphView(context: Context) : FrameLayout(context) {
   /** The value shown. Set it with [setText]. */
   var text: String = ""
     private set
-  /** The caret for a single-number value (upstream cursorIndex): caret matching instead of place matching. */
-  var cursor: Int? = null
+  /** Caret for a single-number value: caret matching instead of place matching. */
+  var cursorIndex: Int? = null
     private set
   var style = TorphTextStyle()
     set(value) {
@@ -452,7 +392,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
         requestRender()
       }
     }
-  var options = TorphMorphOptions()
+  var options = TextMorphOptions()
     set(value) {
       if (value != field) {
         field = value
@@ -465,7 +405,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       shown = null
       requestRender()
     }
-  /** The plugin list, as the engine composes it (sets [options]' preset). */
+  /** The plugin list; sets [options]' preset. */
   var plugins: List<TorphPlugin>
     get() = options.preset.split('|').map { m ->
       TorphPlugin(m).also { p ->
@@ -478,20 +418,16 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       maskFrom = value.firstNotNullOfOrNull { it.maskFrom }
       options = options.copy(preset = if (value.isEmpty()) "classic" else value.joinToString("|") { it.member })
     }
-  /** rows' keys for [value]: the host's, else the closure's, else none (each line its own key). */
+  /** rows' keys for [value]: the host's, else the closure's, else null. */
   private fun rowKeysFor(value: String): List<String>? {
     if (options.preset.split('|').none { it == "rows" }) return null
     rowKeys?.let { return it }
     val key = rowKey ?: return null
     return value.split('\n').map(key)
   }
-  /** mask's `from` function (from [plugins]): the side for each change. */
   private var maskFrom: ((String, String) -> String)? = null
   private fun maskFn(member: String) = member.startsWith("mask?") && member.substringAfter('?').split('&').contains("from=fn")
-  /**
-   * mask's side for the next change, computed by the host (React Native: on the JS or UI runtime
-   * with the author's function); null: [plugins]' closure, else the look's own.
-   */
+  /** mask's side for the next change, set by the host; null: [plugins]' closure, else the look's own. */
   var maskSide: String? = null
     set(value) {
       if (value != field) {
@@ -499,18 +435,14 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
         requestRender()
       }
     }
-  /** The side for a change from [from] to [to]: the host's, else the closure's, else none. */
+  /** The host's side, else the closure's, else null. */
   private fun sideFor(from: String, to: String): String? {
     if (options.preset.split('|').none(::maskFn)) return null
     maskSide?.let { return it }
     return maskFrom?.invoke(from, to)
   }
-  /** rows' key option (from [plugins]): called with each line of every new value. */
   private var rowKey: ((String) -> String)? = null
-  /**
-   * rows' keys for the current text, line by line, computed by the host (React Native: on the JS
-   * or UI runtime with the author's function); null: [plugins]' closure, else each line itself.
-   */
+  /** rows' keys per line, set by the host; null: [plugins]' closure, else each line itself. */
   var rowKeys: List<String>? = null
     set(value) {
       if (value != field) {
@@ -518,7 +450,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
         requestRender()
       }
     }
-  /** Styles for the ranges the plugins' markers name ("figure.fraction"), over [style], field by field. */
+  /** Styles for ranges named by markers ("figure.fraction"), over [style]. */
   var markStyles: Map<String, TorphMarkStyle> = emptyMap()
     set(value) {
       if (value != field) {
@@ -534,14 +466,14 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
         requestRender()
       }
     }
-  /** null: the view sizes itself. Set by a host layout that owns the size (React Native). */
+  /** Set by a host layout that owns the size (React Native); null: the view sizes itself. */
   var externalSizing: TorphExternalSizing? = null
     set(value) {
       field = value
       shown = null
       requestRender()
     }
-  /** Self-sizing only: eases the size from value to value (upstream's container resize). Off, it snaps. */
+  /** Self-sizing only: ease the size between values; false snaps. */
   var animatesSize = true
   /** Self-sizing only: the width the text wraps at, px. */
   var maxTextWidth: Int = Int.MAX_VALUE / 2
@@ -559,10 +491,10 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
 
   private class Shown(val key: String, val spanned: Spannable, val paint: TextPaint, val width: Int, val height: Int)
   private var shown: Shown? = null
-  private var planned: TorphMorphOptions? = null
+  private var planned: TextMorphOptions? = null
   private var scheduled = false
   private val container = TorphContainerSize()
-  /** The self-sizing clock: the latest time the engine ticked the size at. */
+  /** Latest time the size was ticked at (self-sizing). */
   private var sizeNow = 0.0
 
   private val engine = TorphEngineRenderer(this, context).also { e ->
@@ -571,7 +503,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       shown?.let { showWhole(it) }
       invalidate()
     }
-    // A tween's later steps are its own morphs: their start and cancel stay silent.
+    // A tween's later steps are separate morphs; don't report their start or cancel.
     e.onStart = { if (!stepping) onAnimationStart?.invoke() }
     e.onComplete = {
       val t = tween
@@ -585,7 +517,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       override fun start(startMs: Double, animated: Boolean) {
         val s = shown ?: return
         if (externalSizing != null) return
-        container.begin(s.width.toDouble(), s.height.toDouble(), s.key, options.durationMs ?: Double.NaN, options.ease,
+        container.begin(s.width.toDouble(), s.height.toDouble(), s.key, options.duration ?: Double.NaN, options.ease,
           options.preset, startMs, animated && animatesSize)
         sizeNow = startMs
         requestLayout()
@@ -594,20 +526,20 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       override fun tick(startMs: Double, nowMs: Double) {
         tween?.let { t ->
           if (t.next < t.steps.size) {
-            // The first step's morph started at startMs: the clock the rest are due on.
+            // Later steps are timed from the first step's start.
             if (t.anchor.isNaN()) t.anchor = startMs
             stepTween(nowMs)
           }
         }
-        externalSizing?.let { return it.tick(this@TorphTextView, startMs, nowMs) }
+        externalSizing?.let { return it.tick(this@TextMorphView, startMs, nowMs) }
         sizeNow = nowMs
         requestLayout()
       }
 
       override fun active(nowMs: Double): Boolean {
-        // Ticking on while a tween has steps to come: they're due on this clock.
+        // Keep ticking while a tween has steps left.
         tween?.let { if (it.next < it.steps.size) return true }
-        return externalSizing?.active(this@TorphTextView, nowMs) ?: container.active(nowMs)
+        return externalSizing?.active(this@TextMorphView, nowMs) ?: container.active(nowMs)
       }
     }
   }
@@ -615,52 +547,48 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
   init {
     clipChildren = false
     clipToPadding = false
-    // Upstream's torph-sr: the value is read from the view itself; its moving pieces stay silent.
+    // As upstream's torph-sr: accessibility reads the view, not its moving pieces.
     importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
   }
 
-  /** Shows [text], morphing from what is shown (the first value appears without motion). Now. */
-  fun setText(text: String, cursor: Int? = null) {
+  /** Shows [text] now, morphing from what is shown (the first value appears without motion). */
+  fun setText(text: String, cursorIndex: Int? = null) {
     this.text = text
-    this.cursor = cursor
+    this.cursorIndex = cursorIndex
     fromHost = true
     render()
   }
 
-  // Value tweens (C7, countup)
+  // Value tweens (countup)
 
-  /** A tween in flight: its destination, steps (value, ms from the first), the next one due, and when
-   * the first landed on the renderer's clock. */
+  /** A tween in flight: steps are (value, ms from the first); anchor is the first step's start. */
   private class Tween(val destination: String, val steps: List<Pair<String, Double>>, var next: Int, var anchor: Double)
   private var tween: Tween? = null
-  /** The value the host last asked for, and whether the text now set is a new one from it. */
   private var requested: String? = null
   private var fromHost = false
-  /** The value on screen (the last rendered), which mid-tween is a step. */
+  /** The last rendered value (mid-tween, a step). */
   private var displayed: String? = null
-  /** Testing: what the last tween did as it started, in order ("a11y <text>", "timer <ms>"). */
+  /** Testing: what the last tween did as it started ("a11y <text>", "timer <ms>"). */
   var tweenTrace: List<String> = emptyList()
     private set
-  /** While a later step (not the host) changes the text: the renderer's start and cancel stay
-   * silent, as upstream's passing() does; the tween completes or cancels once. */
+  /** True while a tween step (not the host) sets the text; silences start/cancel, as upstream's passing(). */
   private var stepping = false
 
-  /** A new value from the host: under countup it counts there from what is shown, step by step
-   * (upstream morph() → play()); false: it morphs at once. */
+  /** Starts a countup tween to [destination] (upstream morph() → play()); false: morph at once. */
   private fun beginTween(destination: String): Boolean {
     tween = null
     val from = displayed ?: return false
     if (from == destination || shown == null) return false
     val frames = TorphEngine.tween(from, destination, options.preset)
     if (frames.isEmpty()) return false
-    // The reader hears where it's going first; only then is each step scheduled.
+    // Announce the destination before scheduling steps.
     contentDescription = destination
     tweenTrace = listOf("a11y $destination") + frames.map { "timer ${it.second}" }
     tween = Tween(destination, frames, 0, Double.NaN)
     return true
   }
 
-  /** Steps due on the renderer's clock at [nowMs], the last of them shown (each its own morph). */
+  /** Shows the latest step due at [nowMs]. */
   private fun stepTween(nowMs: Double) {
     val t = tween ?: return
     if (t.next >= t.steps.size || t.anchor.isNaN()) return
@@ -670,7 +598,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       t.next++
     }
     val value = due ?: return
-    // On the next turn, not inside the renderer's frame.
+    // Post so it runs outside the renderer's frame.
     post {
       if (tween !== t) return@post
       stepping = true
@@ -680,15 +608,12 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     }
   }
 
-  /**
-   * Sets everything at once and renders on the next frame turn, with whatever else changed
-   * meanwhile (a host that sets props, then lays out).
-   */
-  fun update(text: String, cursor: Int?, style: TorphTextStyle, options: TorphMorphOptions,
+  /** Sets everything at once and renders on the next frame turn. */
+  fun update(text: String, cursorIndex: Int?, style: TorphTextStyle, options: TextMorphOptions,
              markStyles: Map<String, TorphMarkStyle> = emptyMap(), numberSymbols: TorphNumberSymbols? = null) {
     this.text = text
     fromHost = true
-    this.cursor = cursor
+    this.cursorIndex = cursorIndex
     this.style = style
     this.options = options
     this.markStyles = markStyles
@@ -696,12 +621,14 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     requestRender()
   }
 
+  // ---- Testing (native addition; not for apps, see DEVELOPMENT.md) ----
+
   /** Testing: holds every morph [ms] after its change on a virtual clock; NaN resumes the live clock. */
   fun seek(ms: Double) {
     post { engine.seek(ms) }
   }
 
-  /** Testing: what [window] shows around the view (blur and all), [paddingPx] on each side, two frames on. */
+  /** Testing: copies what [window] shows around the view, padded, two frames on. */
   fun snapshot(window: Window, paddingPx: Int, done: (Bitmap?) -> Unit) {
     post {
       val choreographer = Choreographer.getInstance()
@@ -719,7 +646,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     }
   }
 
-  /** The host is done with the view (React Native: unmounted). */
+  /** Releases the view's engine and sizing entry. */
   fun drop() {
     externalSizing?.forget(this)
     engine.close()
@@ -730,8 +657,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     super.addView(child, index, params)
   }
 
-  // Every child is placed by hand (the whole text, or the engine's pieces at their own rects): a
-  // FrameLayout pass would put them all back at (0, 0) at their wrapped size.
+  // Children are placed by hand; a FrameLayout pass would reset them to (0, 0).
   override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) = Unit
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -744,7 +670,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
 
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
-    // A host-sized view lays out at its new size; a self-sized one doesn't depend on its bounds.
+    // Only host-sized views re-render on bounds changes.
     if (externalSizing != null && (w != oldw || h != oldh)) requestRender()
   }
 
@@ -757,7 +683,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     }
   }
 
-  /** The engine's marks for the value: its runs, and the keys for what shapes and what paints it. */
+  /** The engine's marks for the value: runs, plus keys for shaping and painting. */
   private fun currentMarks(): TorphMarks {
     val symbols = numberSymbols ?: TorphNumberSymbols.of(java.util.Locale.forLanguageTag(options.locale.ifEmpty { "en" }))
     return TorphEngine.marks(text, options.preset, symbols.decimal, symbols.group, markStyles, style.fontSize,
@@ -769,8 +695,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
   /** Whether the plugin list fills the text (its glyph colours don't show). */
   private val filled get() = options.preset.split('|').any { it == "fill" || it.startsWith("fill?") }
 
-  // Under a fill the glyphs are only its mask: drawn black, as the label draws its masking content
-  // (and Android's anti-aliasing varies with glyph colour), whatever colour the style or marks give.
+  // Under a fill the glyphs are only a mask, so draw them black (anti-aliasing varies with colour).
   private fun styled(marks: TorphMarks): Spannable =
     if (!filled) styler.styled(context, text, style, marks)
     else styler.styled(context, text, style.copy(color = Color.BLACK),
@@ -780,10 +705,10 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
   /** What paints the value: its colours, unless a fill replaces them. */
   private fun paintKey(marks: TorphMarks) = if (filled) "fill" else marks.paintKey
 
-  /** What paints the value without shaping it: a change here repaints in place. */
+  /** Paint-only key: a change here repaints in place. */
   private var shownPaint = ""
 
-  /** Same shape, new paint: the text at rest and the pieces still showing it redraw, with no morph. */
+  /** Same shape, new paint: redraw in place with no morph. */
   private fun repaint(marks: TorphMarks) {
     val s = shown ?: return
     shownPaint = paintKey(marks)
@@ -803,7 +728,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       if (text != requested) {
         requested = text
         if (beginTween(text)) {
-          // The first step is due at once; the rest on the renderer's clock from it.
+          // The first step shows at once; the rest follow on the renderer's clock.
           tween!!.next = 1
           text = tween!!.steps[0].first
         }
@@ -820,7 +745,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     val next: Shown
     val external = externalSizing
     if (external != null) {
-      // The host's measurement: mid-change the bounds are the eased size, not the new value's.
+      // Mid-change the bounds are the eased size, so use the host's measurement.
       android.os.Trace.beginSection("torph.target")
       val target = external.target(this)
       android.os.Trace.endSection()
@@ -828,7 +753,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       val h = target?.get(1) ?: height
       if (w <= 0 || h <= 0) return
       if (same && previous!!.width == w && previous.height == h) {
-        // A host re-laying out mid-change: nothing that shapes the text changed.
+        // Host relayout mid-change: nothing that shapes the text changed.
         if (planned == options) return
         next = previous
       } else {
@@ -857,11 +782,11 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     planned = options
     val morph = MorphOptions(
       preset = options.preset,
-      durationMs = options.durationMs ?: Double.NaN,
+      durationMs = options.duration ?: Double.NaN,
       ease = options.ease,
       key = key,
       locale = options.locale,
-      cursor = cursor,
+      cursor = cursorIndex,
       rowKeys = rowKeysFor(text),
       side = side,
       disabled = options.disabled,
@@ -869,7 +794,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
       debug = options.debug,
     )
     android.os.Trace.endSection()
-    // The previous value's lines, which the gradient spans while it leaves: only under a fill.
+    // Under a fill, the gradient also spans the leaving value's lines.
     android.os.Trace.beginSection("torph.lineBox")
     val wasBox = if (!same && filled) previous?.let { lineBoxOf(it) } else null
     android.os.Trace.endSection()
@@ -877,8 +802,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     val morphing = engine.show(text, next.spanned, next.paint, morph, next.width, next.height)
     android.os.Trace.endSection()
     if (morphing) {
-      // The previous value's box counts while some of it is still leaving (the label keeps a
-      // string alive through its dying characters).
+      // The previous value's box counts while some of it is still leaving.
       if (wasBox != null && engine.leaves) morphingFrom = morphingFrom?.apply { union(wasBox) } ?: wasBox
       android.os.Trace.beginSection("torph.removeParagraph")
       for (i in childCount - 1 downTo 0) if (getChildAt(i) is TorphParagraph) removeViewAt(i)
@@ -916,13 +840,9 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     return RectF(left + p.compoundPaddingLeft, 0f, right + p.compoundPaddingLeft, s.height.toFloat())
   }
 
-  /**
-   * The text (pieces and all) is drawn into a layer and the gradient fills it source-in, across the
-   * lines' box (and the previous value's while some of it leaves) widened 5% each side:
-   * reference counting label.boundingRectForContent.
-   */
+  /** Draws the text into a layer and fills it source-in with the gradient, across the lines' box widened 5% each side. */
   override fun dispatchDraw(canvas: Canvas) {
-    // Root effects (stamp's shake): the whole view's content offset, not each box.
+    // Root effects (stamp's shake) offset the whole content.
     val shakeX = engine.rootX
     val shakeY = engine.rootY
     if (shakeX != 0f || shakeY != 0f) {
@@ -950,7 +870,7 @@ open class TorphTextView(context: Context) : FrameLayout(context) {
     canvas.restoreToCount(save)
   }
 
-  /** A paragraph's own paint (the text it shows never changes it): made once, not per value. */
+  /** A paragraph's base paint, made once. */
   private val paragraphPaint: TextPaint by lazy { TextPaint(TorphParagraph(context, SpannableStringBuilder("")).paint) }
 
   /** The paint the text is drawn with: the paragraph's, then every character style. */

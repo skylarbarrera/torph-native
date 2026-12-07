@@ -4,6 +4,19 @@ Frame-by-frame check that the native engine (`packages/torph-native/cpp/engine`)
 
 Current result, at torph `c4c2359`: **500/500** (125 changes × classic, slot, blur, wave). That is about 175,000 poses, with the worst error 0.033px. Opacity, blur and clip match exactly.
 
+| Tool | Checks | Needs |
+|---|---|---|
+| `compare.ts` | the engine's poses against torph in Chrome, every change in torph's corpus | a torph checkout |
+| `legacy.ts` | the engine's output for every saved case is byte-identical to the baseline | `out/cases` from a `compare.ts` run |
+| `testbench.ts` | torph's 83 testbench checks against the engine, on the host | nothing |
+| `goldens/` | the engine against fixtures recorded from torph's TypeScript ([goldens/README.md](goldens/README.md)) | nothing to compare; a torph checkout to record |
+| `oracle.ts`, `visual.ts` | what iOS and Android draw, box by box and frame by frame, against Chrome | devices, a torph checkout |
+| `testbench-device.ts` | the testbench's 83 checks plus layout and ink checks, on devices | devices, a Release build |
+| `rest.ts`, `api.ts`, `surfaces.ts`, `bridge.ts` | text at rest vs `<Text>`, the RN API, every native surface, the frame bridges | devices |
+| `app.ts` | `counter()` against an app's counting label | devices, reference frames, `apps/react-native-example/local/` (the font) |
+
+Device tools drive the example app's dev screens (`apps/react-native-example/src/dev/`): they serve a harness on localhost (Android through `adb reverse`) and the app opens the screen the harness names at launch. Paths come from flags (`--torph`, `--out`, `--ref`) with defaults under `tools/motion-compare/out/`; `ANDROID_HOME` locates `adb`.
+
 ## Run it
 
 ```sh
@@ -36,7 +49,7 @@ Both build the driver first (`cmake` target `torph_compare_driver` in `out/engin
 bun tools/motion-compare/testbench.ts [--torph ~/src/torph] [--case <text>]
 ```
 
-Runs every `TestCase.verify` and `NumberCase.verify` from torph's `packages/test-cases` (the example app's copy, or `--torph`'s) against the engine's own `segment`, `diff` and `number` (`testbench-driver.cpp`, one run per call, Intl.Segmenter's pieces fed back as `compare.ts` does). The ID counter carries from call to call, as upstream's module-level counters do. IDs keep upstream's namespaces (`\0pclassic\0<n>`, `\0n<n>`); only counter values differ, which the checks never read. Current result: **83/83** (51 text, 32 numbers). The app's Testbench screen runs the same checks on device through `engineSegmentation()` (the `TorphSegmenter` hybrid object).
+Runs every `TestCase.verify` and `NumberCase.verify` from torph's `packages/test-cases` (the repo's copy, or `--torph`'s) against the engine's own `segment`, `diff` and `number` (`testbench-driver.cpp`, one run per call, Intl.Segmenter's pieces fed back as `compare.ts` does). The ID counter carries from call to call, as upstream's module-level counters do. IDs keep upstream's namespaces (`\0pclassic\0<n>`, `\0n<n>`); only counter values differ, which the checks never read. Current result: **83/83** (51 text, 32 numbers). On device, `testbench-device.ts` runs the same checks through `engineSegmentation()` (the `TorphSegmenter` hybrid object).
 
 ## On device: `visual.ts`
 
@@ -84,27 +97,27 @@ bun tools/motion-compare/oracle.ts --torph ~/src/torph --android emulator-5590 -
 - **Allowances** (`ALLOW`): each known platform difference with its reason, printed with how often it was used. Anything else fails, as do a missing device capture, an unknown preset or a box without an image.
 - Cases: `visual.ts`'s 19, plus interruptions (classic, blur, mask: a second change at 120 ms). Output: `out/oracle/oracle.json` and `out/oracle/frames/<platform>/<case>/<t>/{frame,box-N}.png`.
 
-### Step 6 cases: the 3D looks
+### 3D looks
 
 `roll-turn`, `roll-down`, `interrupt-roll`, `reveal-turn`, `interrupt-reveal`, `mask-tilt`, `mask-left`, `mask-right-tilt`, `interrupt-mask-tilt`. A case's `options` go to the web factory and, as a query, to the engine member (`mask?from=right&tilt=30`). roll mints a face ID per value from a counter that the web's placeholder first value advances once more, so roll faces pair by text. reveal's ink is a share of each box's fullest frame for the glyph it shows (it swaps glyphs mid-morph). The allowances these cases use (`edge-on`, `layer-ink`, `turn-rest`, `turn-interp`, `sides-edge`) are measured in `ALLOW`.
 
-### Step 7 cases: glyph programs (C6)
+### Glyph programs (C6)
 
 `lookalike-step`, `interrupt-lookalike`, `scramble-in`, `interrupt-scramble`, `flap-board`, `interrupt-flap`. scramble is compared glyph for glyph: for scramble, reveal and flap the page starts the script on a 60 Hz frame and seeds `Math.random` with mulberry32(1), and the native renderer, when its script clock starts, reseeds the engine the same way and puts its frame grid at the script's start (`chainFrames`: a chained turn starts on the first frame at or past the last one's end). The page's clock finishes an animation only in a frame (as a browser settles `finished` in its frame update), puts frame k at k·(1000/60), and treats times within a microsecond as equal.
 
-### Step 8 cases: C5 in 2D (smoke, squash)
+### 2D transforms (C5): smoke, squash
 
 `smoke-wisp`, `smoke-rise` (rise 2), `interrupt-smoke`, `squash-hop`, `squash-drop` (stretch 0.3, hop 8px), `interrupt-squash`. Both looks write whole transform lists (rotate, skewX, uneven scale) that the engine interpolates as CSS Transforms 2 does: function by function while the lists match, the rest by 2D matrix decomposition (Chrome's: translate, rotate, an xy shear, scale). The frame carries the result as a 2D linear part about a per-box origin (`Frame::ma…mOriginY`, squash's baseline). squash's hop given in px ("8px") is CSS px, scaled to device px on Android (`TransitionOptions::cssPx`).
 
-### Step 8 cases: glyph copies (C8)
+### Glyph copies (C8): neon, glitch
 
 `neon-on`, `interrupt-neon` (and, until glitch was cut, `glitch-cut`, `interrupt-glitch`). neon's halo is two blurred copies of the glyphs under them (the text's colour); glitch's chromatic split is two tinted glyph copies, and its cuts are drawn from Math.random, which the page seeds with mulberry32(1) at the script's start as for scramble. Each glitch cut's `translate(…) skewX(…)` is a C5 transform list in the engine, so its skew reaches the screen through the 2D linear part (`Frame::ma…md`, about the box's centre), as smoke's and squash's do.
 
-### Step 8: smoke, squash, neon (glitch cut)
+### glitch is cut
 
-The step 8 cases are smoke-wisp, smoke-rise, interrupt-smoke, squash-hop, squash-drop, interrupt-squash, neon-on and interrupt-neon. Two allow-list entries are new: `blur-tail` (smoke's heavy blur) and `end-frame` (a sample on a morph's end).
+Allow-list entries these looks added: `blur-tail` (smoke's heavy blur) and `end-frame` (a sample on a morph's end).
 
-**glitch is cut.** Its engine plugin stays, goldens-tested (3/3), but it has no public surface: the JS, Swift and Kotlin factories are gone, and so are its lab, bench and oracle rows. It is still oracle-testable with `--case glitch`.
+Its engine plugin stays, goldens-tested (3/3), but it has no public surface: the JS, Swift and Kotlin factories are gone, and so are its lab, bench and oracle rows. It is still oracle-testable with `--case glitch`.
 - The ligature gap behind its first failure is fixed (see "Ligature cases").
 - Retried after that fix, it still fails on both platforms:
   - The split copies' colour is 66–89% chroma against Chrome's. The left copy is clipped on device where Chrome shows it.
@@ -117,6 +130,23 @@ These are `lig-classic`, `lig-classic-fi`, `lig-stamp`, `lig-ripple`, `lig-looka
 - The cause: a box the engine joins over the previous change's segments (a ligature, a run) that leaves before it was ever drawn whole had no source on either renderer. It vanished at the change instead of fading.
 - Both renderers now build such a box from its parts. Android's `joinedOf` and iOS's `earlierSegmentWithIdentifier:` read the joined ID greedily against the IDs drawn last.
 - Rest is untouched: rest.ts stays at 0 px.
+
+## The testbench on devices: `testbench-device.ts`
+
+```sh
+bun tools/motion-compare/testbench-device.ts --ios <udid> --android <serial> [--only <text>] [--per-screen N]
+```
+
+Launches a Release build of the example app into its runner (`apps/react-native-example/src/dev/runner.tsx`): iOS through `-torphRunPort/-torphRunShard/-torphRunShards` launch arguments, Android through `adb reverse tcp:8099`. The runner runs torph's 83 verify checks, then plays every case on the scripted clock and checks rest, bounds, size, alignment, lines, jumps, the join at the end and tabular digits from the view's own capture, and posts each change's rest and first-frame PNGs for the host's ink check. Several devices split the cases. Current result: iOS 83/83; Android 80/83, the 3 failures being the known ink cases.
+
+## The legacy guard: `legacy.ts`
+
+```sh
+bun tools/motion-compare/legacy.ts --save   # record the baseline (out/legacy/baseline.json)
+bun tools/motion-compare/legacy.ts          # rebuild the driver, compare every saved case
+```
+
+Every saved `compare.ts` case's full driver output (poses at every sampled time, IDs, groups) must stay byte-identical: a pass count can hide one case getting better while another gets worse. Current result: 1250/1250.
 
 ## Frame bridges: `bridge.ts`
 
@@ -135,7 +165,7 @@ bun tools/motion-compare/api.ts  --android emulator-5590 --ios <udid>   # every 
 
 `rest.ts`: the app opens its parity screen (12 specimens: fonts, tracking, line height, emoji, RTL, a joining script, wrapping, scaling). It shows them as `<Text>` and then as `TextMorph` in each look, and the harness diffs the device's own screenshots. Exit 1 on any differing pixel.
 
-Run all three suites after any change to the native views. A refactor should leave every number unchanged.
+Run `rest.ts`, `api.ts` and `surfaces.ts` after any change to the native views. A refactor should leave every number unchanged.
 
 ## Against a host app: `app.ts`
 
@@ -177,7 +207,7 @@ The probes are the iOS app with `-torphSurfaces YES` and the Android `SurfacesAc
 - `out/report.json`: the same data, without the frames.
 - `out/series.json`: every frame, web and engine side by side. Use it to plot or diff one case.
 - `out/cases/<preset>--<case>.in`: the exact driver input. To replay a single case:
-  `packages/torph-native/cpp/engine/build-compare/torph_compare_driver < out/cases/classic--rtl-text-hebrew-1.in`
+  `tools/motion-compare/out/engine-build/torph_compare_driver < tools/motion-compare/out/cases/classic--rtl-text-hebrew-1.in`
 - `out/cases/<preset>--<case>.json`: that case's web capture, which `--replay` reads.
 
 ## How it works

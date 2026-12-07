@@ -1,0 +1,2 @@
+# React Native's CLI finds the iOS project through this file. The app itself builds with Swift
+# Package Manager (`npx react-native spm update`), not CocoaPods: there is nothing to install here.

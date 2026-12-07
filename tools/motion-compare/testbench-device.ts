@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The testbench's "Run checks" on devices: launches the example app (a Release build, its JS
-// bundled) into apps/example/src/screens/testbench/runner.tsx, which runs all 83 verify checks,
+// bundled) into apps/react-native-example/src/dev/runner.tsx, which runs all 83 verify checks,
 // plays every case on the scripted clock with the geometry checks of torph's site
 // (verify-dom.ts), and posts each case here. Several devices share the cases (every nth).
 //
@@ -99,7 +99,9 @@ const results = new Map<string, CaseResult>();
 const verify = new Map<number, { results: { mode: string; label: string; pass: boolean; detail: string }[]; ms: number }>();
 const done = new Map<number, { cases: number; msPerCase: number }>();
 const errors: string[] = [];
-let nextShard = 0;
+// Android devices take the shards set aside for them, in order (iOS names its own at launch).
+const androidShards = devices.filter((d) => d.platform === "android").map((d) => d.shard);
+let nextAndroid = 0;
 const started = Date.now();
 
 const server = Bun.serve({
@@ -110,7 +112,7 @@ const server = Bun.serve({
     if (req.method === "GET" && url.pathname === "/run/config") {
       // Launch arguments name the shard; a device without them (Android) takes the next one.
       const asked = url.searchParams.get("shard");
-      const shard = asked !== null && asked !== "" ? Number(asked) : Math.min(nextShard++, shards - 1);
+      const shard = asked !== null && asked !== "" ? Number(asked) : (androidShards[Math.min(nextAndroid++, androidShards.length - 1)] ?? 0);
       return Response.json({ shard, shards, perScreen, live, only: only.length ? only : undefined, limit });
     }
     if (req.method !== "POST") return new Response("not found", { status: 404 });
@@ -193,6 +195,8 @@ for (const d of devices) {
 
 while (done.size < shards && Date.now() - started < timeoutS * 1000) await Bun.sleep(500);
 server.stop(true);
+// A leftover reverse would make the next launch wait on a host that is gone.
+for (const d of devices) if (d.platform === "android") spawnSync(adb, ["-s", d.id, "reverse", "--remove", "tcp:8099"]);
 const timedOut = done.size < shards;
 
 // ── Report ──

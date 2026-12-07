@@ -1,0 +1,11 @@
+{
+  "extends": "../../packages/torph-native/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "paths": {
+      "react-native-torph-native": ["../../packages/torph-native/src/index"],
+      "react-native-torph-native/additions": ["../../packages/torph-native/src/additions"]
+    }
+  },
+  "include": ["src"]
+}

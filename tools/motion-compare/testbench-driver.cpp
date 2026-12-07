@@ -1,4 +1,4 @@
-// Testbench driver (tools/motion-compare/testbench.ts): one call of the engine's own text
+// Testbench driver (testbench.ts): one call of the engine's own text
 // segmentation, diff or number segmentation, for upstream's TestCase/NumberCase.verify.
 //
 // Input, whitespace-separated; strings are UTF-16 hex, "-" for empty:

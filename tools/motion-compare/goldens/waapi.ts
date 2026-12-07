@@ -1,5 +1,5 @@
 // Web Animations sampling of recorded `element.animate` calls: the reference the
-// goldens comparator holds the engine's keyframe effects (C1) to.
+// goldens comparator holds the engine's keyframe effects to.
 //
 // Follows Web Animations Level 1: timing phases and fill, effect easing over the
 // whole iteration, computed keyframe offsets (missing ones spaced evenly),
@@ -51,7 +51,7 @@ export function parseEasing(name: string | undefined): Easing {
   const s = (name ?? "linear").trim().toLowerCase();
   if (s === "linear") return (t) => t;
   if (NAMED[s]) return bezier(...NAMED[s]!);
-  // C1: steps(n[, position]), without the before flag (glitch's and neon's hard cuts).
+  // steps(n[, position]), without the before flag (glitch's and neon's hard cuts).
   const st = s.match(/^steps\(\s*(\d+)\s*(?:,\s*([a-z-]+)\s*)?\)$/);
   if (st) {
     const n = Number(st[1]), at = st[2] ?? "end";
@@ -152,20 +152,20 @@ export function sampleProperty<V>(
  */
 export type Pose = {
   tx: number; ty: number; ts: number; scale: number; opacity: number; caret: number;
-  // C10: translateX(calc(n% + …)): a share of the box's width, added to tx once the box is known.
+  // translateX(calc(n% + …)): a share of the box's width, added to tx once the box is known.
   txw: number;
-  // C5: rotateX / rotateY (degrees) and the perspective (px; 0 none) they're seen through.
+  // rotateX / rotateY (degrees) and the perspective (px; 0 none) they're seen through.
   rx: number; ry: number; persp: number;
-  // C10: mask's sideways clip-path inset(0 0 0 0) (1) over the slot's.
+  // mask's sideways clip-path inset(0 0 0 0) (1) over the slot's.
   sides: number;
-  // transform-origin as written, the last one set (C5's turn origin).
+  // transform-origin as written, the last one set.
   origin: string;
-  // C5: a transform list's 2D linear part (CSS matrix(a, b, c, d)) about `origin`, when it rotates,
+  // A transform list's 2D linear part (CSS matrix(a, b, c, d)) about `origin`, when it rotates,
   // skews or scales unevenly (smoke, squash); its uniform scale is in it too, and ts is then 1.
   lin: [number, number, number, number];
   // filter: blur(…), px.
   blur: number;
-  // C8, text-shadow: neon's glow (its inner shadow's blur radius, px, and alpha: 0 for `none`)
+  // text-shadow: neon's glow (its inner shadow's blur radius, px, and alpha: 0 for `none`)
   // and glitch's split (its first shadow's x offset, px).
   glow: number; glowA: number; split: number;
   // clip-path inset's top and bottom, shares of the box (glitch's bands).
@@ -266,7 +266,7 @@ export function calcLength(x: string, whole = x): { px: number; w: number } {
   return { px, w };
 }
 
-// ── C5: transform lists, as CSS Transforms 2 interpolates them ──
+// ── Transform lists, as CSS Transforms 2 interpolates them ──
 // A function: translate (px), scale, rotate and skewX (degrees), or a whole matrix.
 export type Fn = { kind: "translate" | "scale" | "rotate" | "skewX" | "matrix"; v: number[] };
 export type Affine = [number, number, number, number, number, number];
@@ -434,7 +434,7 @@ export function samplePose(keyframes: unknown, timing: Timing, local: number, un
     list.map((k, i) => ({ offset: offsets[i]!, value: prop in k ? parse(k[prop]) : undefined, easing: k.easing as string | undefined }));
   const num = (v: unknown) => Number(v);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-  // Function lists interpolate function by function, a missing one as its identity. C5: a list
+  // Function lists interpolate function by function, a missing one as its identity. A list
   // that turns, skews or scales unevenly (or its partner in an interval) goes by CSS Transforms 2's
   // list interpolation instead (blendLists), into a matrix.
   type TV = { t: Transform; fns: Fn[] | null; lin: [number, number, number, number] };
@@ -470,7 +470,7 @@ export function samplePose(keyframes: unknown, timing: Timing, local: number, un
       return plain([u[0] + u[2] * v[0], u[1] + u[2] * v[1], u[2] * v[2], u[3] + v[3], u[4] + v[4], u[5] + v[5], v[6] || u[6]]);
     },
   );
-  // C8: text-shadow as [glow px, glow alpha, split px]; `none` pads to transparent shadows.
+  // text-shadow as [glow px, glow alpha, split px]; `none` pads to transparent shadows.
   const shadow = sampleProperty<[number, number, number]>(
     keys("textShadow", (v) => parseShadow(String(v))),
     p,

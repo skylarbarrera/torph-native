@@ -76,7 +76,7 @@ const CASES: Case[] = [
 ].filter((c) => !only || c.id.includes(only));
 
 // ── Fonts: the files the app ships, so both sides draw the same outlines ──
-const fontDir = join(repo, "apps/example/android/app/src/main/res/font");
+const fontDir = join(repo, "apps/react-native-example/android/app/src/main/res/font");
 const FACES: { family: string; weight: number; file: string }[] = [
   { family: "Inter", weight: 400, file: "inter_regular.otf" },
   { family: "Inter", weight: 500, file: "inter_medium.ttf" },

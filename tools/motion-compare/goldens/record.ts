@@ -1,14 +1,11 @@
 #!/usr/bin/env bun
 /**
- * Golden recorder: runs upstream torph's own TypeScript (happy-dom, as its tests do) on a
- * virtual clock and writes, per plugin, the ordered trace of everything torph asks of the
- * platform: element.animate calls, cancels and seeks, box text writes, box add/remove,
- * accessibility text, and timers. See README.md next to this file.
+ * Records the fixtures: runs upstream torph's own TypeScript in happy-dom on a virtual clock and
+ * writes, per plugin, everything torph asks of the platform (animate calls, cancels, seeks, text
+ * and DOM writes, timers). Each case runs in its own child process so torph's module state starts
+ * fresh. See README.md.
  *
- *   bun tools/motion-compare/goldens/record.ts [torphDir] [--plugin a,b] [--check]
- *
- * Each case runs in its own child process (`--child`), so torph's module-level state
- * (plugin ID counters, caches) starts fresh: a case's IDs don't depend on which ran before.
+ *   bun goldens/record.ts [torphDir] [--plugin a,b] [--check]
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";

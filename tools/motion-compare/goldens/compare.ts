@@ -1,25 +1,13 @@
 #!/usr/bin/env bun
-// Goldens comparator: the C++ engine against upstream torph's recorded fixtures.
+// Replays each recorded upstream case through the C++ engine (torph_goldens_driver, same fake
+// text measure) and compares every box's centre, width, opacity, scale and effect values with
+// upstream's, rebuilt from the recorded element.animate calls (waapi.ts), at every event time and
+// on a 5 ms grid. Structure is exact: which boxes are on screen, when the morph runs, and each
+// keyframe effect's timing. See README.md.
 //
-//   bun tools/motion-compare/goldens/compare.ts [--plugin classic,inflate] [--case text] [--engine dir] [--grid ms] [--verbose]
-//   --override <list>: drive the engine with another plugin list (a check that the comparator catches it)
-//
-// For each case, the engine replays the fixture's changes on the recorder's fake
-// measure (torph_goldens_driver), and every box's pose (visual centre, width,
-// opacity, scale) is compared with upstream's, reconstructed from the recorded
-// `element.animate` calls (waapi.ts) over the recorder's flow layout, at every
-// recorded event time and on a fixed grid. Boxes match by text, leaving or not,
-// and order (IDs differ). Structure is exact: which boxes are on screen, when
-// the morph is active, and for keyframe effects (C1) the count per change,
-// delays, durations, easings, fills and computed offsets.
-//
-// Interruptions (a later change, or a tween's step): the recorder's happy-dom reads an
-// interrupted box's pose as its resting one, so the engine runs with resting poses handed on
-// (restpose). After
-// the interruption, a mismatch on a box restarted by the engine's tween path
-// (classic hooks, which carry the on-screen pose on) is waived and counted.
+//   bun goldens/compare.ts [--plugin classic,mask] [--case text] [--verbose]
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { keyframeList, computedOffsets, REST, samplePose, setEmPx, type Pose, type Timing } from "./waapi";
 let emPx = 16;
@@ -31,7 +19,10 @@ const flag = (name: string, fallback?: string) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const plugins = (flag("plugin", "classic,inflate,caseless,tokens,ripple,rows,countup") as string).split(",");
+// Recorded for reference but not supported by the native engine.
+const UNSUPPORTED = new Set(["glitch", "redline"]);
+const recorded = readdirSync(join(here, "fixtures")).map((f) => f.replace(/\.json$/, "")).sort();
+const plugins = flag("plugin")?.split(",") ?? recorded.filter((p) => !UNSUPPORTED.has(p));
 const only = flag("case");
 const grid = Number(flag("grid", "5"));
 const engineDir = resolve(flag("engine", join(repo, "packages/torph-native/cpp/engine")) as string);
@@ -39,8 +30,7 @@ const MORPH_EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 const TOL = { px: 0.1, opacity: 0.01, scale: 0.01, time: 1e-6, deg: 0.05, blur: 0.05 };
 
 // ── Driver ──
-// The shared build of the library's engine, or one of its own for another engine checkout.
-const build = join(repo, "tools/motion-compare/out", flag("engine") ? "goldens-engine-build" : "engine-build");
+const build = join(here, "../out", flag("engine") ? "goldens-engine-build" : "goldens-build");
 const driver = join(build, "torph_goldens_driver");
 for (const argv of [
   ["-S", engineDir, "-B", build, "-DTORPH_ENGINE_TESTS=ON", "-DCMAKE_BUILD_TYPE=Release"],
@@ -70,7 +60,7 @@ type Fixture = { plugin: string; options: { duration: number }; measure: { advan
 
 // ── Engine ──
 type EFrame = { id: string; text: string; leaving: boolean; cx: number; cy: number; w: number; opacity: number; scale: number; caret: number; rx: number; ry: number; sides: number; persp: number; ox: number; oy: number; oz: number; blur: number; ma: number; mb: number; mc: number; md: number; glow: number; glowA: number; split: number; clipT: number; clipB: number };
-// C5: a linear part that is only a uniform scale is compared as the scale (either side may carry it either way).
+// A linear part that is only a uniform scale is compared as the scale (either side may carry it either way).
 function folded<T extends EFrame>(f: T): T {
   if (Math.abs(f.mb) < 1e-12 && Math.abs(f.mc) < 1e-12 && Math.abs(f.ma - f.md) < 1e-12 && f.ma !== 1)
     return { ...f, scale: f.scale * f.ma, w: f.w * f.ma, ma: 1, md: 1 };
@@ -147,7 +137,7 @@ function runEngine(fx: Fixture, c: Case, times: number[], restPose: boolean) {
 // A box's visual centre, width, opacity and scale, about its centre (transform-origin): the
 // `scale` property scales the transform's translation, the transform's own scale doesn't;
 // a mover's transform applies inside its box's.
-// C5/C10: the turn (rx, ry, its perspective and origin) is compared as values, not projected: a
+// The turn (rx, ry, its perspective and origin) is compared as values, not projected: a
 // translation inside a lens (mask's) is its pre-projection offset on both sides.
 function visual(rect: { x: number; y: number; w: number; h: number }, box: Pose, mover: Pose) {
   const s = box.scale * box.ts * mover.scale * mover.ts;
@@ -155,7 +145,7 @@ function visual(rect: { x: number; y: number; w: number; h: number }, box: Pose,
   const inner = box.scale * box.ts * mover.scale; // the mover's translation, inside the box's scales
   const turning = mover.rx || mover.ry ? mover : box;
   const origin = originOf(turning.origin, rect);
-  // C5: a 2D linear part (smoke, squash) turns the box's centre about its origin.
+  // A 2D linear part (smoke, squash) turns the box's centre about its origin.
   const [la, lb, lc, ld] = box.lin;
   if (la !== 1 || lb || lc || ld !== 1) {
     if (box.scale !== 1 || mover !== REST) throw new Error("a transform list's matrix beside a scale or mover");
@@ -266,7 +256,7 @@ function upstream(fx: Fixture, c: Case) {
       if (e.role !== "box") continue;
       // An empty value's placeholder (a zero-width space keeping the line): no box of its own.
       if (e.text === "\u200b") continue;
-      // flap's tile: an inline clip-path inset(0) is the sideways clip too (C10).
+      // flap's tile: an inline clip-path inset(0) is the sideways clip.
       const tile = /^inset\(0(px)?\)$/.test((e.style["clip-path"] ?? "").trim()) ? 1 : 0;
       const under: Pose = { ...REST, opacity: e.style.opacity !== undefined ? parseFloat(e.style.opacity) : 1, sides: tile };
       const box = poseOf(k, under, t);
@@ -316,7 +306,7 @@ function upstream(fx: Fixture, c: Case) {
     const o = e.options as Record<string, unknown>;
     (effects.get(e.t) ?? effects.set(e.t, []).get(e.t)!).push(record(e.target.role === "root" ? "(root)" : e.target.text ?? "", !!e.target.exiting, Number(o.delay ?? 0), Number(o.duration), (o.easing as string) ?? "linear", (o.fill as string) ?? "none", (o.composite as string) ?? "replace", computedOffsets(list.map((k) => k.offset as number | undefined))));
   }
-  // A tween's start (C7): after the change, the reader hears the destination and then each step's
+  // A tween's start: after the change, the reader hears the destination and then each step's
   // timer is set, with no motion between. Otherwise the change renders at once.
   const tweens = new Map<number, string[]>();
   for (const ch of c.changes.slice(1)) {
@@ -347,6 +337,7 @@ const record = (text: string, leaving: boolean, delay: number, duration: number,
 // ── Compare ──
 let failed = 0, total = 0;
 for (const name of plugins) {
+  const before = { failed, total };
   const file = join(here, "fixtures", `${name}.json`);
   if (!existsSync(file)) throw new Error(`no fixture ${file}`);
   const fx = JSON.parse(readFileSync(file, "utf8")) as Fixture;
@@ -378,7 +369,7 @@ for (const name of plugins) {
       if (missing.length || extra.length || want.length !== got.length)
         problems.push(`t=${ch.t} effects: upstream ${want.length}, engine ${got.length}${missing[0] ? `; upstream has ${missing[0]}` : ""}${extra[0] ? `; engine has ${extra[0]}` : ""}`);
     }
-    // C7: the tween's start, exactly: the destination to the reader, then every step's timer.
+    // The tween's start, exactly: the destination to the reader, then every step's timer.
     for (const ch of c.changes.slice(1)) {
       const want = up.tweens.get(ch.t) ?? [], got = eng.tweens.get(ch.t) ?? [];
       structural++;
@@ -455,10 +446,11 @@ for (const name of plugins) {
     }
     const ok = problems.length === 0;
     if (!ok) failed++;
-    console.log(`${ok ? "PASS" : "FAIL"} ${name} ${c.label}: ${sorted.length} times, ${values} box poses, ${structural} structure checks${interruptions.length ? `, ${waived} pose-dependent waived` : ""}${invisible ? `, ${invisible} fully transparent leaving boxes present on one side only` : ""}${up.instants ? `, ${up.instants} effects cancelled as made set aside` : ""}${ok ? "" : `, ${problems.length} problems; first: ${problems[0]}`}`);
-    console.log(`${ok ? "PASS" : "FAIL"} ${name} ${c.label}: ${sorted.length} times, ${values} box poses, ${structural} structure checks${interruptions.length ? `, ${waived} pose-dependent waived` : ""}${invisible ? `, ${invisible} fully transparent leaving boxes present on one side only` : ""}${ok ? "" : `, ${problems.length} problems; first: ${problems[0]}`}`);
+    if (!ok || args.includes("--verbose")) console.log(`${ok ? "PASS" : "FAIL"} ${name} ${c.label}: ${sorted.length} times, ${values} box poses, ${structural} structure checks${interruptions.length ? `, ${waived} pose-dependent waived` : ""}${invisible ? `, ${invisible} fully transparent leaving boxes present on one side only` : ""}${up.instants ? `, ${up.instants} effects cancelled as made set aside` : ""}${ok ? "" : `, ${problems.length} problems; first: ${problems[0]}`}`);
     if (!ok && args.includes("--verbose")) for (const p of problems.slice(0, 40)) console.log(`    ${p}`);
   }
+  const n = total - before.total;
+  console.log(`${name.padEnd(11)} ${n - (failed - before.failed)}/${n}`);
 }
 console.log(`goldens: ${total - failed}/${total} cases pass`);
 process.exit(failed ? 1 : 0);

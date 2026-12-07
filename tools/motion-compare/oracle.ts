@@ -243,7 +243,7 @@ const allowance = (platform: string, id: string, check: string) => {
 };
 
 // ── Fonts: the files the app ships, so both sides draw the same outlines ──
-const fontDir = join(repo, "apps/example/android/app/src/main/res/font");
+const fontDir = join(repo, "apps/react-native-example/android/app/src/main/res/font");
 const FACES = [
   { family: "Inter", weight: 400, file: "inter_regular.otf" },
   { family: "Inter", weight: 500, file: "inter_medium.ttf" },

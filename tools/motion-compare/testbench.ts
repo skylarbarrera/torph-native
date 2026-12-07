@@ -1,19 +1,16 @@
 #!/usr/bin/env bun
-// Upstream's testbench checks, against the native engine: every TestCase.verify and
-// NumberCase.verify from torph's packages/test-cases, handed the engine's own segmentText,
-// diffSegments and segmentNumber (testbench-driver.cpp) in upstream's shapes.
+// Upstream's testbench checks against the native engine: every TestCase.verify and
+// NumberCase.verify from torph's test cases (the repo's packages/test-cases), handed the engine's own
+// segmentText, diffSegments and segmentNumber through testbench-driver.cpp.
 //
-//   bun tools/motion-compare/testbench.ts [--torph ~/src/torph] [--case <text>]
-//
-// Cases come from the example app's copy (apps/example/src/test-cases) unless --torph names a
-// checkout. Prints pass/fail per case; exits 1 on any failure.
+//   bun testbench/testbench.ts [--torph ~/src/torph] [--case <text>]
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 
 const here = dirname(new URL(import.meta.url).pathname);
 const repo = resolve(here, "../..");
 const engineDir = join(repo, "packages/torph-native/cpp/engine");
-const build = join(here, "out/engine-build");
+const build = join(here, "out/testbench-build");
 const driver = join(build, "torph_testbench_driver");
 
 const args = process.argv.slice(2);
@@ -22,7 +19,7 @@ const flag = (n: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}
 type Segment = { id: string; string: string; kind?: string };
 type NumberSegment = { id: string; string: string; kind: "digit" | "symbol" };
 
-// ── Build: the engine library (cmake, as legacy.ts), then this driver against it ──
+// ── Build: the engine library, then this driver against it ──
 function buildDriver() {
   for (const argv of [
     ["-S", engineDir, "-B", build, "-DTORPH_ENGINE_TESTS=ON", "-DCMAKE_BUILD_TYPE=Release"],
@@ -118,8 +115,8 @@ export function engineApi(locale = "en") {
 if (import.meta.main) {
   buildDriver();
   const torph = flag("torph");
-  const source = torph ? join(resolve(torph), "packages/test-cases/src/index.ts") : join(repo, "apps/example/src/test-cases/index.ts");
-  const { CASES, NUMBER_CASES } = (await import(source)) as typeof import("../../apps/example/src/test-cases");
+  const source = torph ? join(resolve(torph), "packages/test-cases/src/index.ts") : join(repo, "packages/test-cases/src/index.ts");
+  const { CASES, NUMBER_CASES } = (await import(source)) as typeof import("../../packages/test-cases/src");
   const only = flag("case")?.toLowerCase();
   const api = engineApi();
   let passed = 0, total = 0;
@@ -139,6 +136,6 @@ if (import.meta.main) {
   };
   run("text", CASES);
   run("number", NUMBER_CASES);
-  console.log(`testbench: ${passed}/${total} (cases from ${torph ? `${torph}` : "apps/example/src/test-cases"})`);
+  console.log(`testbench: ${passed}/${total} (cases from ${torph ? `${torph}` : "torph 0450bb4"})`);
   process.exit(passed === total ? 0 : 1);
 }

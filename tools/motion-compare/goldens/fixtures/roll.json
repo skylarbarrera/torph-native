@@ -1,0 +1,1618 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "roll",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"Monday\" → \"Tuesday\"",
+      "plugins": [
+        "roll()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "Monday"
+        },
+        {
+          "t": 100,
+          "value": "Tuesday"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "value": "width: 60px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 6,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(-90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            },
+            {
+              "opacity": 1,
+              "offset": 0.4
+            },
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            },
+            {
+              "opacity": 1,
+              "offset": 0.6
+            },
+            {
+              "transform": "perspective(12em) rotateX(90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "60px"
+            },
+            {
+              "width": "70px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            4
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            7
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "Tuesday",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Tuesday"
+          },
+          {
+            "el": 7,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        ],
+        "text": "TuesdayTuesday"
+      }
+    },
+    {
+      "label": "\"Monday\" → \"Tuesday\" down",
+      "plugins": [
+        "roll({\"direction\":\"down\"})"
+      ],
+      "pluginOptions": {
+        "direction": "down"
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "Monday"
+        },
+        {
+          "t": 100,
+          "value": "Tuesday"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "value": "width: 60px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 6,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            },
+            {
+              "opacity": 1,
+              "offset": 0.4
+            },
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            },
+            {
+              "opacity": 1,
+              "offset": 0.6
+            },
+            {
+              "transform": "perspective(12em) rotateX(-90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "60px"
+            },
+            {
+              "width": "70px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            4
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            7
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "Tuesday",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Tuesday"
+          },
+          {
+            "el": 7,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        ],
+        "text": "TuesdayTuesday"
+      }
+    },
+    {
+      "label": "interrupt: \"Monday\" → \"Tuesday\" → \"Wednesday\" at t=260",
+      "plugins": [
+        "roll()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "Monday"
+        },
+        {
+          "t": 100,
+          "value": "Tuesday"
+        },
+        {
+          "t": 260,
+          "value": "Wednesday"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Monday"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Monday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "value": "width: 60px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Tuesday"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 6,
+            "role": "text",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(-90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            },
+            {
+              "opacity": 1,
+              "offset": 0.4
+            },
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            },
+            {
+              "opacity": 1,
+              "offset": 0.6
+            },
+            {
+              "transform": "perspective(12em) rotateX(90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "60px"
+            },
+            {
+              "width": "70px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "Wednesday"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "Wednesday"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "Wednesday"
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday",
+            "exiting": true
+          },
+          "value": "width: 70px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000proll\u00002",
+            "kind": "face",
+            "text": "Wednesday"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000proll\u00002",
+            "kind": "face",
+            "text": "Wednesday"
+          },
+          "value": "width: 90px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            8
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000proll\u00002",
+            "kind": "face",
+            "text": "Wednesday"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(-90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            },
+            {
+              "opacity": 1,
+              "offset": 0.4
+            },
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(12em) rotateX(0deg)",
+              "transformOrigin": "50% 50% -0.6em"
+            },
+            {
+              "opacity": 1,
+              "offset": 0.6
+            },
+            {
+              "transform": "perspective(12em) rotateX(90deg)",
+              "transformOrigin": "50% 50% -0.6em",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "70px"
+            },
+            {
+              "width": "90px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 8,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000proll\u00000",
+            "kind": "face",
+            "text": "Monday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000proll\u00001",
+            "kind": "face",
+            "text": "Tuesday",
+            "exiting": true
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            8
+          ]
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 660,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000proll\u00002",
+            "kind": "face",
+            "text": "Wednesday"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "Wednesday"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "Wednesday",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Wednesday"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "Wednesday"
+          }
+        ],
+        "text": "WednesdayWednesday"
+      }
+    }
+  ]
+}

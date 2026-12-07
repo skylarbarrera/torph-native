@@ -1,0 +1,29 @@
+// torph for Jetpack Compose: TorphText, over the core's TorphTextView (../android-core).
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "org.jetbrains.kotlin.plugin.compose"
+
+def ext(name, fallback) { rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback }
+
+android {
+  namespace "torph.compose"
+  compileSdkVersion ext("compileSdkVersion", 36)
+  defaultConfig {
+    minSdkVersion 31
+  }
+  buildFeatures {
+    compose true
+  }
+}
+
+repositories {
+  google()
+  mavenCentral()
+}
+
+dependencies {
+  api project(":torph-core")
+  implementation platform("androidx.compose:compose-bom:2026.09.00")
+  implementation "androidx.compose.ui:ui"
+  implementation "androidx.compose.runtime:runtime"
+}

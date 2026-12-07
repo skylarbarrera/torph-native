@@ -1,0 +1,19 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "react-native",
+  "cxxNamespace": [
+    "torphnative"
+  ],
+  "apple": {
+    "moduleName": "TorphNative"
+  },
+  "android": {
+    "namespace": [
+      "torphnative"
+    ],
+    "cxxLibName": "torphnative"
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}

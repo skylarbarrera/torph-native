@@ -1,0 +1,5945 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "redline",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"the quick brown fox\" → \"the slow brown dog\"",
+      "plugins": [
+        "redline()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "the quick brown fox"
+        },
+        {
+          "t": 100,
+          "value": "the slow brown dog"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "the quick brown fox"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "the quick brown fox"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "the slow brown dog"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "the slow brown dog"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 15,
+            "role": "text",
+            "text": "the slow brown dog"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            4,
+            12,
+            9,
+            10,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "190px"
+            },
+            {
+              "width": "280px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 700,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 700,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 40px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 700,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 210px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 700,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 700,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 700,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4,
+            12,
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 700,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(60px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          },
+          "keyframes": [
+            {
+              "transform": "translate(60px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(60px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          },
+          "keyframes": [
+            {
+              "transform": "translate(100px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(100px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 15,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "280px"
+            },
+            {
+              "width": "180px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 16,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 860,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            12,
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 860,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            12,
+            9,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 13
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 15
+        },
+        {
+          "t": 1100,
+          "type": "cancel",
+          "anim": 15
+        },
+        {
+          "t": 1100,
+          "type": "cancel",
+          "anim": 16
+        },
+        {
+          "t": 1100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " "
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "add",
+          "target": {
+            "el": 16,
+            "role": "text",
+            "text": "the slow brown dog"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "order",
+          "children": [
+            2,
+            16
+          ]
+        },
+        {
+          "t": 1100,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 1100,
+        "a11y": "the slow brown dog",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "the slow brown dog"
+          },
+          {
+            "el": 16,
+            "role": "text",
+            "text": "the slow brown dog"
+          }
+        ],
+        "text": "the slow brown dogthe slow brown dog"
+      }
+    },
+    {
+      "label": "\"alpha beta\\ngamma delta\\nepsilon\" → \"alpha beta\\ngamma omega\\nzeta\\nepsilon\" (multi-line)",
+      "plugins": [
+        "redline()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "alpha beta\ngamma delta\nepsilon"
+        },
+        {
+          "t": 100,
+          "value": "alpha beta\ngamma omega\nzeta\nepsilon"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "alpha beta\ngamma delta\nepsilon"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "alpha beta\ngamma delta\nepsilon"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "alpha beta\ngamma delta\nepsilon"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alpha betagamma deltaepsilon"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "alpha beta\ngamma omega\nzeta\nepsilon"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alpha betagamma deltaepsilon"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00000\u0000\u0000predline\u00002",
+            "text": "alpha beta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "break",
+            "id": "\u0000predline\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "gamma"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "break",
+            "id": "\u0000predline\u00007",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u00008",
+            "text": "epsilon"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00000\u0000\u0000predline\u00002",
+            "text": "alpha beta"
+          },
+          "value": "width: 100px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "gamma"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u00008",
+            "text": "epsilon"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "alpha beta\ngamma omega\nzeta\nepsilon"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 13,
+            "role": "text",
+            "text": "alpha betagamma omegazetaepsilon"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00009",
+            "text": "omega"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000predline\u000010",
+            "text": "zeta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 14,
+            "role": "break",
+            "id": "\u0000predline\u000011",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00009",
+            "text": "omega"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000predline\u000010",
+            "text": "zeta"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            11,
+            6,
+            7,
+            8,
+            4,
+            12,
+            10,
+            14,
+            9
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00009",
+            "text": "omega"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000predline\u000010",
+            "text": "zeta"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u00008",
+            "text": "epsilon"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, -20px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "160px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "60px"
+            },
+            {
+              "height": "80px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 700,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 700,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 20px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 700,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 700,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00009",
+            "text": "omega"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 700,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "160px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 700,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "80px"
+            },
+            {
+              "height": "80px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 860,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "delta",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            11,
+            6,
+            7,
+            4,
+            12,
+            10,
+            14,
+            9
+          ]
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 1100,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 1100,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 1100,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 1100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00000\u0000\u0000predline\u00002",
+            "text": "alpha beta"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "break",
+            "id": "\u0000predline\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "gamma"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " "
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00009",
+            "text": "omega"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "break",
+            "id": "\u0000predline\u00007",
+            "text": ""
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000predline\u000010",
+            "text": "zeta"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 14,
+            "role": "break",
+            "id": "\u0000predline\u000011",
+            "text": ""
+          }
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u00008",
+            "text": "epsilon"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "add",
+          "target": {
+            "el": 15,
+            "role": "text",
+            "text": "alpha betagamma omegazetaepsilon"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "order",
+          "children": [
+            2,
+            15
+          ]
+        },
+        {
+          "t": 1100,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 1100,
+        "a11y": "alpha beta\ngamma omega\nzeta\nepsilon",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "alpha beta\ngamma omega\nzeta\nepsilon"
+          },
+          {
+            "el": 15,
+            "role": "text",
+            "text": "alpha betagamma omegazetaepsilon"
+          }
+        ],
+        "text": "alpha beta\ngamma omega\nzeta\nepsilonalpha betagamma omegazetaepsilon"
+      }
+    },
+    {
+      "label": "interrupt: \"one two\\nthree four\" → \"one 2\\nthree four\" → \"one 2\\nfour\" at t=500",
+      "plugins": [
+        "redline()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "one two\nthree four"
+        },
+        {
+          "t": 100,
+          "value": "one 2\nthree four"
+        },
+        {
+          "t": 500,
+          "value": "one 2\nfour"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "one two\nthree four"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "one two\nthree four"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "one two\nthree four"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "one twothree four"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "one 2\nthree four"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "one twothree four"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u00000",
+            "text": "one"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00001",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "break",
+            "id": "\u0000predline\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00004\u0000\u0000predline\u00006",
+            "text": "three four"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u00000",
+            "text": "one"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00001",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00004\u0000\u0000predline\u00006",
+            "text": "three four"
+          },
+          "value": "width: 100px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "one 2\nthree four"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "one 2three four"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4,
+            9,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "100px"
+            },
+            {
+              "width": "100px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "40px"
+            },
+            {
+              "height": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "update",
+          "value": "one 2\nfour"
+        },
+        {
+          "t": 500,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 500,
+          "type": "morph-start"
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " "
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "four"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000l\u0000predline\u00004\u0000\u0000predline\u00006",
+            "text": "three four"
+          }
+        },
+        {
+          "t": 500,
+          "type": "a11y",
+          "text": "one 2\nfour"
+        },
+        {
+          "t": 500,
+          "type": "transient",
+          "target": {
+            "el": 14,
+            "role": "text",
+            "text": "one 2four"
+          }
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 40px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4,
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "t": 500,
+          "type": "rate",
+          "anim": 2,
+          "rate": 3
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 500,
+          "type": "attr",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u00000",
+            "text": "one"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00001",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "four"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(30px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 500,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer",
+          "id": 3,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 500,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "100px"
+            },
+            {
+              "width": "100px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 500,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "40px"
+            },
+            {
+              "height": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-clear",
+          "id": 2
+        },
+        {
+          "t": 500,
+          "type": "timer",
+          "id": 4,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 620,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 620,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u00002",
+            "text": "two",
+            "exiting": true
+          }
+        },
+        {
+          "t": 620,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "t": 700,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 900,
+          "type": "timer-fire",
+          "id": 4
+        },
+        {
+          "t": 900,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 900,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 900,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 900,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 900,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 1100,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 1100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 1100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true
+          },
+          "value": "position: absolute; pointer-events: none; left: 0px; top: 20px; width: 50px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 1100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 1100,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "\u0000predline\u00005",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 1100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            9,
+            11,
+            13
+          ]
+        },
+        {
+          "t": 1100,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "four"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(60px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 1100,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "100px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 1100,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "40px"
+            },
+            {
+              "height": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u00004",
+            "text": "three",
+            "exiting": true
+          }
+        },
+        {
+          "t": 1260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            9,
+            13
+          ]
+        },
+        {
+          "t": 1500,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 1500,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 1500,
+          "type": "cancel",
+          "anim": 10
+        },
+        {
+          "t": 1500,
+          "type": "cancel",
+          "anim": 11
+        },
+        {
+          "t": 1500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 1500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u00000",
+            "text": "one"
+          }
+        },
+        {
+          "t": 1500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000predline\u00001",
+            "text": " "
+          }
+        },
+        {
+          "t": 1500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u00007",
+            "text": "2"
+          }
+        },
+        {
+          "t": 1500,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "break",
+            "id": "\u0000predline\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 1500,
+          "type": "remove",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "\u0000predline\u00006",
+            "text": "four"
+          }
+        },
+        {
+          "t": 1500,
+          "type": "add",
+          "target": {
+            "el": 15,
+            "role": "text",
+            "text": "one 2four"
+          }
+        },
+        {
+          "t": 1500,
+          "type": "order",
+          "children": [
+            2,
+            15
+          ]
+        },
+        {
+          "t": 1500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 1500,
+        "a11y": "one 2\nfour",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "one 2\nfour"
+          },
+          {
+            "el": 15,
+            "role": "text",
+            "text": "one 2four"
+          }
+        ],
+        "text": "one 2\nfourone 2four"
+      }
+    },
+    {
+      "label": "interrupt: \"the quick brown fox\" → \"the slow brown dog\" → \"a slow dog\" at t=260",
+      "plugins": [
+        "redline()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "the quick brown fox"
+        },
+        {
+          "t": 100,
+          "value": "the slow brown dog"
+        },
+        {
+          "t": 260,
+          "value": "a slow dog"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "the quick brown fox"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "the quick brown fox"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "the slow brown dog"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "the quick brown fox"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "the slow brown dog"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 15,
+            "role": "text",
+            "text": "the slow brown dog"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            4,
+            12,
+            9,
+            10,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-50px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "190px"
+            },
+            {
+              "width": "280px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "a slow dog"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "a slow dog"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 16,
+            "role": "text",
+            "text": "a slow dog"
+          }
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 40px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 90px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 200px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true,
+            "lingering": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 210px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            4,
+            12,
+            9,
+            10,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 260,
+          "type": "rate",
+          "anim": 4,
+          "rate": 5
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-9",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "space-15",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4,
+            12,
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 260,
+          "type": "rate",
+          "anim": 6,
+          "rate": 2
+        },
+        {
+          "t": 260,
+          "type": "rate",
+          "anim": 7,
+          "rate": 5
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "name": "torph-lingering",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 17,
+            "role": "box",
+            "id": "\u0000predline\u0000a",
+            "text": "a"
+          }
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 18,
+            "role": "box",
+            "id": "space-1",
+            "text": " "
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 19,
+            "role": "box",
+            "id": "space-6",
+            "text": " "
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 17,
+            "role": "box",
+            "id": "\u0000predline\u0000a",
+            "text": "a"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 18,
+            "role": "box",
+            "id": "space-1",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 19,
+            "role": "box",
+            "id": "space-6",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            17,
+            18,
+            4,
+            12,
+            9,
+            11,
+            13,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 17,
+            "role": "box",
+            "id": "\u0000predline\u0000a",
+            "text": "a"
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "0% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 0
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "opacity": 1,
+              "offset": 0.2
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#6bdc8b",
+              "offset": 0.7
+            },
+            {
+              "backgroundImage": "linear-gradient(#6bdc8b, #6bdc8b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 100%",
+              "backgroundSize": "100% 0em"
+            }
+          ],
+          "options": {
+            "duration": 1000,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(70px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 15,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 16,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "0% 0.08em",
+              "opacity": "1"
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "offset": 0.21052631578947367
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 1,
+              "offset": 0.7894736842105263
+            },
+            {
+              "backgroundImage": "linear-gradient(#ff6b6b, #ff6b6b)",
+              "backgroundRepeat": "no-repeat",
+              "backgroundPosition": "0 55%",
+              "backgroundSize": "100% 0.08em",
+              "color": "#ff6b6b",
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 760,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 17,
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " ",
+            "exiting": true,
+            "lingering": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(80px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 3,
+          "delay": 600,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 18,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "280px"
+            },
+            {
+              "width": "210px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 19,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 19,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 2
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 4,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 380,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 380,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000predline\u0000quick",
+            "text": "quick",
+            "exiting": true
+          }
+        },
+        {
+          "t": 380,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            17,
+            18,
+            4,
+            12,
+            9,
+            11,
+            13,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 380,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 380,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 380,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "\u0000predline\u0000fox",
+            "text": "fox",
+            "exiting": true
+          }
+        },
+        {
+          "t": 380,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            17,
+            18,
+            4,
+            12,
+            9,
+            13,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 19
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 4
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 15
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 17
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 18
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 18
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 19
+        },
+        {
+          "t": 660,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 700,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 860,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 860,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 860,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 860,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 860,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 110px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 860,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-3",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "space-8",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true
+          },
+          "name": "torph-lingering",
+          "value": null
+        },
+        {
+          "t": 860,
+          "type": "remove",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "space-14",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 860,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            17,
+            18,
+            4,
+            9,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 860,
+          "type": "cancel",
+          "anim": 10
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 20,
+          "target": {
+            "el": 17,
+            "role": "box",
+            "id": "\u0000predline\u0000a",
+            "text": "a"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 21,
+          "target": {
+            "el": 18,
+            "role": "box",
+            "id": "space-1",
+            "text": " "
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 22,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(40px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 23,
+          "target": {
+            "el": 19,
+            "role": "box",
+            "id": "space-6",
+            "text": " "
+          },
+          "keyframes": [
+            {
+              "transform": "translate(110px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 24,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(110px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 860,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 25,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "210px"
+            },
+            {
+              "width": "100px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 860,
+          "type": "animate",
+          "anim": 26,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 1020,
+          "type": "finish",
+          "anim": 13
+        },
+        {
+          "t": 1020,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000predline\u0000the",
+            "text": "the",
+            "exiting": true
+          }
+        },
+        {
+          "t": 1020,
+          "type": "order",
+          "children": [
+            2,
+            17,
+            18,
+            4,
+            9,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 1020,
+          "type": "finish",
+          "anim": 16
+        },
+        {
+          "t": 1020,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000predline\u0000brown",
+            "text": "brown",
+            "exiting": true
+          }
+        },
+        {
+          "t": 1020,
+          "type": "order",
+          "children": [
+            2,
+            17,
+            18,
+            4,
+            19,
+            14
+          ]
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 20
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 21
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 22
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 23
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 24
+        },
+        {
+          "t": 1260,
+          "type": "finish",
+          "anim": 25
+        },
+        {
+          "t": 1260,
+          "type": "cancel",
+          "anim": 25
+        },
+        {
+          "t": 1260,
+          "type": "cancel",
+          "anim": 26
+        },
+        {
+          "t": 1260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 17,
+            "role": "box",
+            "id": "\u0000predline\u0000a",
+            "text": "a"
+          }
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 18,
+            "role": "box",
+            "id": "space-1",
+            "text": " "
+          }
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000predline\u0000slow",
+            "text": "slow"
+          }
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 19,
+            "role": "box",
+            "id": "space-6",
+            "text": " "
+          }
+        },
+        {
+          "t": 1260,
+          "type": "remove",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "\u0000predline\u0000dog",
+            "text": "dog"
+          }
+        },
+        {
+          "t": 1260,
+          "type": "add",
+          "target": {
+            "el": 20,
+            "role": "text",
+            "text": "a slow dog"
+          }
+        },
+        {
+          "t": 1260,
+          "type": "order",
+          "children": [
+            2,
+            20
+          ]
+        },
+        {
+          "t": 1260,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 1260,
+        "a11y": "a slow dog",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "a slow dog"
+          },
+          {
+            "el": 20,
+            "role": "text",
+            "text": "a slow dog"
+          }
+        ],
+        "text": "a slow doga slow dog"
+      }
+    }
+  ]
+}

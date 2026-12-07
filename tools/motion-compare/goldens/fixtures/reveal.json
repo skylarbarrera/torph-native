@@ -1,0 +1,2861 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "reveal",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"1234\" → \"5678\"",
+      "plugins": [
+        "reveal()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "1234"
+        },
+        {
+          "t": 100,
+          "value": "5678"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "1234"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "1234"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "5678"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "5678"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "5678"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 0,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "2"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 32,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "3"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "3"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 64,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "4"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "4"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 96,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "40px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 366.6666666666667,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 398.66666666666674,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 430.66666666666674,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 462.66666666666674,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "5678"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "5678",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "5678"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "5678"
+          }
+        ],
+        "text": "56785678"
+      }
+    },
+    {
+      "label": "\"secret\" → \"public\"",
+      "plugins": [
+        "reveal()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "secret"
+        },
+        {
+          "t": 100,
+          "value": "public"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "secret"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "secret"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "secret"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "secret"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "public"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "secret"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "s"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "s"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "public"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "public"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "s"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "s"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 0,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "e"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "e"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 32,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "c"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "c"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 64,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "r"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "r"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 96,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "e"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "e"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 128,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "t"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "t"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 160,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "60px"
+            },
+            {
+              "width": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "p"
+          }
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "p"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          }
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          }
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 361.33333333333337,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 361.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 361.33333333333337,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 366.6666666666667,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 398.66666666666674,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 430.66666666666674,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 462.66666666666674,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 494.66666666666674,
+          "type": "finish",
+          "anim": 13
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "p"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "u"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "b"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000preveal\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000preveal\u00005",
+            "text": "c"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "public"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 526.6666666666667,
+        "a11y": "public",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "public"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "public"
+          }
+        ],
+        "text": "publicpublic"
+      }
+    },
+    {
+      "label": "interrupt: \"1234\" → \"5678\" → \"9012\" at t=260",
+      "plugins": [
+        "reveal()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "1234"
+        },
+        {
+          "t": 100,
+          "value": "5678"
+        },
+        {
+          "t": 260,
+          "value": "9012"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "1234"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "1234"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "5678"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "1234"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "5678"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "5678"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "1"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 0,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "2"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 32,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "3"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "3"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 64,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "4"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "4"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 96,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "40px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "9012"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "9012"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "9012"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "0"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "0"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "1"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "1"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "2"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "2"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "5"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 0,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "6"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 32,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "7"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 64,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "8"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateY(90deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "delay": 96,
+            "easing": "ease-in"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "40px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 12,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 13,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 265.33333333333337,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 297.33333333333337,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 329.33333333333337,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 366.6666666666667,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "9"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "9"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 425.33333333333337,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 425.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "0"
+          }
+        },
+        {
+          "t": 425.33333333333337,
+          "type": "animate",
+          "anim": 15,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "0"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 457.33333333333337,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 457.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "1"
+          }
+        },
+        {
+          "t": 457.33333333333337,
+          "type": "animate",
+          "anim": 16,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "1"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 489.33333333333337,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 489.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "2"
+          }
+        },
+        {
+          "t": 489.33333333333337,
+          "type": "animate",
+          "anim": 17,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "perspective(20em) rotateY(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 13
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 558.6666666666667,
+          "type": "finish",
+          "anim": 15
+        },
+        {
+          "t": 590.6666666666667,
+          "type": "finish",
+          "anim": 16
+        },
+        {
+          "t": 622.6666666666667,
+          "type": "finish",
+          "anim": 17
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000preveal\u00000",
+            "text": "9"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000preveal\u00001",
+            "text": "0"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000preveal\u00002",
+            "text": "1"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000preveal\u00003",
+            "text": "2"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "9012"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            10
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "9012",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "9012"
+          },
+          {
+            "el": 10,
+            "role": "text",
+            "text": "9012"
+          }
+        ],
+        "text": "90129012"
+      }
+    }
+  ]
+}

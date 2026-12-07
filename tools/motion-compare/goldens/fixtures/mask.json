@@ -1,0 +1,4462 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "mask",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"hello world\" → \"hello there\"",
+      "plugins": [
+        "mask()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "translateY(20px)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 600,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 600,
+        "a11y": "hello there",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "hello there"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        ],
+        "text": "hello therehello there"
+      }
+    },
+    {
+      "label": "\"hello world\" → \"hello there\" tilt 30",
+      "plugins": [
+        "mask({\"tilt\":30})"
+      ],
+      "pluginOptions": {
+        "tilt": 30
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translateY(20px) rotateX(-30deg)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "perspective(10em) translateY(-20px) rotateX(30deg)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 600,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 600,
+        "a11y": "hello there",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "hello there"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        ],
+        "text": "hello therehello there"
+      }
+    },
+    {
+      "label": "\"hello world\" → \"hello there\" from left",
+      "plugins": [
+        "mask({\"from\":\"left\"})"
+      ],
+      "pluginOptions": {
+        "from": "left"
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "clipPath": "inset(0 0 0 0)"
+            },
+            {
+              "clipPath": "inset(0 0 0 0)"
+            }
+          ],
+          "options": {
+            "duration": 500
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "translateX(calc(-100% + -0.2em))",
+              "transformOrigin": "100% 50%"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "100% 50%"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "clipPath": "inset(0 0 0 0)"
+            },
+            {
+              "clipPath": "inset(0 0 0 0)"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "0 50%"
+            },
+            {
+              "transform": "translateX(calc(100% + 0.2em))",
+              "transformOrigin": "0 50%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 600,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 600,
+        "a11y": "hello there",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "hello there"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        ],
+        "text": "hello therehello there"
+      }
+    },
+    {
+      "label": "\"hello world\" → \"hello there\" from right",
+      "plugins": [
+        "mask({\"from\":\"right\"})"
+      ],
+      "pluginOptions": {
+        "from": "right"
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "clipPath": "inset(0 0 0 0)"
+            },
+            {
+              "clipPath": "inset(0 0 0 0)"
+            }
+          ],
+          "options": {
+            "duration": 500
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "translateX(calc(100% + 0.2em))",
+              "transformOrigin": "0 50%"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "0 50%"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "clipPath": "inset(0 0 0 0)"
+            },
+            {
+              "clipPath": "inset(0 0 0 0)"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "100% 50%"
+            },
+            {
+              "transform": "translateX(calc(-100% + -0.2em))",
+              "transformOrigin": "100% 50%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 600,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 600,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 600,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 600,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 600,
+        "a11y": "hello there",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "hello there"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "hello there"
+          }
+        ],
+        "text": "hello therehello there"
+      }
+    },
+    {
+      "label": "\"one\\ntwo\" → \"one\\nthree\" cascade line",
+      "plugins": [
+        "mask({\"cascade\":\"line\"})"
+      ],
+      "pluginOptions": {
+        "cascade": "line"
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "one\ntwo"
+        },
+        {
+          "t": 100,
+          "value": "one\nthree"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "one\ntwo"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "one\ntwo"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "one\ntwo"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "onetwo"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "one\nthree"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "onetwo"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "one",
+            "text": "one"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "newline-3",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "two",
+            "text": "two",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "one",
+            "text": "one"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "two",
+            "text": "two",
+            "exiting": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 0px; top: 20px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "one\nthree"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "onethree"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "two",
+            "text": "two",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "one",
+            "text": "one"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "three",
+            "text": "three"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "three",
+            "text": "three"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            8,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "three",
+            "text": "three"
+          },
+          "keyframes": [
+            {
+              "transform": "translateY(20px)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 148,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "two",
+            "text": "two",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "30px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "40px"
+            },
+            {
+              "height": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "two",
+            "text": "two",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            8,
+            7
+          ]
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 648,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 648,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "one",
+            "text": "one"
+          }
+        },
+        {
+          "t": 648,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "newline-3",
+            "text": ""
+          }
+        },
+        {
+          "t": 648,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "three",
+            "text": "three"
+          }
+        },
+        {
+          "t": 648,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "onethree"
+          }
+        },
+        {
+          "t": 648,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 648,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 648,
+        "a11y": "one\nthree",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "one\nthree"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "onethree"
+          }
+        ],
+        "text": "one\nthreeonethree"
+      }
+    },
+    {
+      "label": "interrupt: \"hello world\" → \"hello there\" → \"goodbye\" at t=260",
+      "plugins": [
+        "mask()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        },
+        {
+          "t": 260,
+          "value": "goodbye"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "translateY(20px)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "goodbye"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "goodbye"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 13,
+            "role": "text",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 50px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 11,
+            "role": "mover",
+            "id": "goodbye",
+            "text": "goodbye"
+          },
+          "keyframes": [
+            {
+              "transform": "translateY(20px)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 14,
+            "role": "mover",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 15,
+            "role": "mover",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "translateY(-20px)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "70px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 10,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            12
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 760,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 760,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 760,
+          "type": "add",
+          "target": {
+            "el": 16,
+            "role": "text",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 760,
+          "type": "order",
+          "children": [
+            2,
+            16
+          ]
+        },
+        {
+          "t": 760,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 760,
+        "a11y": "goodbye",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "goodbye"
+          },
+          {
+            "el": 16,
+            "role": "text",
+            "text": "goodbye"
+          }
+        ],
+        "text": "goodbyegoodbye"
+      }
+    },
+    {
+      "label": "interrupt: \"hello world\" → \"hello there\" → \"goodbye\" at t=260",
+      "plugins": [
+        "mask({\"tilt\":30})"
+      ],
+      "pluginOptions": {
+        "tilt": 30
+      },
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "hello there"
+        },
+        {
+          "t": 260,
+          "value": "goodbye"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "hello there"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "hello there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello"
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "name": "torph-slot",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translateY(20px) rotateX(-30deg)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "mover",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "perspective(10em) translateY(-20px) rotateX(30deg)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "goodbye"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "goodbye"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 13,
+            "role": "text",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 50px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          },
+          "value": "width: 70px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 11,
+            "role": "mover",
+            "id": "goodbye",
+            "text": "goodbye"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translateY(20px) rotateX(-30deg)",
+              "transformOrigin": "50% 0"
+            },
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 0"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "delay": 100,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 14,
+            "role": "mover",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "perspective(10em) translateY(-20px) rotateX(30deg)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 15,
+            "role": "mover",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(10em) translate(0px, 0px) rotateX(0deg) rotateY(0deg)",
+              "transformOrigin": "50% 100%"
+            },
+            {
+              "transform": "perspective(10em) translateY(-20px) rotateX(30deg)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 4,
+            "role": "mover",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          },
+          "keyframes": [
+            {
+              "transform": "",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "perspective(10em) translateY(-20px) rotateX(30deg)",
+              "transformOrigin": "50% 100%"
+            }
+          ],
+          "options": {
+            "duration": 160,
+            "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "70px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 10,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "world",
+            "text": "world",
+            "exiting": true
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello",
+            "text": "hello",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-5",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            8,
+            12
+          ]
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 420,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "there",
+            "text": "there",
+            "exiting": true
+          }
+        },
+        {
+          "t": 420,
+          "type": "order",
+          "children": [
+            2,
+            12
+          ]
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 760,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 760,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "goodbye",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 760,
+          "type": "add",
+          "target": {
+            "el": 16,
+            "role": "text",
+            "text": "goodbye"
+          }
+        },
+        {
+          "t": 760,
+          "type": "order",
+          "children": [
+            2,
+            16
+          ]
+        },
+        {
+          "t": 760,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 760,
+        "a11y": "goodbye",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "goodbye"
+          },
+          {
+            "el": 16,
+            "role": "text",
+            "text": "goodbye"
+          }
+        ],
+        "text": "goodbyegoodbye"
+      }
+    }
+  ]
+}

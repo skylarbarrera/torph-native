@@ -1,0 +1,19 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "sha256": {
+    "packages/test-cases/src/verify.ts": "34ffdcdcb85c200d656ead3918242ee5ded7259b75e00da3132e3f889d26aa62",
+    "packages/test-cases/src/number-cases.ts": "88662962de3db52ecc208fe98f28b138f5d02818bea4fef8553ab414278db437",
+    "packages/test-cases/src/types.ts": "6610afacee289c1838011d0071da2bc028c98ce39966f392ef54ac40f3d90c2b",
+    "packages/test-cases/src/cases.ts": "d32145ae3bd7361ccd81ca1d27f6e49fb41f7166a05f86257aa42b44e428085f",
+    "packages/test-cases/src/number-verify.ts": "bbe0be8bc6bbda6d8071c24683e3fe4245175c347f222638bc59fcbe48eeba51",
+    "packages/test-cases/src/index.ts": "bd4631682116c15895c901cdd234c6df7dad43a59044f4c90e8514547594b61b",
+    "packages/torph/src/lib/text-morph/utils/diff.ts": "0f3661ac463b8ff093b9916752a91774a15717ae981f48778e0365d3d3ed4e79",
+    "packages/torph/src/lib/text-morph/utils/segment.ts": "d0a9ecc4e376f70fe7da1cbe3dc1eeb16b023c9d7457cb463a025121fbc5a769",
+    "packages/torph/src/lib/text-morph/utils/number.ts": "55a2c29dafd6c281cd4195530fdf256db91119ec6619f1eae22939e2c247a7a0",
+    "packages/torph/src/lib/utils/lcs.ts": "4a95e7a520173b3ce3284379a60419bf5969c0abf2da64205d132e73471435c9",
+    "packages/torph/src/lib/text-morph/plugin.ts": "fdd3e4b1bbc565de7b091d64a688c154653f9b50f74ac7b0f9612bfeb5c35855",
+    "packages/torph/src/lib/text-morph/plugins/index.ts": "58bd63cea02bb364c77430196c473fc81abf45d0e292b31c190384792291e4ab",
+    "packages/torph/src/lib/text-morph/plugins/numbers.ts": "77179f82558d0f4dd0e05405e23621db0f920e1073a19e61ed8bc35d7a480ed8",
+    "packages/torph/src/lib/text-morph/plugins/groups.ts": "87ccbad57def8f68c8d35efe683ddb0be76e4f23930a73746041c0d85810a01d"
+  }
+}

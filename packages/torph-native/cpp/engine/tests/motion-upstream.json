@@ -1,0 +1,8 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "sha256": {
+    "packages/torph/src/lib/utils/easing.ts": "4dedae4cb399aea47feaae963a675fc5ac98811543f77e6f2312b093946bf711",
+    "packages/torph/src/lib/utils/animate.ts": "8ed47499bcccc440c12c64e0c2289497959bbc61b9346d4f19baeccb7d5025fc",
+    "packages/torph/src/lib/utils/spring.ts": "e2ee35d210a7ad7bf6ec06c32d88d39ce3578ce828b756077785389e5dacacc8"
+  }
+}

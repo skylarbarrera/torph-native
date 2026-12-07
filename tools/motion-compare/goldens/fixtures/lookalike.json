@@ -1,0 +1,2459 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "lookalike",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"Hello\" → \"Help!\"",
+      "plugins": [
+        "lookalike()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "Hello"
+        },
+        {
+          "t": 100,
+          "value": "Help!"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Hello"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Hello"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Help!"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Help!"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "Help!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 0,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 45,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 3,
+          "delay": 90,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 4,
+          "delay": 22.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 5,
+          "delay": 67.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 6,
+          "delay": 112.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 7,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 122.5,
+          "type": "timer-fire",
+          "id": 4
+        },
+        {
+          "t": 122.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "°"
+          }
+        },
+        {
+          "t": 145,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 145,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "P"
+          }
+        },
+        {
+          "t": 167.5,
+          "type": "timer-fire",
+          "id": 5
+        },
+        {
+          "t": 167.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 190,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 190,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "p"
+          }
+        },
+        {
+          "t": 212.5,
+          "type": "timer-fire",
+          "id": 6
+        },
+        {
+          "t": 212.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 7
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "p"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "Help!"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "Help!",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Help!"
+          },
+          {
+            "el": 8,
+            "role": "text",
+            "text": "Help!"
+          }
+        ],
+        "text": "Help!Help!"
+      }
+    },
+    {
+      "label": "\"S0LID\" → \"50L1D\"",
+      "plugins": [
+        "lookalike()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "S0LID"
+        },
+        {
+          "t": 100,
+          "value": "50L1D"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "S0LID"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "S0LID"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "S0LID"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "S0LID"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "50L1D"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "S0LID"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "S"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "0L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "D"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "S"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "0L"
+          },
+          "value": "width: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "D"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "50L1D"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "50L1D"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "S"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 0,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "I"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 22.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 3,
+          "delay": 67.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 4,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 122.5,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 122.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 167.5,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 167.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 4
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "5"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "0L"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "D"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "50L1D"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "50L1D",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "50L1D"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "50L1D"
+          }
+        ],
+        "text": "50L1D50L1D"
+      }
+    },
+    {
+      "label": "\"ok\" → \"okay\"",
+      "plugins": [
+        "lookalike()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "ok"
+        },
+        {
+          "t": 100,
+          "value": "okay"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "ok"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "ok"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "ok"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "ok"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "okay"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "ok"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001",
+            "text": "ok"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001",
+            "text": "ok"
+          },
+          "value": "width: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "okay"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "okay"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "@"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "y"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "@"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "y"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "@"
+          }
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "@"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 45,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "+"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "+"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 133.33333333333334,
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 67.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "20px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 3,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 145,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 145,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "a"
+          }
+        },
+        {
+          "t": 167.5,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 167.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "y"
+          }
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 233.33333333333334,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001",
+            "text": "ok"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "a"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "y"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "okay"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "okay",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "okay"
+          },
+          {
+            "el": 8,
+            "role": "text",
+            "text": "okay"
+          }
+        ],
+        "text": "okayokay"
+      }
+    },
+    {
+      "label": "interrupt: \"Hello\" → \"Help!\" → \"Jello\" at t=260",
+      "plugins": [
+        "lookalike()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "Hello"
+        },
+        {
+          "t": 100,
+          "value": "Help!"
+        },
+        {
+          "t": 260,
+          "value": "Jello"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Hello"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Hello"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Help!"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Help!"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "Help!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 0,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 2,
+          "delay": 45,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 3,
+          "delay": 90,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 4,
+          "delay": 22.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 5,
+          "delay": 67.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 6,
+          "delay": 112.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 7,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 122.5,
+          "type": "timer-fire",
+          "id": 4
+        },
+        {
+          "t": 122.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "°"
+          }
+        },
+        {
+          "t": 145,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 145,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "P"
+          }
+        },
+        {
+          "t": 167.5,
+          "type": "timer-fire",
+          "id": 5
+        },
+        {
+          "t": 167.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 190,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 190,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "p"
+          }
+        },
+        {
+          "t": 212.5,
+          "type": "timer-fire",
+          "id": 6
+        },
+        {
+          "t": 212.5,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "Jello"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "J"
+          }
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000plookalike\u00001",
+            "text": "e"
+          }
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "l"
+          }
+        },
+        {
+          "t": 260,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000l\u0000plookalike\u00000\u0000\u0000plookalike\u00001\u0000\u0000plookalike\u00002",
+            "text": "Hel"
+          }
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "Jello"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "Jello"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "J"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "p"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "p"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "J"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000plookalike\u00001",
+            "text": "e"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            8,
+            9,
+            10,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 8,
+          "delay": 67.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 9,
+          "delay": 112.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 10,
+          "delay": 157.5,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "!"
+          }
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 11,
+          "delay": 90,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 12,
+          "delay": 135,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 13,
+          "delay": 180,
+          "site": "plugins/lookalike/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 3,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 4,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 7
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 14,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 327.5,
+          "type": "timer-fire",
+          "id": 8
+        },
+        {
+          "t": 327.5,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "P"
+          }
+        },
+        {
+          "t": 350,
+          "type": "timer-fire",
+          "id": 11
+        },
+        {
+          "t": 350,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "i"
+          }
+        },
+        {
+          "t": 372.5,
+          "type": "timer-fire",
+          "id": 9
+        },
+        {
+          "t": 372.5,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "1"
+          }
+        },
+        {
+          "t": 395,
+          "type": "timer-fire",
+          "id": 12
+        },
+        {
+          "t": 395,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "°"
+          }
+        },
+        {
+          "t": 417.5,
+          "type": "timer-fire",
+          "id": 10
+        },
+        {
+          "t": 417.5,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 440,
+          "type": "timer-fire",
+          "id": 13
+        },
+        {
+          "t": 440,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          }
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 14
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "\u0000plookalike\u00000",
+            "text": "J"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "\u0000plookalike\u00001",
+            "text": "e"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "\u0000plookalike\u00002",
+            "text": "l"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000plookalike\u00003",
+            "text": "l"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000plookalike\u00004",
+            "text": "o"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "text",
+            "text": "Jello"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            12
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "Jello",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Jello"
+          },
+          {
+            "el": 12,
+            "role": "text",
+            "text": "Jello"
+          }
+        ],
+        "text": "JelloJello"
+      }
+    }
+  ]
+}

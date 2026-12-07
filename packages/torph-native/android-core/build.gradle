@@ -1,0 +1,63 @@
+// torph's core for Android apps: TorphTextView (torph.core) and the engine (libtorphcore.so).
+// No React Native. The React Native module builds on it (../android).
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath "com.android.tools.build:gradle:9.3.1"
+  }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+
+def ext(name, fallback) { rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback }
+
+android {
+  namespace "torph.core"
+  compileSdkVersion ext("compileSdkVersion", 36)
+  ndkVersion ext("ndkVersion", "27.1.12297006")
+
+  defaultConfig {
+    // TextRunShaper, the NDK's ICU and RenderEffect blur.
+    minSdkVersion 31
+    targetSdkVersion ext("targetSdkVersion", 36)
+    externalNativeBuild {
+      cmake {
+        cppFlags "-frtti -fexceptions -Wall -Wextra"
+        // As React Native's library builds it: debug builds run the engine at speed too.
+        buildTypes {
+          debug { cppFlags "-O1 -g" }
+          release { cppFlags "-O2" }
+        }
+        arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        if (rootProject.hasProperty("reactNativeArchitectures")) {
+          abiFilters(*rootProject.property("reactNativeArchitectures").split(","))
+        }
+      }
+    }
+  }
+
+  externalNativeBuild {
+    cmake {
+      path "CMakeLists.txt"
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+repositories {
+  google()
+  mavenCentral()
+}
+
+dependencies {
+  // React Native's own <Text> is an AppCompatTextView; the core draws with the same.
+  implementation "androidx.appcompat:appcompat:1.7.0"
+}

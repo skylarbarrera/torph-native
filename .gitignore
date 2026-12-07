@@ -74,3 +74,10 @@ android/generated
 
 # React Native Nitro Modules
 nitrogen/
+
+# tools/motion-compare
+tools/motion-compare/out/
+packages/torph-native/cpp/engine/build-compare/
+# Local only, never published: faces we may not ship and the Skia bench (apps/example/src/local.ts).
+apps/example/local/
+apps/example/src/app-skia/

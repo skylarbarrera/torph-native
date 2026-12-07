@@ -1,0 +1,2288 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "rows",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"alpha\\nbeta\\ngamma\" → \"gamma\\nalpha\\nbeta\" (reorder)",
+      "plugins": [
+        "rows()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "alpha\nbeta\ngamma"
+        },
+        {
+          "t": 100,
+          "value": "gamma\nalpha\nbeta"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "alpha\nbeta\ngamma"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "alpha\nbeta\ngamma"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "alpha\nbeta\ngamma"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alphabetagamma"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "gamma\nalpha\nbeta"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alphabetagamma"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "gamma"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "gamma"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "gamma\nalpha\nbeta"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "gammaalphabeta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "gamma"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            7,
+            5,
+            8,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "gamma"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 40px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, -20px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, -20px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "60px"
+            },
+            {
+              "height": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "gamma"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "gammaalphabeta"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            10
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "gamma\nalpha\nbeta",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "gamma\nalpha\nbeta"
+          },
+          {
+            "el": 10,
+            "role": "text",
+            "text": "gammaalphabeta"
+          }
+        ],
+        "text": "gamma\nalpha\nbetagammaalphabeta"
+      }
+    },
+    {
+      "label": "\"alpha\\nbeta\" → \"alpha\\nbeta\\ndelta\" (row added)",
+      "plugins": [
+        "rows()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "alpha\nbeta"
+        },
+        {
+          "t": 100,
+          "value": "alpha\nbeta\ndelta"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "alpha\nbeta"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "alpha\nbeta"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "alpha\nbeta"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alphabeta"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "alpha\nbeta\ndelta"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "alphabeta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "alpha\nbeta\ndelta"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "alphabetadelta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "delta"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "delta"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            7,
+            5,
+            9,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "40px"
+            },
+            {
+              "height": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "alpha"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "beta"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "delta"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "alphabetadelta"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            10
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "alpha\nbeta\ndelta",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "alpha\nbeta\ndelta"
+          },
+          {
+            "el": 10,
+            "role": "text",
+            "text": "alphabetadelta"
+          }
+        ],
+        "text": "alpha\nbeta\ndeltaalphabetadelta"
+      }
+    },
+    {
+      "label": "\"one\\ntwo\\nthree\" → \"one\\nthree\" (row removed)",
+      "plugins": [
+        "rows()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "one\ntwo\nthree"
+        },
+        {
+          "t": 100,
+          "value": "one\nthree"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "one\ntwo\nthree"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "one\ntwo\nthree"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "one\ntwo\nthree"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "onetwothree"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "one\nthree"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "onetwothree"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "one"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "two",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "three"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "one"
+          },
+          "value": "width: 30px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "two",
+            "exiting": true
+          },
+          "value": "width: 30px; position: absolute; pointer-events: none; left: 0px; top: 20px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "three"
+          },
+          "value": "width: 50px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "one\nthree"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "onethree"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "two",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "one"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "three"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            7,
+            6,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "three"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 20px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "two",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            7,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "60px"
+            },
+            {
+              "height": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "one"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "three"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "onethree"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            10
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "one\nthree",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "one\nthree"
+          },
+          {
+            "el": 10,
+            "role": "text",
+            "text": "onethree"
+          }
+        ],
+        "text": "one\nthreeonethree"
+      }
+    },
+    {
+      "label": "interrupt: \"a\\nb\\nc\" → \"c\\nb\\na\" → \"b\\na\\nc\" at t=260",
+      "plugins": [
+        "rows()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "a\nb\nc"
+        },
+        {
+          "t": 100,
+          "value": "c\nb\na"
+        },
+        {
+          "t": 260,
+          "value": "b\na\nc"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "a\nb\nc"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "a\nb\nc"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "a\nb\nc"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "abc"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "c\nb\na"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "abc"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "c\nb\na"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "cba"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            7,
+            6,
+            8,
+            5
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 40px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, -40px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "10px"
+            },
+            {
+              "width": "10px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "60px"
+            },
+            {
+              "height": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "b\na\nc"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "b\na\nc"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "bac"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "name": "torph-kind",
+          "value": "row"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            6,
+            7,
+            5,
+            8,
+            4
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 20px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 20px)",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, -40px)",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "10px"
+            },
+            {
+              "width": "10px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 8,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "60px"
+            },
+            {
+              "height": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 9,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 9
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000prows\u00002",
+            "kind": "row",
+            "text": "b"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "break",
+            "id": "\u0000prows\u00001",
+            "text": ""
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000prows\u00000",
+            "kind": "row",
+            "text": "a"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "break",
+            "id": "\u0000prows\u00003",
+            "text": ""
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000prows\u00004",
+            "kind": "row",
+            "text": "c"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "bac"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "b\na\nc",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "b\na\nc"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "bac"
+          }
+        ],
+        "text": "b\na\ncbac"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3390 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "flap",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"NYC\" → \"LAX\"",
+      "plugins": [
+        "flap()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "NYC"
+        },
+        {
+          "t": 100,
+          "value": "LAX"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "NYC"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "NYC"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "LAX"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "LAX"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "LAX"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "30px"
+            },
+            {
+              "width": "30px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "G"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "G"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "7"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "S"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "S"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "H"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "H"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "8"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "8"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "T"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "T"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "I"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "I"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "9"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "9"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "U"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "U"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "J"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "J"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": ":"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": ":"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "V"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "V"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "K"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "animate",
+          "anim": 15,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "K"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "finish",
+          "anim": 13
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": " "
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "animate",
+          "anim": 16,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": " "
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "W"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "animate",
+          "anim": 17,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "W"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "finish",
+          "anim": 15
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "animate",
+          "anim": 18,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "finish",
+          "anim": 16
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "animate",
+          "anim": 19,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "finish",
+          "anim": 17
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "animate",
+          "anim": 20,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "finish",
+          "anim": 18
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "finish",
+          "anim": 19
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "finish",
+          "anim": 20
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "LAX"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "order",
+          "children": [
+            2,
+            8
+          ]
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500.0000000000001,
+        "a11y": "LAX",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "LAX"
+          },
+          {
+            "el": 8,
+            "role": "text",
+            "text": "LAX"
+          }
+        ],
+        "text": "LAXLAX"
+      }
+    },
+    {
+      "label": "\"GATE 12\" → \"GATE 7\"",
+      "plugins": [
+        "flap()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "GATE 12"
+        },
+        {
+          "t": 100,
+          "value": "GATE 7"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "GATE 12"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "GATE 12"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "GATE 12"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "GATE 12"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "GATE 7"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "GATE 12"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000pflap\u00000\u0000\u0000pflap\u00001\u0000\u0000pflap\u00002\u0000\u0000pflap\u00003",
+            "text": "GATE"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-4",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00005",
+            "text": "2",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000pflap\u00000\u0000\u0000pflap\u00001\u0000\u0000pflap\u00002\u0000\u0000pflap\u00003",
+            "text": "GATE"
+          },
+          "value": "width: 40px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-4",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00005",
+            "text": "2",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 60px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "GATE 7"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "GATE 7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00005",
+            "text": "2",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00005",
+            "text": "2",
+            "exiting": true
+          },
+          "keyframes": {
+            "transform": "perspective(20em) rotateX(90deg)",
+            "opacity": 0,
+            "offset": 1
+          },
+          "options": {
+            "duration": 200,
+            "easing": "ease-in",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "70px"
+            },
+            {
+              "width": "60px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "2"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "2"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "3"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "3"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "4"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "4"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 300,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 300,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00005",
+            "text": "2",
+            "exiting": true
+          }
+        },
+        {
+          "t": 300,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "5"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "5"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "6"
+          }
+        },
+        {
+          "t": 366.66666666666674,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "6"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          }
+        },
+        {
+          "t": 433.3333333333334,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000l\u0000pflap\u00000\u0000\u0000pflap\u00001\u0000\u0000pflap\u00002\u0000\u0000pflap\u00003",
+            "text": "GATE"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "space-4",
+            "text": " "
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "\u0000pflap\u00004",
+            "text": "7"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "GATE 7"
+          }
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 500.0000000000001,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500.0000000000001,
+        "a11y": "GATE 7",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "GATE 7"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "GATE 7"
+          }
+        ],
+        "text": "GATE 7GATE 7"
+      }
+    },
+    {
+      "label": "interrupt: \"NYC\" → \"LAX\" → \"SFO\" at t=260",
+      "plugins": [
+        "flap()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "NYC"
+        },
+        {
+          "t": 100,
+          "value": "LAX"
+        },
+        {
+          "t": 260,
+          "value": "SFO"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "NYC"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "NYC"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "LAX"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "NYC"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "LAX"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "LAX"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "X"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "30px"
+            },
+            {
+              "width": "30px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "G"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "G"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "7"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "7"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "S"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "S"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "H"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "H"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "8"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "8"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "T"
+          }
+        },
+        {
+          "t": 166.66666666666669,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "T"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "I"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "I"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "9"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "9"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "U"
+          }
+        },
+        {
+          "t": 233.33333333333337,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "U"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "SFO"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "SFO"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "SFO"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "S"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "S"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "F"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "F"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "O"
+          },
+          "value": "width: 10px; clip-path: inset(0); backface-visibility: hidden;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "O"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 1
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "30px"
+            },
+            {
+              "width": "30px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 12,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 13,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "N"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 14,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "N"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "B"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 15,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "B"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 80,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "J"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 16,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "J"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 300.00000000000006,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "finish",
+          "anim": 14
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "O"
+          }
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "animate",
+          "anim": 17,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "O"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "finish",
+          "anim": 16
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "K"
+          }
+        },
+        {
+          "t": 326.6666666666667,
+          "type": "animate",
+          "anim": 18,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "K"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 340,
+          "type": "finish",
+          "anim": 15
+        },
+        {
+          "t": 340,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "C"
+          }
+        },
+        {
+          "t": 340,
+          "type": "animate",
+          "anim": 19,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "C"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 80,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "finish",
+          "anim": 17
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "P"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "animate",
+          "anim": 20,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "P"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "finish",
+          "anim": 18
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "L"
+          }
+        },
+        {
+          "t": 393.33333333333337,
+          "type": "animate",
+          "anim": 21,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "L"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 420,
+          "type": "finish",
+          "anim": 19
+        },
+        {
+          "t": 420,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "D"
+          }
+        },
+        {
+          "t": 420,
+          "type": "animate",
+          "anim": 22,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "D"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 80,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "finish",
+          "anim": 20
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "Q"
+          }
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "animate",
+          "anim": 23,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "Q"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "finish",
+          "anim": 21
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "M"
+          }
+        },
+        {
+          "t": 460.00000000000006,
+          "type": "animate",
+          "anim": 24,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "M"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 13
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 22
+        },
+        {
+          "t": 500,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "E"
+          }
+        },
+        {
+          "t": 500,
+          "type": "animate",
+          "anim": 25,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "E"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 80,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "finish",
+          "anim": 23
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "R"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "animate",
+          "anim": 26,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "R"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "finish",
+          "anim": 24
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "N"
+          }
+        },
+        {
+          "t": 526.6666666666667,
+          "type": "animate",
+          "anim": 27,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "N"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 580,
+          "type": "finish",
+          "anim": 25
+        },
+        {
+          "t": 580,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "F"
+          }
+        },
+        {
+          "t": 580,
+          "type": "animate",
+          "anim": 28,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "F"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 80,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "finish",
+          "anim": 26
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "S"
+          }
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "animate",
+          "anim": 29,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "S"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "finish",
+          "anim": 27
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "O"
+          }
+        },
+        {
+          "t": 593.3333333333334,
+          "type": "animate",
+          "anim": 30,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "O"
+          },
+          "keyframes": [
+            {
+              "transform": "perspective(20em) rotateX(-90deg)"
+            },
+            {
+              "transform": "perspective(20em) rotateX(0deg)"
+            }
+          ],
+          "options": {
+            "duration": 66.66666666666667,
+            "easing": "ease-out",
+            "composite": "add"
+          }
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 28
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 29
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 30
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "\u0000pflap\u00000",
+            "text": "S"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000pflap\u00001",
+            "text": "F"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "\u0000pflap\u00002",
+            "text": "O"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "SFO"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "SFO",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "SFO"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "SFO"
+          }
+        ],
+        "text": "SFOSFO"
+      }
+    }
+  ]
+}

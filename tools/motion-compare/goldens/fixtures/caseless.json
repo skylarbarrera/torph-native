@@ -1,0 +1,3097 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "caseless",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"hello world\" → \"Hello World\" (case only)",
+      "plugins": [
+        "caseless()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello world"
+        },
+        {
+          "t": 100,
+          "value": "Hello World"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello world"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "Hello World"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "hello:0",
+            "text": "H"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello:1",
+            "text": "e"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "hello:2",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "hello:3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "hello:4",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "world:0",
+            "text": "W"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "world:1",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "world:2",
+            "text": "r"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "world:3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "world:4",
+            "text": "d"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "hello:0",
+            "text": "H"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello:1",
+            "text": "e"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "hello:2",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "hello:3",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "hello:4",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "world:0",
+            "text": "W"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "world:1",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "world:2",
+            "text": "r"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "world:3",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "world:4",
+            "text": "d"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "Hello World"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 15,
+            "role": "text",
+            "text": "Hello World"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "hello:0",
+            "text": "H"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "world:0",
+            "text": "W"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "hello:0",
+            "text": "H"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "world:0",
+            "text": "W"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "110px"
+            },
+            {
+              "width": "110px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "hello:0",
+            "text": "H"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "hello:1",
+            "text": "e"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "hello:2",
+            "text": "l"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "hello:3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "hello:4",
+            "text": "o"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "space-5",
+            "text": " "
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "world:0",
+            "text": "W"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "world:1",
+            "text": "o"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 12,
+            "role": "box",
+            "id": "world:2",
+            "text": "r"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 13,
+            "role": "box",
+            "id": "world:3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "world:4",
+            "text": "d"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 16,
+            "role": "text",
+            "text": "Hello World"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            16
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "Hello World",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Hello World"
+          },
+          {
+            "el": 16,
+            "role": "text",
+            "text": "Hello World"
+          }
+        ],
+        "text": "Hello WorldHello World"
+      }
+    },
+    {
+      "label": "\"SAVE\" → \"save\" (case only)",
+      "plugins": [
+        "caseless()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "SAVE"
+        },
+        {
+          "t": 100,
+          "value": "save"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "SAVE"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "SAVE"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "SAVE"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "SAVE"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "save"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "SAVE"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "S",
+            "text": "s"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "A",
+            "text": "a"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "V",
+            "text": "v"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "E",
+            "text": "e"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "S",
+            "text": "s"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "A",
+            "text": "a"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "V",
+            "text": "v"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "E",
+            "text": "e"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "save"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "save"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "S",
+            "text": "s"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "A",
+            "text": "a"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "V",
+            "text": "v"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "E",
+            "text": "e"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "S",
+            "text": "s"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "A",
+            "text": "a"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "V",
+            "text": "v"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "E",
+            "text": "e"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "40px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "S",
+            "text": "s"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "A",
+            "text": "a"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "V",
+            "text": "v"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "E",
+            "text": "e"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "save"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            9
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "save",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "save"
+          },
+          {
+            "el": 9,
+            "role": "text",
+            "text": "save"
+          }
+        ],
+        "text": "savesave"
+      }
+    },
+    {
+      "label": "\"Save draft\" → \"SAVED\"",
+      "plugins": [
+        "caseless()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "Save draft"
+        },
+        {
+          "t": 100,
+          "value": "SAVED"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "Save draft"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "Save draft"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "Save draft"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Save draft"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "SAVED"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "Save draft"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "Save:0",
+            "text": "S"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "Save:1",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "Save:2",
+            "text": "V"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "Save:3",
+            "text": "E"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "Save:0",
+            "text": "S"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "Save:1",
+            "text": "A"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "Save:2",
+            "text": "V"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "Save:3",
+            "text": "E"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 40px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          },
+          "value": "width: 50px; position: absolute; pointer-events: none; left: 50px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "SAVED"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "SAVED"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "Save:1",
+            "text": "A"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "Save:2",
+            "text": "V"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "Save:3",
+            "text": "E"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "SAVED~4",
+            "text": "D"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "SAVED~4",
+            "text": "D"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "Save:1",
+            "text": "A"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "Save:2",
+            "text": "V"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "Save:3",
+            "text": "E"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "SAVED~4",
+            "text": "D"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "SAVED~4",
+            "text": "D"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 200,
+            "delay": 100,
+            "easing": "linear",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          },
+          "keyframes": {
+            "transform": "translate(0px, 0px)",
+            "offset": 1
+          },
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          },
+          "keyframes": {
+            "opacity": 0,
+            "offset": 1
+          },
+          "options": {
+            "duration": 100,
+            "easing": "linear",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          },
+          "keyframes": {
+            "transform": "translate(0px, 0px)",
+            "offset": 1
+          },
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          },
+          "keyframes": {
+            "opacity": 0,
+            "offset": 1
+          },
+          "options": {
+            "duration": 100,
+            "easing": "linear",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "100px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 200,
+          "type": "finish",
+          "anim": 7
+        },
+        {
+          "t": 200,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "space-4",
+            "text": " ",
+            "exiting": true
+          }
+        },
+        {
+          "t": 200,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "t": 200,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 200,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "draft",
+            "text": "draft",
+            "exiting": true
+          }
+        },
+        {
+          "t": 200,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "t": 400,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 10
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 11
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "Save:0",
+            "text": "S"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "Save:1",
+            "text": "A"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "Save:2",
+            "text": "V"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "Save:3",
+            "text": "E"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "SAVED~4",
+            "text": "D"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 12,
+            "role": "text",
+            "text": "SAVED"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            12
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "SAVED",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "SAVED"
+          },
+          {
+            "el": 12,
+            "role": "text",
+            "text": "SAVED"
+          }
+        ],
+        "text": "SAVEDSAVED"
+      }
+    },
+    {
+      "label": "interrupt: \"hello\" → \"HELLO\" → \"Hello\" at t=260",
+      "plugins": [
+        "caseless()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello"
+        },
+        {
+          "t": 100,
+          "value": "HELLO"
+        },
+        {
+          "t": 260,
+          "value": "Hello"
+        }
+      ],
+      "random": {
+        "draws": 0
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "HELLO"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "E"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "O"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "E"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "L"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "L"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "O"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "HELLO"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 9,
+            "role": "text",
+            "text": "HELLO"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "E"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "L"
+          }
+        },
+        {
+          "t": 100,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "O"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "E"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "L"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "L"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "O"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(0px, 0px) scale(0.7)",
+              "opacity": 0.4
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 1,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "Hello"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "Hello"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 10,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "opacity": "1",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "opacity": "1",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "opacity": "1",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 5
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "keyframes": [
+            {
+              "transform": "none",
+              "opacity": "1",
+              "transformOrigin": ""
+            },
+            {
+              "transform": "none",
+              "opacity": 1
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 12,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 13,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 1
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 2,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 12
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 13
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 2
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "h",
+            "text": "H"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l-3",
+            "text": "l"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "text",
+            "text": "Hello"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            11
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "Hello",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "Hello"
+          },
+          {
+            "el": 11,
+            "role": "text",
+            "text": "Hello"
+          }
+        ],
+        "text": "HelloHello"
+      }
+    }
+  ]
+}

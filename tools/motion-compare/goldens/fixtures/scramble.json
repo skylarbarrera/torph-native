@@ -1,0 +1,5361 @@
+{
+  "commit": "c4c2359669224593597d5987d4be106fe6646f6b",
+  "plugin": "scramble",
+  "options": {
+    "duration": 400,
+    "respectReducedMotion": false
+  },
+  "measure": {
+    "advancePx": 10,
+    "lineHeightPx": 20,
+    "fontSizePx": 16,
+    "rootOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "canvas": null
+  },
+  "clock": {
+    "frameMs": 16,
+    "maxMs": 20000,
+    "order": "change, timer, animation finish, frame; then registration order"
+  },
+  "random": {
+    "algorithm": "mulberry32",
+    "seed": 1
+  },
+  "cases": [
+    {
+      "label": "\"hello\" → \"world\"",
+      "plugins": [
+        "scramble()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello"
+        },
+        {
+          "t": 100,
+          "value": "world"
+        }
+      ],
+      "random": {
+        "draws": 21
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "world"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 10px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 30px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "world"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 12,
+            "role": "text",
+            "text": "world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 0
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 1,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(30px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 32
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 2,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-10px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 64
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 3,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 4,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 5,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 6,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 7,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 1
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 8,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 9,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 10,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 2
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "a",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 11,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 3
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "s",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 12,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 4
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "9",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 13,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 14,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 15,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 16,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 17,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 18,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 19,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 132,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 20,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "rng",
+          "draws": 5
+        },
+        {
+          "t": 144,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "8"
+          }
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 21,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 22,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 23,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 24,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 25,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 6
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "k"
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 26,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 27,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 28,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 7
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "w",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 29,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 8
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "z",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 30,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 9
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "p",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 31,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 164,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 32,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 33,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "rng",
+          "draws": 10
+        },
+        {
+          "t": 176,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "9"
+          }
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 34,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 35,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 36,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 37,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 38,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "rng",
+          "draws": 11
+        },
+        {
+          "t": 192,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "q"
+          }
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 39,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 40,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 41,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 42,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 43,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 12
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r"
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 44,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 45,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 46,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 13
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 47,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 14
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "o",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 48,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "w",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "order",
+          "children": [
+            2,
+            6,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 49,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 50,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "rng",
+          "draws": 15
+        },
+        {
+          "t": 224,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "i"
+          }
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 51,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 52,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 53,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 54,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "rng",
+          "draws": 16
+        },
+        {
+          "t": 240,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f"
+          }
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 55,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 56,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 57,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 240,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 256,
+          "type": "rng",
+          "draws": 17
+        },
+        {
+          "t": 256,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r"
+          }
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 58,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 59,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 60,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "rng",
+          "draws": 18
+        },
+        {
+          "t": 256,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "c",
+            "exiting": true
+          }
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 61,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 62,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 63,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 19
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "o"
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 64,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "c",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            7,
+            11
+          ]
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 65,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "rng",
+          "draws": 20
+        },
+        {
+          "t": 288,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "1"
+          }
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 66,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 67,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 68,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 69,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 70,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 21
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "k"
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 71,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 72,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          }
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 73,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 7
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 13,
+            "role": "text",
+            "text": "world"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            13
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "world",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "world"
+          },
+          {
+            "el": 13,
+            "role": "text",
+            "text": "world"
+          }
+        ],
+        "text": "worldworld"
+      }
+    },
+    {
+      "label": "\"ab\" → \"abcd\"",
+      "plugins": [
+        "scramble()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "ab"
+        },
+        {
+          "t": 100,
+          "value": "abcd"
+        }
+      ],
+      "random": {
+        "draws": 8
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "ab"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "ab"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "ab"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "ab"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "abcd"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "ab"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000la\u0000b",
+            "text": "ab"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000la\u0000b",
+            "text": "ab"
+          },
+          "value": "width: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "abcd"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 7,
+            "role": "text",
+            "text": "abcd"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "c"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "c"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            4,
+            6
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "c"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 0
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 1,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 32
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 2,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "20px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 3,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 1
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "w"
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 4,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 5,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 6,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 7,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 132,
+          "type": "finish",
+          "anim": 2
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 8,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "rng",
+          "draws": 2
+        },
+        {
+          "t": 144,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "a"
+          }
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 9,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 3
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "s"
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 10,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 11,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 12,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 13,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 14,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "rng",
+          "draws": 4
+        },
+        {
+          "t": 192,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "9"
+          }
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 15,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 5
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "8"
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 16,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 17,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 18,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 19,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 20,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "rng",
+          "draws": 6
+        },
+        {
+          "t": 240,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "k"
+          }
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 21,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "rng",
+          "draws": 7
+        },
+        {
+          "t": 256,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "w"
+          }
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 22,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 23,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 24,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 25,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 26,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "rng",
+          "draws": 8
+        },
+        {
+          "t": 288,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "z"
+          }
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 27,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 28,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "c"
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 29,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 500,
+          "type": "timer-fire",
+          "id": 3
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 3
+        },
+        {
+          "t": 500,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 500,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "\u0000la\u0000b",
+            "text": "ab"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "c",
+            "text": "c"
+          }
+        },
+        {
+          "t": 500,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 500,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "text",
+            "text": "abcd"
+          }
+        },
+        {
+          "t": 500,
+          "type": "order",
+          "children": [
+            2,
+            8
+          ]
+        },
+        {
+          "t": 500,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 500,
+        "a11y": "abcd",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "abcd"
+          },
+          {
+            "el": 8,
+            "role": "text",
+            "text": "abcd"
+          }
+        ],
+        "text": "abcdabcd"
+      }
+    },
+    {
+      "label": "interrupt: \"hello\" → \"world\" → \"help\" at t=260",
+      "plugins": [
+        "scramble()"
+      ],
+      "pluginOptions": {},
+      "changes": [
+        {
+          "t": 0,
+          "value": "hello"
+        },
+        {
+          "t": 100,
+          "value": "world"
+        },
+        {
+          "t": 260,
+          "value": "help"
+        }
+      ],
+      "random": {
+        "draws": 43
+      },
+      "trace": [
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "torph-root",
+          "value": ""
+        },
+        {
+          "t": 0,
+          "type": "update",
+          "value": "hello"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 2,
+            "role": "sr",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "a11y",
+          "text": "hello"
+        },
+        {
+          "t": 0,
+          "type": "attr",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "name": "dir",
+          "value": "ltr"
+        },
+        {
+          "t": 0,
+          "type": "add",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 0,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 0,
+          "type": "order",
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": 100,
+          "type": "update",
+          "value": "world"
+        },
+        {
+          "t": 100,
+          "type": "morph-start"
+        },
+        {
+          "t": 100,
+          "type": "remove",
+          "target": {
+            "el": 3,
+            "role": "text",
+            "text": "hello"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 10px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 30px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "a11y",
+          "text": "world"
+        },
+        {
+          "t": 100,
+          "type": "transient",
+          "target": {
+            "el": 12,
+            "role": "text",
+            "text": "world"
+          }
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "h",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "e",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "attr",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "l",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          }
+        },
+        {
+          "t": 100,
+          "type": "add",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          }
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 100,
+          "type": "order",
+          "children": [
+            2,
+            5,
+            6,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 1,
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 0
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 1,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 2,
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(30px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 3,
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "r"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 32
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 2,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 4,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(-10px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 5,
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "d"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 64
+          }
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 3,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 4,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 5,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "raf",
+          "id": 6,
+          "at": 112,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 6,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "50px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "animate",
+          "anim": 7,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 100,
+          "type": "timer",
+          "id": 7,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 100,
+          "type": "finish",
+          "anim": 1
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 1
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "w"
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 8,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 9,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 10,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 2
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "a",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 11,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 3
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "s",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 12,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 112,
+          "type": "rng",
+          "draws": 4
+        },
+        {
+          "t": 112,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "9",
+            "exiting": true
+          }
+        },
+        {
+          "t": 112,
+          "type": "raf",
+          "id": 13,
+          "at": 128,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 14,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 15,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 16,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 17,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 18,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 128,
+          "type": "raf",
+          "id": 19,
+          "at": 144,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 132,
+          "type": "finish",
+          "anim": 3
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 20,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "rng",
+          "draws": 5
+        },
+        {
+          "t": 144,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "8"
+          }
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 21,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 22,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 23,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 24,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 144,
+          "type": "raf",
+          "id": 25,
+          "at": 160,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 6
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "k"
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 26,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 27,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 28,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 7
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "w",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 29,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 8
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "z",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 30,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 160,
+          "type": "rng",
+          "draws": 9
+        },
+        {
+          "t": 160,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "p",
+            "exiting": true
+          }
+        },
+        {
+          "t": 160,
+          "type": "raf",
+          "id": 31,
+          "at": 176,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 164,
+          "type": "finish",
+          "anim": 5
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 32,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 33,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "rng",
+          "draws": 10
+        },
+        {
+          "t": 176,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "9"
+          }
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 34,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 35,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 36,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 176,
+          "type": "raf",
+          "id": 37,
+          "at": 192,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 38,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "rng",
+          "draws": 11
+        },
+        {
+          "t": 192,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "q"
+          }
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 39,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 40,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 41,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 42,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 192,
+          "type": "raf",
+          "id": 43,
+          "at": 208,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 12
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r"
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 44,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 45,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 46,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 13
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 47,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "rng",
+          "draws": 14
+        },
+        {
+          "t": 208,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "o",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "raf",
+          "id": 48,
+          "at": 224,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 208,
+          "type": "remove",
+          "target": {
+            "el": 5,
+            "role": "box",
+            "id": "h",
+            "text": "w",
+            "exiting": true
+          }
+        },
+        {
+          "t": 208,
+          "type": "order",
+          "children": [
+            2,
+            6,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 49,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 50,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "rng",
+          "draws": 15
+        },
+        {
+          "t": 224,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "i"
+          }
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 51,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 52,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 224,
+          "type": "raf",
+          "id": 53,
+          "at": 240,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 54,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "rng",
+          "draws": 16
+        },
+        {
+          "t": 240,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f"
+          }
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 55,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 56,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "raf",
+          "id": 57,
+          "at": 256,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 240,
+          "type": "remove",
+          "target": {
+            "el": 6,
+            "role": "box",
+            "id": "e",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 240,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 256,
+          "type": "rng",
+          "draws": 17
+        },
+        {
+          "t": 256,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r"
+          }
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 58,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 59,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 60,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 256,
+          "type": "rng",
+          "draws": 18
+        },
+        {
+          "t": 256,
+          "type": "text",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "c",
+            "exiting": true
+          }
+        },
+        {
+          "t": 256,
+          "type": "raf",
+          "id": 61,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "update",
+          "value": "help"
+        },
+        {
+          "t": 260,
+          "type": "morph-cancel"
+        },
+        {
+          "t": 260,
+          "type": "morph-start"
+        },
+        {
+          "t": 260,
+          "type": "a11y",
+          "text": "help"
+        },
+        {
+          "t": 260,
+          "type": "transient",
+          "target": {
+            "el": 13,
+            "role": "text",
+            "text": "help"
+          }
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            7,
+            8,
+            11
+          ]
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 2
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "r",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 0px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "o",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 10px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 20px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "attr",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "i",
+            "exiting": true
+          },
+          "name": "torph-exiting",
+          "value": ""
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "i",
+            "exiting": true
+          },
+          "value": "width: 10px; position: absolute; pointer-events: none; left: 40px; top: 0px; height: 20px; opacity: 1;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "h"
+          }
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "add",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "p"
+          }
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "h"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "p"
+          },
+          "value": "width: 10px;"
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            14,
+            15,
+            7,
+            8,
+            11,
+            16
+          ]
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 8,
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "h"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 0
+          }
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 62,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 9,
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 32
+          }
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 63,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 4
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 10,
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          },
+          "keyframes": [
+            {
+              "transform": "translate(10px, 0px)"
+            },
+            {
+              "transform": "none"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "backwards"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 11,
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "p"
+          },
+          "keyframes": [
+            {
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "options": {
+            "duration": 64
+          }
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 64,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 65,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 66,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 67,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "raf",
+          "id": 68,
+          "at": 272,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 6
+        },
+        {
+          "t": 260,
+          "type": "cancel",
+          "anim": 7
+        },
+        {
+          "t": 260,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px; transition-property: none;"
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 12,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "width": "50px"
+            },
+            {
+              "width": "40px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "animate",
+          "anim": 13,
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "keyframes": [
+            {
+              "height": "20px"
+            },
+            {
+              "height": "20px"
+            }
+          ],
+          "options": {
+            "duration": 400,
+            "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+            "fill": "both"
+          }
+        },
+        {
+          "t": 260,
+          "type": "seek",
+          "anim": 13,
+          "currentTime": 160
+        },
+        {
+          "t": 260,
+          "type": "timer-clear",
+          "id": 7
+        },
+        {
+          "t": 260,
+          "type": "timer",
+          "id": 69,
+          "delay": 400,
+          "site": "lib/text-morph/index.ts"
+        },
+        {
+          "t": 260,
+          "type": "finish",
+          "anim": 8
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 19
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "o"
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 70,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 71,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 72,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 20
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "1",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 73,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 21
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "k",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 74,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 22
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "g",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 75,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "rng",
+          "draws": 23
+        },
+        {
+          "t": 272,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "b",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "raf",
+          "id": 76,
+          "at": 288,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 272,
+          "type": "remove",
+          "target": {
+            "el": 8,
+            "role": "box",
+            "id": "l-3",
+            "text": "c",
+            "exiting": true
+          }
+        },
+        {
+          "t": 272,
+          "type": "order",
+          "children": [
+            2,
+            4,
+            9,
+            10,
+            14,
+            15,
+            7,
+            11,
+            16
+          ]
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 77,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 78,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 79,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 80,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 81,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 82,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 288,
+          "type": "raf",
+          "id": 83,
+          "at": 304,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 292,
+          "type": "finish",
+          "anim": 9
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 84,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "rng",
+          "draws": 24
+        },
+        {
+          "t": 304,
+          "type": "text",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "p"
+          }
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 85,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 86,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 87,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 88,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 89,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 304,
+          "type": "raf",
+          "id": 90,
+          "at": 320,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 25
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "v"
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 91,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 92,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 93,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 26
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "2",
+            "exiting": true
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 94,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 27
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "k",
+            "exiting": true
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 95,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 28
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "h",
+            "exiting": true
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 96,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 320,
+          "type": "rng",
+          "draws": 29
+        },
+        {
+          "t": 320,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "x",
+            "exiting": true
+          }
+        },
+        {
+          "t": 320,
+          "type": "raf",
+          "id": 97,
+          "at": 336,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 324,
+          "type": "finish",
+          "anim": 11
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 98,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 99,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "rng",
+          "draws": 30
+        },
+        {
+          "t": 336,
+          "type": "text",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "t"
+          }
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 100,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 101,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 102,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 103,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 336,
+          "type": "raf",
+          "id": 104,
+          "at": 352,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 105,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "rng",
+          "draws": 31
+        },
+        {
+          "t": 352,
+          "type": "text",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "1"
+          }
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 106,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 107,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 108,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 109,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 110,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 352,
+          "type": "raf",
+          "id": 111,
+          "at": 368,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "rng",
+          "draws": 32
+        },
+        {
+          "t": 368,
+          "type": "text",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "g"
+          }
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 112,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 113,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 114,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "rng",
+          "draws": 33
+        },
+        {
+          "t": 368,
+          "type": "text",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "z",
+            "exiting": true
+          }
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 115,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "rng",
+          "draws": 34
+        },
+        {
+          "t": 368,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "q",
+            "exiting": true
+          }
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 116,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "rng",
+          "draws": 35
+        },
+        {
+          "t": 368,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "1",
+            "exiting": true
+          }
+        },
+        {
+          "t": 368,
+          "type": "raf",
+          "id": 117,
+          "at": 384,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 368,
+          "type": "remove",
+          "target": {
+            "el": 4,
+            "role": "box",
+            "id": "w",
+            "text": "2",
+            "exiting": true
+          }
+        },
+        {
+          "t": 368,
+          "type": "order",
+          "children": [
+            2,
+            9,
+            10,
+            14,
+            15,
+            7,
+            11,
+            16
+          ]
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 118,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 119,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 384,
+          "type": "rng",
+          "draws": 36
+        },
+        {
+          "t": 384,
+          "type": "text",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "9"
+          }
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 120,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 121,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 122,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 384,
+          "type": "raf",
+          "id": 123,
+          "at": 400,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "raf",
+          "id": 124,
+          "at": 416,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "rng",
+          "draws": 37
+        },
+        {
+          "t": 400,
+          "type": "text",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "i"
+          }
+        },
+        {
+          "t": 400,
+          "type": "raf",
+          "id": 125,
+          "at": 416,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "raf",
+          "id": 126,
+          "at": 416,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "raf",
+          "id": 127,
+          "at": 416,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "raf",
+          "id": 128,
+          "at": 416,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 400,
+          "type": "remove",
+          "target": {
+            "el": 9,
+            "role": "box",
+            "id": "o",
+            "text": "z",
+            "exiting": true
+          }
+        },
+        {
+          "t": 400,
+          "type": "order",
+          "children": [
+            2,
+            10,
+            14,
+            15,
+            7,
+            11,
+            16
+          ]
+        },
+        {
+          "t": 416,
+          "type": "rng",
+          "draws": 38
+        },
+        {
+          "t": 416,
+          "type": "text",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "1"
+          }
+        },
+        {
+          "t": 416,
+          "type": "raf",
+          "id": 129,
+          "at": 432,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 416,
+          "type": "raf",
+          "id": 130,
+          "at": 432,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 416,
+          "type": "raf",
+          "id": 131,
+          "at": 432,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 416,
+          "type": "rng",
+          "draws": 39
+        },
+        {
+          "t": 416,
+          "type": "text",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 416,
+          "type": "raf",
+          "id": 132,
+          "at": 432,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 416,
+          "type": "rng",
+          "draws": 40
+        },
+        {
+          "t": 416,
+          "type": "text",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "l",
+            "exiting": true
+          }
+        },
+        {
+          "t": 416,
+          "type": "raf",
+          "id": 133,
+          "at": 432,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 432,
+          "type": "raf",
+          "id": 134,
+          "at": 448,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 432,
+          "type": "raf",
+          "id": 135,
+          "at": 448,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 432,
+          "type": "rng",
+          "draws": 41
+        },
+        {
+          "t": 432,
+          "type": "text",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "o"
+          }
+        },
+        {
+          "t": 432,
+          "type": "raf",
+          "id": 136,
+          "at": 448,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 432,
+          "type": "raf",
+          "id": 137,
+          "at": 448,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 432,
+          "type": "remove",
+          "target": {
+            "el": 10,
+            "role": "box",
+            "id": "r",
+            "text": "f",
+            "exiting": true
+          }
+        },
+        {
+          "t": 432,
+          "type": "order",
+          "children": [
+            2,
+            14,
+            15,
+            7,
+            11,
+            16
+          ]
+        },
+        {
+          "t": 448,
+          "type": "raf",
+          "id": 138,
+          "at": 464,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 448,
+          "type": "rng",
+          "draws": 42
+        },
+        {
+          "t": 448,
+          "type": "text",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "i"
+          }
+        },
+        {
+          "t": 448,
+          "type": "raf",
+          "id": 139,
+          "at": 464,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 448,
+          "type": "raf",
+          "id": 140,
+          "at": 464,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 448,
+          "type": "raf",
+          "id": 141,
+          "at": 464,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 464,
+          "type": "raf",
+          "id": 142,
+          "at": 480,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 464,
+          "type": "raf",
+          "id": 143,
+          "at": 480,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 464,
+          "type": "text",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "h"
+          }
+        },
+        {
+          "t": 464,
+          "type": "remove",
+          "target": {
+            "el": 11,
+            "role": "box",
+            "id": "d",
+            "text": "l",
+            "exiting": true
+          }
+        },
+        {
+          "t": 464,
+          "type": "order",
+          "children": [
+            2,
+            14,
+            15,
+            7,
+            16
+          ]
+        },
+        {
+          "t": 480,
+          "type": "raf",
+          "id": 144,
+          "at": 496,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 480,
+          "type": "rng",
+          "draws": 43
+        },
+        {
+          "t": 480,
+          "type": "text",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "f"
+          }
+        },
+        {
+          "t": 480,
+          "type": "raf",
+          "id": 145,
+          "at": 496,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 496,
+          "type": "raf",
+          "id": 146,
+          "at": 512,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 496,
+          "type": "text",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          }
+        },
+        {
+          "t": 500,
+          "type": "finish",
+          "anim": 13
+        },
+        {
+          "t": 512,
+          "type": "raf",
+          "id": 147,
+          "at": 528,
+          "site": "plugins/scramble/index.ts"
+        },
+        {
+          "t": 528,
+          "type": "text",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "p"
+          }
+        },
+        {
+          "t": 660,
+          "type": "timer-fire",
+          "id": 69
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 10
+        },
+        {
+          "t": 660,
+          "type": "finish",
+          "anim": 12
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 12
+        },
+        {
+          "t": 660,
+          "type": "cancel",
+          "anim": 13
+        },
+        {
+          "t": 660,
+          "type": "style",
+          "target": {
+            "el": 1,
+            "role": "root"
+          },
+          "value": "font-size: 16px; line-height: 20px;"
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 14,
+            "role": "box",
+            "id": "h",
+            "text": "h"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 15,
+            "role": "box",
+            "id": "e",
+            "text": "e"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 7,
+            "role": "box",
+            "id": "l",
+            "text": "l"
+          }
+        },
+        {
+          "t": 660,
+          "type": "remove",
+          "target": {
+            "el": 16,
+            "role": "box",
+            "id": "p",
+            "text": "p"
+          }
+        },
+        {
+          "t": 660,
+          "type": "add",
+          "target": {
+            "el": 17,
+            "role": "text",
+            "text": "help"
+          }
+        },
+        {
+          "t": 660,
+          "type": "order",
+          "children": [
+            2,
+            17
+          ]
+        },
+        {
+          "t": 660,
+          "type": "morph-complete"
+        }
+      ],
+      "end": {
+        "t": 660,
+        "a11y": "help",
+        "children": [
+          {
+            "el": 2,
+            "role": "sr",
+            "text": "help"
+          },
+          {
+            "el": 17,
+            "role": "text",
+            "text": "help"
+          }
+        ],
+        "text": "helphelp"
+      }
+    }
+  ]
+}

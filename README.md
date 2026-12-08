@@ -86,6 +86,7 @@ The API keeps torph's names, options and defaults. [docs/api.md](docs/api.md) ma
 - Web only: `className`, `as`, `willChange` and `MorphController`.
 - `useTextMorph` is `ref.update(value, cursorIndex)` on React Native, and `setText` on the native views.
 - Swift and Kotlin take text, not numbers, and write a spring `ease` as `"spring(…)"`.
+- Text wraps at the width it's offered, as each platform's `Text` does. torph's root is `nowrap`, so on the web a line breaks only at a newline.
 
 ## Native additions
 

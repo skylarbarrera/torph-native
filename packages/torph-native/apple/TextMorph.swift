@@ -95,6 +95,6 @@ public struct TextMorph: UIViewRepresentable {
     if uiView.preferredMaxLayoutWidth != width {
       uiView.preferredMaxLayoutWidth = width
     }
-    return uiView.intrinsicContentSize
+    return uiView.fittingSize(width: width)
   }
 }

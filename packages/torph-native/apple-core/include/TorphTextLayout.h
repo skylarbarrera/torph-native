@@ -18,6 +18,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithAttributedString:(NSAttributedString *)string size:(CGSize)size;
 /// The size the text takes in `size` (TextKit's used rect), unrounded.
 @property (nonatomic, readonly) CGSize usedSize;
+/// Whether the width broke a line somewhere the text has no newline.
+@property (nonatomic, readonly) BOOL softWrapped;
 /// The lines' box where alignment puts it (TextKit's used rect), in view coordinates.
 @property (nonatomic, readonly) CGRect usedRect;
 @property (nonatomic, readonly) NSArray<TorphTextSegment *> *segments;

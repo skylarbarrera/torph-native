@@ -42,9 +42,30 @@
   [_textStorage addLayoutManager:_layoutManager];
   [_layoutManager ensureLayoutForTextContainer:_textContainer];
   _usedSize = [_layoutManager usedRectForTextContainer:_textContainer].size;
+  _softWrapped = [self findSoftWrap];
 
   _segments = [self buildSegments];
   return self;
+}
+
+- (BOOL)findSoftWrap
+{
+  NSString *text = _textStorage.string;
+  NSRange all = [_layoutManager glyphRangeForTextContainer:_textContainer];
+  __block BOOL wrapped = NO;
+  [_layoutManager enumerateLineFragmentsForGlyphRange:all
+                                           usingBlock:^(CGRect, CGRect, NSTextContainer *, NSRange glyphs, BOOL *stop) {
+    NSRange chars = [self->_layoutManager characterRangeForGlyphRange:glyphs actualGlyphRange:NULL];
+    NSUInteger end = NSMaxRange(chars);
+    if (end > 0 && end < text.length) {
+      unichar last = [text characterAtIndex:end - 1];
+      if (last != '\n' && last != 0x2028 && last != 0x2029 && last != '\r') {
+        wrapped = YES;
+        *stop = YES;
+      }
+    }
+  }];
+  return wrapped;
 }
 
 // torph's SHAPED rule (utils/ligature.ts): scripts shaped by their neighbours stay whole words.

@@ -378,6 +378,9 @@ internal class TorphParagraph(context: Context, spanned: Spannable) : AppCompatT
 }
 
 /** Text that morphs to each new value, drawn with Android's own text stack. */
+/** No wrap width: the text breaks only at its newlines. */
+private const val NO_WRAP = Int.MAX_VALUE / 2
+
 open class TextMorphView(context: Context) : FrameLayout(context) {
   /** The value shown. Set it with [setText]. */
   var text: String = ""
@@ -475,14 +478,22 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
     }
   /** Self-sizing only: ease the size between values; false snaps. */
   var animatesSize = true
-  /** Self-sizing only: the width the text wraps at, px. */
-  var maxTextWidth: Int = Int.MAX_VALUE / 2
+  /** Self-sizing only: the most the text may take before it wraps, px. It also wraps at the width its parent offers, as `TextView` does. */
+  var maxTextWidth: Int = NO_WRAP
     set(value) {
       if (value != field) {
         field = value
         requestRender()
       }
     }
+  /** The width the parent offered at the last measure, px. */
+  private var offeredWidth = NO_WRAP
+  /** Whether the parent has measured this view: a self-sized view shapes its first value at the width offered. */
+  private var measured = false
+  private val wrapWidth get() = minOf(maxTextWidth, offeredWidth)
+  /** The wrap width the shown value was laid out at, and whether it broke a line there. */
+  private var shownWrap = NO_WRAP
+  private var shownSoftWrapped = false
   var onAnimationStart: (() -> Unit)? = null
   /** Everything at rest, the size included. */
   var onAnimationComplete: (() -> Unit)? = null
@@ -662,6 +673,17 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
     if (externalSizing != null) return super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    val offered = if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) NO_WRAP
+      else maxOf(0, MeasureSpec.getSize(widthMeasureSpec) - paddingLeft - paddingRight)
+    if (!measured) {
+      // The first value is shaped at the width offered, so it doesn't appear and then reflow.
+      measured = true
+      offeredWidth = offered
+      render()
+    } else if (offered != offeredWidth) {
+      offeredWidth = offered
+      requestRender()
+    }
     val size = container.sample(sizeNow)
     val w = if (size[0].isNaN()) 0 else size[0].roundToInt()
     val h = if (size[1].isNaN()) 0 else size[1].roundToInt()
@@ -690,7 +712,7 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
       style.fontFamily, style.fontWeight)
   }
 
-  private fun valueKey(marks: TorphMarks) = listOf(text, style.toString(), marks.metricKey, maxTextWidth).joinToString("\u0000")
+  private fun valueKey(marks: TorphMarks) = listOf(text, style.toString(), marks.metricKey).joinToString("\u0000")
 
   /** Whether the plugin list fills the text (its glyph colours don't show). */
   private val filled get() = options.preset.split('|').any { it == "fill" || it.startsWith("fill?") }
@@ -723,6 +745,8 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
   }
 
   private fun render() {
+    // A self-sized view waits for its first measure to know the width it wraps at.
+    if (externalSizing == null && !measured) return requestLayout()
     if (fromHost) {
       fromHost = false
       if (text != requested) {
@@ -740,10 +764,14 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
     val key = valueKey(marks)
     android.os.Trace.endSection()
     val previous = shown
-    val same = previous?.key == key
-    if (same && planned == options && paintKey(marks) != shownPaint) return repaint(marks)
-    val next: Shown
     val external = externalSizing
+    val same = previous?.key == key
+    // Self-sized: the same value keeps its lines at the same wrap width, or at any width it fits
+    // when it broke no line at the old one.
+    val sameLines = same && (external != null || wrapWidth == shownWrap ||
+      (!shownSoftWrapped && wrapWidth >= previous!!.width))
+    if (sameLines && planned == options && paintKey(marks) != shownPaint) return repaint(marks)
+    val next: Shown
     if (external != null) {
       // Mid-change the bounds are the eased size, so use the host's measurement.
       android.os.Trace.beginSection("torph.target")
@@ -765,13 +793,16 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
         next = Shown(key, spanned, probed, w, h)
         android.os.Trace.endSection()
       }
-    } else if (same) {
+    } else if (sameLines) {
+      shownWrap = wrapWidth
       if (planned == options) return
       next = previous!!
     } else {
+      shownWrap = wrapWidth
       val spanned = styled(marks)
       val paragraph = TorphParagraph(context, spanned)
-      paragraph.measure(MeasureSpec.makeMeasureSpec(maxTextWidth, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+      paragraph.measure(MeasureSpec.makeMeasureSpec(wrapWidth, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+      shownSoftWrapped = (paragraph.layout?.lineCount ?: 1) > text.count { it == '\n' } + 1
       next = Shown(key, spanned, probe(spanned), paragraph.measuredWidth, paragraph.measuredHeight)
     }
     android.os.Trace.beginSection("torph.options")

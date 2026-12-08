@@ -577,7 +577,34 @@ open class TextMorphView: UIView {
 
   open override func sizeThatFits(_ size: CGSize) -> CGSize {
     guard externalSizing == nil else { return super.sizeThatFits(size) }
-    return intrinsicContentSize
+    return fittingSize(width: size.width > 0 ? size.width : .greatestFiniteMagnitude)
+  }
+
+  /// Self-sizing only: the size the view takes when offered `width`, as `Text` answers. While the
+  /// shown lines hold at that width it is the (eased) size; otherwise the value laid out at it, so a
+  /// host never reads back a size from another width (and offers that width next).
+  public func fittingSize(width: CGFloat) -> CGSize {
+    guard externalSizing == nil else { return intrinsicContentSize }
+    if let shown, shown.wrap == width || (!shown.layout.softWrapped && width >= shown.size.width) {
+      return intrinsicContentSize
+    }
+    let marks = currentMarks()
+    let key = text + "\u{0}" + style.key + "\u{0}" + marks.metricKey
+    if let m = measured, m.key == key, m.width == width { return m.size }
+    let size = pixelSize(TorphTextLayout(attributedString: styled(marks),
+                                         size: CGSize(width: width, height: .greatestFiniteMagnitude)))
+    measured = (key, width, size)
+    return size
+  }
+
+  /// The last `fittingSize` measured away from the shown lines.
+  private var measured: (key: String, width: CGFloat, size: CGSize)?
+
+  /// A layout's used size in whole pixels, as React Native rounds a measurement.
+  private func pixelSize(_ layout: TorphTextLayout) -> CGSize {
+    let s = scale()
+    let used = layout.usedSize
+    return CGSize(width: (used.width * s).rounded(.up) / s, height: (used.height * s).rounded(.up) / s)
   }
 
   open override func layoutSubviews() {
@@ -740,8 +767,10 @@ open class TextMorphView: UIView {
         layout = TorphTextLayout(attributedString: styled(marks), size: size)
       }
     } else if sameValue, let shown,
-              min(shown.wrap, preferredMaxLayoutWidth) >= shown.size.width {
-      // The same value, and neither width wraps it: the same lines (SwiftUI proposes widths often).
+              shown.wrap == preferredMaxLayoutWidth ||
+                (!shown.layout.softWrapped && preferredMaxLayoutWidth >= shown.size.width) {
+      // The same value at the same wrap width, or one it fits on lines it broke only at its
+      // newlines: the same lines (SwiftUI proposes widths often).
       if engineConfigured == options {
         self.shown?.wrap = preferredMaxLayoutWidth
         return
@@ -753,9 +782,7 @@ open class TextMorphView: UIView {
       // rounds a measurement. The lines are the same in the rounded box, so the layout stays.
       layout = TorphTextLayout(attributedString: styled(marks),
                                size: CGSize(width: preferredMaxLayoutWidth, height: .greatestFiniteMagnitude))
-      let s = scale()
-      let used = layout.usedSize
-      size = CGSize(width: (used.width * s).rounded(.up) / s, height: (used.height * s).rounded(.up) / s)
+      size = pixelSize(layout)
     }
     let previous = sameValue ? nil : shown.map { Self.lineBox($0.layout, size: $0.size) }
     let side = side(from: displayed ?? "", to: text)

@@ -21,6 +21,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.RenderEffect
 import android.graphics.Shader
+import android.graphics.text.TextRunShaper
 import android.provider.Settings
 import android.text.Layout
 import android.text.Spannable
@@ -152,11 +153,56 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
       if (alpha < 1f) p.alpha = (p.alpha * alpha).roundToInt()
       val lead = layout.getPrimaryHorizontal(s) + nudge(s)
       val x = if (rtl) lead - p.getRunAdvance(spanned, s, re, lineStart, lineEnd, true, re) else lead
-      canvas.drawTextRun(spanned, s, re, lineStart, lineEnd, x, layout.getLineBaseline(line).toFloat(), rtl, p)
+      val baseline = layout.getLineBaseline(line).toFloat()
+      val swapped = if (rtl) null else inContext(s, re, lineStart, lineEnd, p)
+      if (swapped == null) canvas.drawTextRun(spanned, s, re, lineStart, lineEnd, x, baseline, rtl, p)
+      else {
+        canvas.save()
+        canvas.clipRect(x, -height.toFloat(), x + swapped.to - swapped.from, 2f * height)
+        canvas.drawTextRun(spanned, swapped.start, swapped.end, lineStart, lineEnd, x - swapped.from, baseline, false, p)
+        canvas.restore()
+      }
     }
     canvas.restore()
   }
+
+  /** Pieces whose glyphs change in their style run's context, by [start, end). */
+  private val contextual = HashMap<Long, ContextRun?>()
+
+  /**
+   * A font's contextual alternates look past a piece: Inter raises `:` between digits and `(`, `)`,
+   * `+` beside them. Shaped on its own, such a piece loses the swap and drops to the baseline, so it
+   * draws its whole style run clipped to its own advance: the glyphs TextView draws at rest (as
+   * iOS draws from the whole line's layout). Null, the usual case: it shapes the same alone. LTR only.
+   */
+  private fun inContext(start: Int, end: Int, lineStart: Int, lineEnd: Int, p: TextPaint): ContextRun? {
+    val key = (start.toLong() shl 32) or end.toLong()
+    if (contextual.containsKey(key)) return contextual[key]
+    // The style run [start, end) belongs to, within its line: the unit TextView shapes.
+    var runStart = lineStart
+    var runEnd = spanned.nextSpanTransition(runStart, lineEnd, CharacterStyle::class.java)
+    while (runEnd <= start && runEnd < lineEnd) {
+      runStart = runEnd
+      runEnd = spanned.nextSpanTransition(runStart, lineEnd, CharacterStyle::class.java)
+    }
+    var found: ContextRun? = null
+    if (runStart < start || runEnd > end) {
+      val run = TextRunShaper.shapeTextRun(spanned, runStart, runEnd - runStart, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
+      val alone = TextRunShaper.shapeTextRun(spanned, start, end - start, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
+      // The piece's glyphs in the run: those whose origin falls within its advance there.
+      val from = p.getRunAdvance(spanned, runStart, runEnd, lineStart, lineEnd, false, start)
+      val to = p.getRunAdvance(spanned, runStart, runEnd, lineStart, lineEnd, false, end)
+      val picked = (0 until run.glyphCount()).filter { run.getGlyphX(it) >= from - 0.01f && run.getGlyphX(it) < to - 0.01f }
+      val same = picked.size == alone.glyphCount() && picked.indices.all { run.getGlyphId(picked[it]) == alone.getGlyphId(it) }
+      if (!same) found = ContextRun(runStart, runEnd, from, to)
+    }
+    contextual[key] = found
+    return found
+  }
 }
+
+/** A piece drawn from its style run [start, end): it starts `from` px into the run and ends at `to`. */
+internal class ContextRun(val start: Int, val end: Int, val from: Float, val to: Float)
 
 /** Per channel in sRGB, premultiplied, as CSS interpolates a colour: `t` of the way from `a` to `b`. */
 internal fun mixColor(a: Int, b: Int, t: Float): Int {
@@ -759,7 +805,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     // Cached per font and pair: scrubbing reshapes the same digit pairs repeatedly.
     val key = "$font|$a|$b"
     ligatures[key]?.let { return it }
-    fun glyphs(t: String) = android.graphics.text.TextRunShaper.shapeTextRun(t, 0, t.length, 0, t.length, 0f, 0f, false, p).glyphCount()
+    fun glyphs(t: String) = TextRunShaper.shapeTextRun(t, 0, t.length, 0, t.length, 0f, 0f, false, p).glyphCount()
     if (ligatures.size > 512) ligatures.clear()
     return (glyphs(a + b) < glyphs(a) + glyphs(b)).also { ligatures[key] = it }
   }
@@ -1086,7 +1132,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       val y = source.layout.getLineBaseline(line).toFloat() + source.view.extendedPaddingTop
       shapes = Array(minOf(texts.size, MAX_SUBSTITUTES)) { k ->
         val text = texts[k]
-        val shaped = android.graphics.text.TextRunShaper.shapeTextRun(text, 0, text.length, 0, text.length, x, y, false, p)
+        val shaped = TextRunShaper.shapeTextRun(text, 0, text.length, 0, text.length, x, y, false, p)
         val n = shaped.glyphCount()
         Shaped(text, IntArray(n) { shaped.getGlyphId(it) },
           FloatArray(n * 2) { if (it % 2 == 0) shaped.getGlyphX(it / 2) else shaped.getGlyphY(it / 2) },

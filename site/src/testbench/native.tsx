@@ -52,7 +52,7 @@ export function NativeMarks({ label }: { label: string }) {
 export const nativeLabel = (label: string) =>
   PLATFORMS.map((p) => `${p.label} ${said(statusOf(p.key, label))}`).join(", ");
 
-/** "iOS 83/83 · Android 80/83" for the cases shown. */
+/** "iOS 83/83 · Android 83/83" for the cases shown. */
 export function NativeCount({ labels }: { labels: string[] }) {
   return (
     <span className={styles.nativeCount}>

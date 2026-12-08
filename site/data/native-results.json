@@ -1813,7 +1813,7 @@
    "align": true,
    "jump": true,
    "join": true,
-   "ink": false
+   "ink": true
   }
  },
  {
@@ -2537,7 +2537,7 @@
    "align": true,
    "jump": true,
    "join": true,
-   "ink": false
+   "ink": true
   }
  },
  {
@@ -2707,7 +2707,7 @@
    "align": true,
    "jump": true,
    "join": true,
-   "ink": false
+   "ink": true
   }
  },
  {

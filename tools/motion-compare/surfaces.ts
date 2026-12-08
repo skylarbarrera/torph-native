@@ -3,6 +3,7 @@
 // example-app probe drives the public builders) and React Native (the API lab, api.ts).
 //
 //   bun tools/motion-compare/surfaces.ts --ios <sim udid> --android <serial>
+// (Android reads the probe's results with run-as, so it needs the example's debug build.)
 //
 // Each native probe runs the same steps on "$1,204.42" with [counter(), figure()] and cents
 // styled smaller, and writes what it saw; this judges it:
@@ -48,6 +49,8 @@ async function androidResults(serial: string) {
   for (let i = 0; i < 90 && a("shell", "run-as", "torphnative.example", "ls", "files/surfaces/DONE").status !== 0; i++) await sleep(1000);
   const out = a("exec-out", "run-as", "torphnative.example", "cat", "files/surfaces/results.json").stdout;
   a("shell", "am", "force-stop", "torphnative.example");
+  // run-as reads the app's files only from a debuggable build.
+  if (out.startsWith("run-as:")) throw new Error(`Android needs the example's debug build: ${out.trim()}`);
   return JSON.parse(out);
 }
 

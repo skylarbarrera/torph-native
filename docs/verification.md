@@ -27,7 +27,7 @@ The device tools drive the React Native example's dev screens (`apps/react-nativ
 | Tool | What must hold | Current result |
 | --- | --- | --- |
 | `rest.ts` | each look at rest draws exactly what `<Text>` draws | 0 differing px, iOS and Android |
-| `testbench-device.ts` | the 83 checks, plus rest, bounds, size, alignment, jumps, the join at the end and ink, from the view's own capture | iOS 83/83; Android 80/83 (3 known ink cases) |
+| `testbench-device.ts` | the 83 checks, plus rest, bounds, size, alignment, jumps, the join at the end and ink, from the view's own capture | iOS 83/83; Android 83/83 |
 | `api.ts` | every React Native option and callback | |
 | `surfaces.ts` | the plugin API on UIKit, SwiftUI, Views and Compose | |
 | `bridge.ts` | every frame field crosses each bridge intact | |

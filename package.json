@@ -16,7 +16,7 @@
     "example:swiftui": "open apps/swiftui-example/TorphExample.xcodeproj",
     "example:compose": "cd apps/compose-example && ./gradlew :app:installDebug",
     "test": "yarn workspace react-native-torph-native test && bun test tools/motion-compare/goldens",
-    "typecheck": "yarn workspace react-native-torph-native typecheck && yarn workspace react-native-example typecheck",
+    "typecheck": "yarn workspace react-native-torph-native typecheck && yarn workspace react-native-example typecheck && tsc -p tools",
     "verify": "bun tools/motion-compare/goldens/compare.ts && bun tools/motion-compare/testbench.ts",
     "sync-cases": "scripts/sync-cases.sh",
     "benchmark": "bun tools/motion-compare/bench.ts",
@@ -24,6 +24,8 @@
     "motion:replay": "bun tools/motion-compare/compare.ts --replay"
   },
   "devDependencies": {
-    "playwright-core": "1.49.1"
+    "@types/bun": "1.2.2",
+    "playwright-core": "1.49.1",
+    "typescript": "5.8.3"
   }
 }

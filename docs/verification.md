@@ -18,7 +18,7 @@ yarn test      # the library's unit tests and the Web Animations sampler
 
 A side-by-side starts from one script: timestamped changes and sample times on a scripted clock, so a second change mid-motion lands at the same instant everywhere. Chrome runs torph under a virtual clock that fakes timers and pins every Web Animation. The iOS simulator and the Android emulator run the same script through `TextMorph`'s test clock (`ref.testing.seekScript`). At each sample, both sides report every moving box: position, size, opacity, ink and an image of it alone. The boxes are matched by torph's IDs and compared box by box against fixed tolerances. Where the platforms truly differ, such as a rasteriser's weight or how a 3D turn reads edge-on, the difference is allow-listed in `oracle.ts` with its reason and its measured size, and anything outside the list fails.
 
-`oracle.ts` runs the script; `visual.ts` is the earlier frame-by-frame filmstrip. The site (`yarn site:dev`) shows torph beside the device recordings.
+`oracle.ts` runs the script. The site (`yarn site:dev`) shows torph beside the device recordings.
 
 ## On devices
 

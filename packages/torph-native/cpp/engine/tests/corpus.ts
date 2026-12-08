@@ -66,7 +66,7 @@ function equal(expected:any,actual:any,previous:Segment[]=[]){
  for(const [id,ss]of expected.splits){if(!actual.splits.has(id))throw new Error('split missing');compare(ss,actual.splits.get(id));}
  return {pass:true};
 }
-const values=[...new Set(CASES.flatMap((c:any)=>c.values)),'👩🏽‍💻 hello','hello 👨‍👩‍👧‍👦','café café','中文 文字','a\u00a0b',' a  b ','\n\na\n','🇺🇸🇯🇵'];
+const values=[...new Set<string>(CASES.flatMap((c:{values:string[]})=>c.values)),'👩🏽‍💻 hello','hello 👨‍👩‍👧‍👦','café café','中文 文字','a\u00a0b',' a  b ','\n\na\n','🇺🇸🇯🇵'];
 for(const value of values)check(`segment differential ${JSON.stringify(value)}`,()=>equal({segments:upstreamSegment.segmentText(value,'en'),splits:new Map()},native(0,value)));
 for(const c of CASES){let previous=upstreamSegment.segmentText(c.values[0],'en');for(const value of c.values.slice(1)){
  const expected=upstreamDiff.diffSegments(previous,value,'en');

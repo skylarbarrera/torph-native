@@ -13,7 +13,7 @@ for(const fixture of data.fixtures){
  const tokens=lines[count].trim().split(/\s+/);let at=0;
  const read=()=>unhex(tokens[at++]);
  const segments=()=>{const n=Number(tokens[at++]),r:any[]=[];for(let i=0;i<n;i++){const id=read(),string=read(),kind=read();r.push({id,string,...(kind?{kind}:{})});}return r;};
- const actual={segments:segments(),splits:[] as any[]};
+ const actual={segments:segments(),splits:[] as [string,any[]][]};
  const n=Number(tokens[at++]);for(let i=0;i<n;i++){const id=read();actual.splits.push([id,segments()]);}
  const prior=new Set(fixture.previous.map((s:any)=>s.id));
  const rename=new Map<string,string>(),reverse=new Map<string,string>();
@@ -31,7 +31,7 @@ for(const fixture of data.fixtures){
  compare(fixture.expected.segments,actual.segments);
  const splits=new Map(actual.splits);
  if(splits.size!==fixture.expected.splits.length)throw new Error(`fixture ${count}: split count`);
- for(const [id,ss] of fixture.expected.splits){if(!splits.has(id))throw new Error(`fixture ${count}: missing split`);compare(ss,splits.get(id));}
+ for(const [id,ss] of fixture.expected.splits){if(!splits.has(id))throw new Error(`fixture ${count}: missing split`);compare(ss,splits.get(id)!);}
  if(at!==tokens.length)throw new Error('trailing output');
  count++;
 }

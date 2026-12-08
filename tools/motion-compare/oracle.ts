@@ -69,7 +69,7 @@ const memberOf = (c: Case) => {
 const steps = (to: number, every: number) => Array.from({ length: Math.floor(to / every) + 1 }, (_, i) => i * every);
 const SN = (size: number, weight = 500): Font => ({ family: "SN Pro", size, weight });
 const INTER = (size: number, weight = 400): Font => ({ family: "Inter", size, weight });
-/** visual.ts's single change at t 0, sampled at its times. */
+/** A single change at t 0, sampled at its times. */
 const once = (id: string, a: string, b: string, preset: Preset, times: number[], font: Font, padding: number): Case => ({
   id, a, preset, font, padding, legacy: true,
   script: [{ t: 0, change: b }, ...times.map((t) => ({ t, sample: true as const }))],
@@ -83,7 +83,7 @@ const interrupt = (id: string, a: string, b: string, c: string, at: number, pres
     ...[...new Set([...steps(until, 20), 1, at - 1, at + 1, at + 17])].sort((x, y) => x - y).map((t) => ({ t, sample: true as const })),
   ],
 });
-// visual.ts's 19 cases, the same texts, fonts, times and padding.
+// 19 cases from the site's looks, each in the font the site sets it in.
 const LEGACY: Case[] = [
   once("copy-blur", "Copy", "Copied", "blur", steps(1200, 60), SN(16), 24),
   once("copied-blur", "Copied", "Copy", "blur", steps(1200, 60), SN(16), 24),
@@ -208,7 +208,7 @@ const ALLOW: { platform: string; cases: RegExp; check: "edge-on" | "layer-ink" |
   { platform: "android", cases: /inflate|stamp|ripple|caseless/, check: "scaled-rest", limit: 1.1, reason: "A box scaled about its centre carries its glyphs' rest offset (Android's ~1.6pt lower) scaled too, so at scale s it sits (1 − s) of that from the full-size offset: measured up to 1.02pt." },
   { platform: "*", cases: /./, check: "capture-edge", limit: 1, reason: "A box partly outside the capture window (the view's box plus padding; the platforms' views differ in height) has a different visible part on each side: its centroid, ink and colour aren't compared at that sample." },
   { platform: "*", cases: /./, check: "root-snap", limit: 1, reason: "React Native lays the view out on whole device pixels (1/2.625pt on the emulator, 1/3pt on the simulator), so a size mid-ease can sit up to one pixel past 0.5pt of the web's fractional one." },
-  { platform: "android", cases: /./, check: "rest-x", limit: 1.5, reason: "Skia's glyph advances differ from Chrome's: the ink at rest sits up to ~1.3pt to one side for wide or large text (visual.ts's 'static' difference; motion is compared from each platform's rest)." },
+  { platform: "android", cases: /./, check: "rest-x", limit: 1.5, reason: "Skia's glyph advances differ from Chrome's: the ink at rest sits up to ~1.3pt to one side for wide or large text (motion is compared from each platform's rest)." },
   { platform: "ios", cases: /./, check: "rest-y", limit: 1, reason: "CoreText's line box differs from Chrome's for larger sizes: the ink at rest sits ~0.75pt lower for 20-36pt text (motion is compared from each platform's rest)." },
   { platform: "ios", cases: /^rtl-/, check: "root", limit: 12, reason: "iOS draws Hebrew in a fallback font: its advances and line box make the view 11.4pt narrower and 2.3pt taller at rest than Chrome's." },
   { platform: "ios", cases: /./, check: "root", limit: 1.01, reason: "CoreText's line box for SN Pro differs from Chrome's 'normal' line height (hhea ascent + descent + gap): the view rests 1.00pt taller at 36pt and 0.67pt shorter at 24pt, as <Text> does (rest.ts pins the view to <Text>); motion is compared beyond each platform's rest size." },
@@ -727,7 +727,7 @@ const graphemes = (s: string) =>
   Array.from(new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s), (g) => g.segment).filter((g) => g.trim()).sort().join("");
 type Row = {
   platform: string; id: string; t: number;
-  frame: { dx: number; dy: number; ink: number }; // visual.ts's: the whole frame's motion from rest, device − web
+  frame: { dx: number; dy: number; ink: number }; // the whole frame's motion from rest, device − web
   boxes: { id: string; text: string; dc: number; ink: number; colour: number; rgb: number }[];
   text: { web: string; dev: string };
   root: { dw: number; dh: number };
@@ -739,16 +739,16 @@ for (const platform of platforms) {
   const scale = scales.get(platform) ?? 3;
   const webCol = `web@${scale}`;
   for (const c of CASES) {
-    const devCaps = captures.get(platform)?.get(c.id);
-    const webCaps = captures.get(webCol)?.get(c.id);
+    const devCaps = captures.get(platform)?.get(c.id) ?? new Map<number, Capture>();
+    const webCaps = captures.get(webCol)?.get(c.id) ?? new Map<number, Capture>();
     const times = samplesOf(c);
     const before = failures.length;
     for (const t of times) {
-      if (!webCaps?.has(t)) fail({ platform: webCol, id: c.id, t, check: "missing", detail: "no web capture" });
-      if (!devCaps?.has(t)) fail({ platform, id: c.id, t, check: "missing", detail: "no device capture" });
+      if (!webCaps.has(t)) fail({ platform: webCol, id: c.id, t, check: "missing", detail: "no web capture" });
+      if (!devCaps.has(t)) fail({ platform, id: c.id, t, check: "missing", detail: "no device capture" });
     }
     const last = times[times.length - 1]!;
-    const wRest = webCaps?.get(last), dRest = devCaps?.get(last);
+    const wRest = webCaps.get(last), dRest = devCaps.get(last);
     if (!wRest || !dRest) continue;
     // Each platform's own rest: the last sample, the whole text.
     const wr = measure(img(wRest.png), scale), dr = measure(img(dRest.png), dRest.scale);
@@ -825,7 +825,7 @@ for (const platform of platforms) {
       if (!w || !d) continue;
       sum.samples++;
       for (const b of d.boxes) if (!b.png) fail({ platform, id: c.id, t, check: "skipped", detail: `box ${b.id} has no image` });
-      // visual.ts's measure: the whole frame's motion from its own rest, device against web.
+      // The whole frame's motion from its own rest, device against web.
       const wm = measure(img(w.png), scale), dm = measure(img(d.png), d.scale);
       const frame = {
         dx: dm.mass > 0.3 && wm.mass > 0.3 ? dm.cx - dr.cx - (wm.cx - wr.cx) : 0,
@@ -1065,7 +1065,7 @@ writeFileSync(
 );
 const fmt = (x: number, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "∞");
 for (const platform of platforms) {
-  console.log(`\n${platform}  (case: samples, boxes | worst box centroid pt, ink, chroma, rgb | visual.ts frame dx, dy, ink | rest offset | failures)`);
+  console.log(`\n${platform}  (case: samples, boxes | worst box centroid pt, ink, chroma, rgb | frame dx, dy, ink | rest offset | failures)`);
   for (const [id, s] of Object.entries(summary[platform]!))
     console.log(
       `  ${id.padEnd(20)} ${String(s.samples).padStart(3)} ${String(s.boxes).padStart(4)} | ${fmt(s.worstDc).padStart(5)} ${(s.worstInk * 100).toFixed(1).padStart(5)}% ${(s.worstColour * 100).toFixed(1).padStart(5)}% ${(s.worstRgb * 100).toFixed(0).padStart(3)}% | ${fmt(s.frameDx)} ${fmt(s.frameDy)} ${(s.frameInk * 100).toFixed(0)}% | ${fmt(s.restOffset.x)},${fmt(s.restOffset.y)} | ${s.fails}`,

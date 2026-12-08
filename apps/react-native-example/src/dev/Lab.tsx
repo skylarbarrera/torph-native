@@ -1,4 +1,4 @@
-// The visual lab: the host harness (tools/motion-compare/visual.ts) serves cases; this screen
+// The visual lab: the host harness (tools/motion-compare/oracle.ts) serves cases; this screen
 // shows each change, holds it at every requested time and posts back what the screen shows.
 import { useEffect, useRef, useState } from 'react';
 import { Dimensions, PixelRatio, Platform, StyleSheet, Text, View } from 'react-native';

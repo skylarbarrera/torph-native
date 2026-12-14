@@ -1,0 +1,100 @@
+// Publishes torph-core and torph-compose (settings.gradle) with the Vanniktech Maven Publish plugin:
+// release AAR, sources and javadoc jars, Gradle module metadata and a POM per artifact.
+//
+//   ./gradlew publishToMavenLocal                   ~/.m2, for trying the artifacts in an app
+//   ./gradlew publishAllPublicationsToStagingRepository
+//                                                   build/staging-repo, a file repository
+//   ./gradlew publishToMavenCentral                 Central Portal upload (see the README's Kotlin section)
+//
+// Signing is on only when a key is given, as Gradle properties or ORG_GRADLE_PROJECT_* variables:
+// signingInMemoryKey (+ signingInMemoryKeyId, signingInMemoryKeyPassword), or signing.keyId /
+// signing.gnupg.keyName. Central rejects unsigned artifacts; local publishing needs no key.
+// AGP, Kotlin and Gradle versions match the example apps and React Native 0.88 (AGP 9.2.1, Kotlin 2.2.0).
+plugins {
+  id "com.android.library" version "9.2.1" apply false
+  id "org.jetbrains.kotlin.android" version "2.2.0" apply false
+  id "org.jetbrains.kotlin.plugin.compose" version "2.2.0" apply false
+  id "com.vanniktech.maven.publish.base" version "0.37.0" apply false
+}
+
+// One version for npm and Maven: the package's.
+def packageVersion = new groovy.json.JsonSlurper().parse(file("../package.json")).version
+def torphVersion = providers.gradleProperty("VERSION_NAME").getOrElse(packageVersion)
+def signingKeyGiven = ["signingInMemoryKey", "signing.keyId", "signing.gnupg.keyName"]
+  .any { providers.gradleProperty(it).isPresent() }
+
+def artifacts = [
+  "torph-core": [
+    name: "torph core for Android",
+    description: "torph's animated text morphing for Android Views: TextMorphView over a native C++20 engine.",
+  ],
+  "torph-compose": [
+    name: "torph for Jetpack Compose",
+    description: "torph's animated text morphing for Jetpack Compose: the TextMorph composable.",
+  ],
+]
+
+subprojects { module ->
+  group = property("GROUP")
+  version = torphVersion
+  // Outputs here, apart from the example apps' builds of the same modules.
+  layout.buildDirectory = rootProject.layout.buildDirectory.dir(module.name)
+
+  apply plugin: "com.vanniktech.maven.publish.base"
+
+  plugins.withId("com.android.library") {
+    mavenPublishing {
+      configure(new com.vanniktech.maven.publish.AndroidSingleVariantLibrary(
+        new com.vanniktech.maven.publish.JavadocJar.Javadoc(),
+        new com.vanniktech.maven.publish.SourcesJar.Sources(),
+        "release",
+      ))
+      coordinates(property("GROUP"), module.name, torphVersion)
+      publishToMavenCentral()
+      if (signingKeyGiven) signAllPublications()
+
+      pom {
+        name = artifacts[module.name].name
+        description = artifacts[module.name].description
+        inceptionYear = "2026"
+        url = property("POM_URL")
+        licenses {
+          license {
+            name = property("POM_LICENSE_NAME")
+            url = property("POM_LICENSE_URL")
+            distribution = "repo"
+          }
+        }
+        developers {
+          developer {
+            id = property("POM_DEVELOPER_ID")
+            name = property("POM_DEVELOPER_NAME")
+            url = property("POM_DEVELOPER_URL")
+          }
+        }
+        scm {
+          url = property("POM_SCM_URL")
+          connection = property("POM_SCM_CONNECTION")
+          developerConnection = property("POM_SCM_DEV_CONNECTION")
+        }
+      }
+    }
+
+    publishing {
+      // Each dependency's resolved version in the POM too (Compose's come from the BOM), for
+      // Maven-POM consumers that don't import BOMs.
+      publications.withType(MavenPublication).configureEach {
+        versionMapping {
+          usage("java-api") { fromResolutionOf("releaseCompileClasspath") }
+          usage("java-runtime") { fromResolutionOf("releaseRuntimeClasspath") }
+        }
+      }
+      repositories {
+        maven {
+          name = "staging"
+          url = rootProject.layout.buildDirectory.dir("staging-repo")
+        }
+      }
+    }
+  }
+}

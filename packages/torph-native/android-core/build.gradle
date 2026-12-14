@@ -1,28 +1,29 @@
-// torph core for Android: TextMorphView and the native engine. No React Native dependency.
-buildscript {
-  repositories {
-    google()
-    mavenCentral()
-  }
-  dependencies {
-    classpath "com.android.tools.build:gradle:9.3.1"
-  }
-}
-
+// torph core for Android: TextMorphView and the native engine. No React Native.
+//
+// A plain library module: the build that includes it supplies the Android and Kotlin plugins and the
+// repositories (android-publish/ when publishing; the example apps otherwise). A host may set
+// compileSdkVersion, targetSdkVersion and ndkVersion in rootProject.ext, and the ABIs with the
+// reactNativeArchitectures property, as React Native's template does; each falls back to a default.
 apply plugin: "com.android.library"
 apply plugin: "org.jetbrains.kotlin.android"
 
 def ext(name, fallback) { rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback }
+def abis() {
+  def value = rootProject.findProperty("reactNativeArchitectures")
+  return value ? value.toString().split(",")*.trim() : ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
+}
 
 android {
   namespace "torph.core"
-  compileSdkVersion ext("compileSdkVersion", 36)
+  compileSdkVersion ext("compileSdkVersion", 37)
   ndkVersion ext("ndkVersion", "27.1.12297006")
 
   defaultConfig {
     // TextRunShaper, the NDK's ICU and RenderEffect blur.
     minSdkVersion 31
     targetSdkVersion ext("targetSdkVersion", 36)
+    // libtorphcore.so is resolved by name from JNI: keep the native methods' classes and names.
+    consumerProguardFiles "consumer-rules.pro"
     externalNativeBuild {
       cmake {
         cppFlags "-frtti -fexceptions -Wall -Wextra"
@@ -31,10 +32,12 @@ android {
           debug { cppFlags "-O1 -g" }
           release { cppFlags "-O2" }
         }
-        arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
-        if (rootProject.hasProperty("reactNativeArchitectures")) {
-          abiFilters(*rootProject.property("reactNativeArchitectures").split(","))
-        }
+        // c++_static: libtorphcore.so is the module's only native library and its JNI is plain C, so
+        // no C++ type crosses into another library. Linking the STL in keeps the AAR self-contained:
+        // no libc++_shared.so to ship, and none to clash with another library's copy in an app.
+        // Flexible page sizes: 16 KB-aligned segments for Android 15+ devices.
+        arguments "-DANDROID_STL=c++_static", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        abiFilters(*abis())
       }
     }
   }
@@ -49,11 +52,6 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
-}
-
-repositories {
-  google()
-  mavenCentral()
 }
 
 dependencies {

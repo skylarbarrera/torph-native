@@ -22,13 +22,3 @@ allprojects {
     mavenCentral()
   }
 }
-
-// Java 17 for every module, as the Kotlin side compiles for it.
-subprojects {
-  plugins.withId("com.android.library") {
-    android.compileOptions {
-      sourceCompatibility JavaVersion.VERSION_17
-      targetCompatibility JavaVersion.VERSION_17
-    }
-  }
-}

@@ -1,0 +1,26 @@
+// The standalone build that publishes torph's Android libraries as Maven artifacts:
+//   torph-core     (../android-core):    TextMorphView and the native engine, libtorphcore.so
+//   torph-compose  (../android-compose): the Compose TextMorph
+// The example apps include the same two modules as source projects; see build.gradle for the tasks.
+pluginManagement {
+  repositories {
+    google()
+    mavenCentral()
+    gradlePluginPortal()
+  }
+}
+
+dependencyResolutionManagement {
+  // The modules declare no repositories of their own: whatever includes them supplies these.
+  repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+  repositories {
+    google()
+    mavenCentral()
+  }
+}
+
+rootProject.name = "torph-android"
+
+include ":torph-core", ":torph-compose"
+project(":torph-core").projectDir = file("../android-core")
+project(":torph-compose").projectDir = file("../android-compose")

@@ -15,20 +15,31 @@
       "types": "./lib/typescript/src/additions.d.ts",
       "default": "./lib/module/additions.js"
     },
-    "./nitrogen/generated/shared/json/*": "./nitrogen/generated/shared/json/*",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
     "lib",
-    "android",
-    "cpp",
     "nitrogen",
     "nitro.json",
-    "*.podspec",
     "react-native.config.js",
-    "!ios/build",
-    "!android/build",
+    "*.podspec",
+    "Package.swift",
+    "cpp",
+    "apple",
+    "apple-core",
+    "apple-react",
+    "apple-react-kit",
+    "apple-fabric",
+    "android",
+    "android-core/torphcore.cmake",
+    "android-core/src/main/java/**",
+    "android-core/src/main/cpp/**",
+    "!cpp/engine/tests",
+    "!cpp/engine/build*",
+    "!**/build",
+    "!**/.cxx",
+    "!**/.gradle",
     "!android/gradle",
     "!android/gradlew",
     "!android/gradlew.bat",
@@ -36,13 +47,12 @@
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
-    "!**/.*",
-    "apple",
-    "Package.swift"
+    "!**/.*"
   ],
   "scripts": {
     "clean": "del-cli android/build lib",
-    "prepare": "bob build",
+    "build": "nitrogen && bob build && node scripts/resolve-nitro-types.mjs",
+    "prepack": "npm run build",
     "nitrogen": "nitrogen",
     "typecheck": "tsc",
     "test": "jest"
@@ -59,7 +69,15 @@
     "torph"
   ],
   "author": "Skylar Barrera",
-  "homepage": "https://torph.dev",
+  "homepage": "https://github.com/skylarbarrera/torph-native#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skylarbarrera/torph-native.git",
+    "directory": "packages/torph-native"
+  },
+  "bugs": {
+    "url": "https://github.com/skylarbarrera/torph-native/issues"
+  },
   "license": "MIT",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
@@ -80,10 +98,10 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
     "react": "*",
     "react-native": ">=0.88.0",
     "react-native-nitro-modules": "1.0.0-alpha.nightly.138.g43e09c161101",
+    "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
     "react-native-reanimated": ">=4.0.0"
   },
   "react-native-builder-bob": {
@@ -91,16 +109,10 @@
     "output": "lib",
     "targets": [
       [
-        "custom",
-        {
-          "script": "nitrogen",
-          "clean": "nitrogen/"
-        }
-      ],
-      [
         "module",
         {
-          "esm": true
+          "esm": false,
+          "configFile": "./babel.config.mjs"
         }
       ],
       [
@@ -132,5 +144,11 @@
     "react-native-reanimated": {
       "optional": true
     }
+  },
+  "swiftpmConfig": {
+    "name": "TorphNative",
+    "dependencies": [
+      "react-native-nitro-modules"
+    ]
   }
 }

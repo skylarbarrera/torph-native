@@ -4,6 +4,8 @@ import { Player, useFrames } from "./frames";
 import type { FrameCase } from "./frames";
 import styles from "./testbench/styles.module.css";
 
+const DEFAULTS = "default (no plugin)";
+
 export function SideBySide() {
   const manifest = useFrames();
   const [id, setId] = React.useState<string | null>(null);
@@ -18,11 +20,14 @@ export function SideBySide() {
     );
 
   const q = filter.trim().toLowerCase();
-  const groups = new Map<string, FrameCase[]>();
+  // The default morph (no plugin) first, then each plugin.
+  const groups = new Map<string, FrameCase[]>([[DEFAULTS, []]]);
   for (const c of manifest.cases) {
     if (q && !c.id.includes(q) && !c.look.includes(q)) continue;
-    groups.set(c.look, [...(groups.get(c.look) ?? []), c]);
+    const key = c.id.includes("classic") ? DEFAULTS : c.look;
+    groups.set(key, [...(groups.get(key) ?? []), c]);
   }
+  if (groups.get(DEFAULTS)!.length === 0) groups.delete(DEFAULTS);
   const current = manifest.cases.find((c) => c.id === id) ?? manifest.cases[0]!;
   const ios = current.offset.ios ?? 0;
   const android = current.offset.android ?? 0;

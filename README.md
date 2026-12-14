@@ -140,3 +140,4 @@ How the side-by-sides and device checks are produced: [docs/verification.md](doc
 # Acknowledgements
 
 - The engine and every plugin are a port of [torph](https://github.com/lochie/torph) by Lochie Axon. MIT licensed; both notices are in [LICENSE](LICENSE).
+- The test cases (`packages/test-cases`) and the site's testbench are copied from torph, and torph's web morph is the reference every native result is checked against.

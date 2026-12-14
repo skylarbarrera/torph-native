@@ -1,5 +1,5 @@
 // torph's API (torph, torph/react, torph/plugins/*) under torph's names. Anything torph doesn't have
-// is in `react-native-torph-native/additions` (./additions.ts); see docs/api.md for the full mapping.
+// is in `react-native-torph/additions` (./additions.ts); see docs/api.md for the full mapping.
 export {
   TextMorph,
   DEFAULT_TEXT_MORPH_OPTIONS,

@@ -2,13 +2,13 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-torph-native": ["./src/index"],
-      "react-native-torph-native/additions": ["./src/additions"]
+      "react-native-torph": ["./src/index"],
+      "react-native-torph/additions": ["./src/additions"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "customConditions": [
-      "react-native-torph-native-source",
+      "react-native-torph-source",
       "react-native-strict-api"
     ],
     "esModuleInterop": true,

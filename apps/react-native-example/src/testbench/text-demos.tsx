@@ -2,7 +2,7 @@
 // checks that read the DOM's layout have no native counterpart and are left out.
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
-import { TextMorph } from 'react-native-torph-native';
+import { TextMorph } from 'react-native-torph';
 import {
   CheckRow,
   Chips,

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dimensions, Platform, Pressable, Settings, StyleSheet, Text, View, type TextStyle } from 'react-native';
-import { TextMorph, type TorphPlugin } from 'react-native-torph-native';
-import { figure } from 'react-native-torph-native/additions';
+import { TextMorph, type TorphPlugin } from 'react-native-torph';
+import { figure } from 'react-native-torph/additions';
 import { local } from '../local';
 import { useRouter } from './router';
 import { LAB_HOST } from './Lab';

@@ -1,17 +1,17 @@
 {
-  "name": "react-native-torph-native",
+  "name": "react-native-torph",
   "version": "0.1.0",
   "description": "torph's text morphing, rendered natively on iOS and Android",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
     ".": {
-      "react-native-torph-native-source": "./src/index.tsx",
+      "react-native-torph-source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
     "./additions": {
-      "react-native-torph-native-source": "./src/additions.ts",
+      "react-native-torph-source": "./src/additions.ts",
       "types": "./lib/typescript/src/additions.d.ts",
       "default": "./lib/module/additions.js"
     },
@@ -117,7 +117,7 @@
       "customExportConditions": [
         "require",
         "react-native",
-        "react-native-torph-native-source"
+        "react-native-torph-source"
       ]
     },
     "modulePathIgnorePatterns": [

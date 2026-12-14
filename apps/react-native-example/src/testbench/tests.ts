@@ -1,6 +1,6 @@
 // site/src/surfaces/testbench/tests.ts and number-tests.ts: the shared cases, bound to the native
 // engine's segmentation (TorphSegmenter) instead of the bundled JS package.
-import { engineSegmentation, type EngineSegmentation } from 'react-native-torph-native/additions';
+import { engineSegmentation, type EngineSegmentation } from 'react-native-torph/additions';
 import { CASES, NUMBER_CASES, type NumberCase, type Result, type TestCase } from '@torph/test-cases';
 
 let engine: EngineSegmentation | null = null;

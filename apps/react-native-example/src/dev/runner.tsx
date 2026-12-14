@@ -19,8 +19,8 @@
 //   frames on the live clock, a few cases: frames over max(2× median, 34ms) (FrameMonitor)
 import { useEffect, useRef, useState } from 'react';
 import { PixelRatio, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextStyle } from 'react-native';
-import { TextMorph, type TextMorphHandle } from 'react-native-torph-native';
-import { engineSegmentation } from 'react-native-torph-native/additions';
+import { TextMorph, type TextMorphHandle } from 'react-native-torph';
+import { engineSegmentation } from 'react-native-torph/additions';
 import { CASES, NUMBER_CASES, type Result } from '@torph/test-cases';
 import type { RunConfig } from './run-config';
 import { EASINGS, SPEEDS, failColor, hairline, ink, morphText, muted, passColor, s as kit } from './kit';

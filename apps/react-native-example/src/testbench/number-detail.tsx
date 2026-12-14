@@ -1,7 +1,7 @@
 // site/src/surfaces/testbench/number-detail.tsx.
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { TextMorph } from 'react-native-torph-native';
+import { TextMorph } from 'react-native-torph';
 import type { Result } from '@torph/test-cases';
 import { AlignmentInspector } from './number-demos';
 import { DECIMALS, EASINGS, Header, Primary, SPEEDS, Scrubber, Toggle, Verdict, morphText, s, tabularStyle, useMorphRefs, type Align, type DecimalsKey, type EasingKey, type Locale, type Speed } from './kit';

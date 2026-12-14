@@ -2,8 +2,8 @@
 // morph with styled parts and the same text split across several morphs in a row.
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type TextStyle } from 'react-native';
-import { TextMorph, odometer, type TorphPlugin } from 'react-native-torph-native';
-import { figure, type MarkStyleProps } from 'react-native-torph-native/additions';
+import { TextMorph, odometer, type TorphPlugin } from 'react-native-torph';
+import { figure, type MarkStyleProps } from 'react-native-torph/additions';
 import { color, font } from '../theme';
 import { s } from './kit';
 

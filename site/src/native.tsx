@@ -9,7 +9,7 @@ const APIS = [
     code: `import {
   TextMorph,
   blur,
-} from "react-native-torph-native";
+} from "react-native-torph";
 
 <TextMorph style={{ fontSize: 32 }}>
   {label}
@@ -76,7 +76,7 @@ export function Native() {
       <section className={styles.section}>
         <h2>Install</h2>
         <p>React Native 0.88 or later, on the New Architecture:</p>
-        <CodeBlock lang="bash" code="npm install react-native-torph-native react-native-nitro-modules nitro-core" />
+        <CodeBlock lang="bash" code="npm install react-native-torph react-native-nitro-modules nitro-core" />
         <p>
           Without React Native, add <code>packages/torph-native</code> as a Swift package and depend on{" "}
           <code>TorphCore</code>, or include the <code>android-core</code> (Views) and <code>android-compose</code>{" "}

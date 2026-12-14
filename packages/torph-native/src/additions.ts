@@ -1,7 +1,7 @@
 // Native additions: everything here is not in torph. Each one's reason is in the README's
 // "Native additions" section.
 //
-//   import { figure, type MarkStyleProps } from 'react-native-torph-native/additions';
+//   import { figure, type MarkStyleProps } from 'react-native-torph/additions';
 
 // Styled parts: a marker plugin names ranges, and TextMorph's `markStyles` prop styles them.
 export { figure } from './plugins';

@@ -7,7 +7,7 @@ torph's engine (segmenting, diffing, timing and every plugin's motion) is ported
 ## Installation
 
 ```shell
-yarn add react-native-torph-native react-native-nitro-modules nitro-core
+yarn add react-native-torph react-native-nitro-modules nitro-core
 ```
 
 React Native 0.88+ on the New Architecture. For SwiftUI or UIKit (iOS 16+), add `packages/torph-native` as a Swift package (`TorphCore`). For Compose or Views (Android API 31+), use the Gradle projects `packages/torph-native/android-core` and `android-compose`.
@@ -17,7 +17,7 @@ React Native 0.88+ on the New Architecture. For SwiftUI or UIKit (iOS 16+), add 
 React Native:
 
 ```tsx
-import { TextMorph } from "react-native-torph-native";
+import { TextMorph } from "react-native-torph";
 
 <TextMorph>Hello world</TextMorph>;
 ```
@@ -56,7 +56,7 @@ For a field somebody is typing in, pass the caret position so the update matches
 Plugins change how text is cut up and how it moves, with torph's factories and option names:
 
 ```tsx
-import { TextMorph, blur } from "react-native-torph-native";
+import { TextMorph, blur } from "react-native-torph";
 
 <TextMorph plugins={[blur()]}>{copied ? "Copied" : "Copy"}</TextMorph>;
 ```
@@ -90,7 +90,7 @@ The API keeps torph's names, options and defaults. [docs/api.md](docs/api.md) ma
 
 ## Native additions
 
-Not in torph. On React Native they're in `react-native-torph-native/additions`; in Swift and Kotlin, in marked sections. Details are in [docs/api.md](docs/api.md#native-additions).
+Not in torph. On React Native they're in `react-native-torph/additions`; in Swift and Kotlin, in marked sections. Details are in [docs/api.md](docs/api.md#native-additions).
 
 - `figure()` and `markStyles` style a number's parts, such as a smaller fraction.
 - `counter()` and `fill()`: a counting-label odometer and a gradient fill.

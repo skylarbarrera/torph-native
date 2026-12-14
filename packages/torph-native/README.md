@@ -1,11 +1,11 @@
-# react-native-torph-native
+# react-native-torph
 
 API reference. For what this is, installing and a quick start, see the [repository README](../../README.md). How each name maps to torph's: [docs/api.md](../../docs/api.md).
 
 ## React Native: `<TextMorph>`
 
 ```tsx
-import { TextMorph, blur } from "react-native-torph-native";
+import { TextMorph, blur } from "react-native-torph";
 
 <TextMorph plugins={[blur()]} ease={{ stiffness: 150, damping: 19 }}>{label}</TextMorph>
 ```
@@ -87,7 +87,7 @@ Every torph factory is exported from the package root, and its options are typed
 
 Composition follows torph. A look that restyles text (`blur`, `slot`, `wave`, `mask`) does so by an override that wins unless an earlier plugin handles that phase, so `[classic(), wave()]` and `[wave(), classic()]` both move text by wave. `trend` adds its flash to any look: `[mask(), trend()]`.
 
-Three plugins are not in torph. They're exported from `react-native-torph-native/additions`:
+Three plugins are not in torph. They're exported from `react-native-torph/additions`:
 
 | Plugin | Options | |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 // site/src/surfaces/testbench/test-detail.tsx and sandbox-card.tsx.
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { TextMorph } from 'react-native-torph-native';
+import { TextMorph } from 'react-native-torph';
 import type { Result } from '@torph/test-cases';
 import { EASINGS, Header, Primary, SPEEDS, Scrubber, Toggle, Verdict, morphText, placeholder, s, useMorphRefs, type Align, type EasingKey, type Speed } from './kit';
 import { torph, type BenchCase } from './tests';

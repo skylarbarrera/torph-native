@@ -3,7 +3,7 @@
 // Every case's `verify` runs on load, against the native engine.
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
-import pkg from 'react-native-torph-native/package.json';
+import pkg from 'react-native-torph/package.json';
 import type { Result } from '@torph/test-cases';
 import { color, font } from '../theme';
 import { ALIGNS, DECIMALS, EASINGS, LOCALES, SPEEDS, type Align, type DecimalsKey, type EasingKey, type Locale, type Speed } from './config';

@@ -15,7 +15,7 @@
 //   frames  on the live clock, a few cases: frames over max(2x median, 34ms)
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextStyle } from 'react-native';
-import { TextMorph, type TextMorphHandle } from 'react-native-torph-native';
+import { TextMorph, type TextMorphHandle } from 'react-native-torph';
 import { CASES, NUMBER_CASES } from '@torph/test-cases';
 import { color, font } from '../theme';
 import { EASINGS, SPEEDS, Primary, failColor, hairline, ink, morphText, muted, passColor, s as kit } from './kit';

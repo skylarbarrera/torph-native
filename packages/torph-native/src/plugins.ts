@@ -1,6 +1,6 @@
 // torph's plugins with upstream's factory and option names (torph/plugins/*), composed in a list as
 // upstream does. Each is a description the native engine runs, not torph's hooks object.
-// Native additions (exported from `react-native-torph-native/additions`, not the main entry):
+// Native additions (exported from `react-native-torph/additions`, not the main entry):
 // `figure()`, `fill()` and `counter()`, at the end of this file.
 
 export type TorphPlugin =

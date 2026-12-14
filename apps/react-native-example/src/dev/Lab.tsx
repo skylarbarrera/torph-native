@@ -2,7 +2,7 @@
 // shows each change, holds it at every requested time and posts back what the screen shows.
 import { useEffect, useRef, useState } from 'react';
 import { Dimensions, PixelRatio, Platform, StyleSheet, Text, View } from 'react-native';
-import { TextMorph, type TextMorphHandle } from 'react-native-torph-native';
+import { TextMorph, type TextMorphHandle } from 'react-native-torph';
 import { pluginsOf } from './plugins';
 
 export const LAB_HOST = 'http://localhost:8098';

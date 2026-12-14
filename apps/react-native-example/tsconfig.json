@@ -3,8 +3,8 @@
   "compilerOptions": {
     "rootDir": "../..",
     "paths": {
-      "react-native-torph-native": ["../../packages/torph-native/src/index"],
-      "react-native-torph-native/additions": ["../../packages/torph-native/src/additions"]
+      "react-native-torph": ["../../packages/torph-native/src/index"],
+      "react-native-torph/additions": ["../../packages/torph-native/src/additions"]
     }
   },
   "include": ["src"]

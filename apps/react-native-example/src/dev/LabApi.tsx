@@ -29,8 +29,8 @@ import {
   wave,
   type TextMorphHandle,
   type TextMorphProps,
-} from 'react-native-torph-native';
-import { counter, figure, fill } from 'react-native-torph-native/additions';
+} from 'react-native-torph';
+import { counter, figure, fill } from 'react-native-torph/additions';
 
 // The shared value's view turns its figures as an odometer: the earned-ticker pairing.
 const ODOMETER = [odometer()];

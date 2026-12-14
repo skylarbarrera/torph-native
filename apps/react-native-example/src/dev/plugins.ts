@@ -1,7 +1,7 @@
 // The harness hosts name looks as the engine's preset strings ("blur", "mask?cascade=line",
 // "counter|figure"); TextMorph takes plugins. This turns one into the other: the library's
 // presetOf gives the same string back.
-import type { TorphPlugin } from 'react-native-torph-native';
+import type { TorphPlugin } from 'react-native-torph';
 
 export function pluginsOf(preset: string | undefined): TorphPlugin[] {
   if (!preset) return [];

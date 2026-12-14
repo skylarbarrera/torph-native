@@ -101,7 +101,7 @@ Each factory takes torph's options with torph's defaults. RN exports each option
 
 ## Native additions
 
-RN: `import { … } from "react-native-torph-native/additions"`. Swift: the `// MARK: - Native additions` and `// MARK: - Testing` extensions. Kotlin: the `Native additions` and `Testing` sections.
+RN: `import { … } from "react-native-torph/additions"`. Swift: the `// MARK: - Native additions` and `// MARK: - Testing` extensions. Kotlin: the `Native additions` and `Testing` sections.
 
 | Addition | React Native | Swift | Kotlin | Why |
 | --- | --- | --- | --- | --- |

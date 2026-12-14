@@ -4,7 +4,7 @@
 // the steps are driven from here: each is the same native change the native tween makes.
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { TextMorph, classic } from 'react-native-torph-native';
+import { TextMorph, classic } from 'react-native-torph';
 import { pluginsOf } from './plugins';
 
 type TextMorphPreset = string;

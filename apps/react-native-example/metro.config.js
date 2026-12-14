@@ -10,7 +10,7 @@ const config = withMetroConfig(getDefaultConfig(__dirname), {
   root,
   dirname: __dirname,
   // Resolve the library to its TypeScript source, so edits show up without a build.
-  conditions: ['react-native-torph-native-source'],
+  conditions: ['react-native-torph-source'],
 });
 
 // The motion tools write screenshots and builds under tools/: Metro watching them would reload

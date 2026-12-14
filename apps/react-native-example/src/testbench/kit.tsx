@@ -2,7 +2,7 @@
 // scrubber (scrubber.tsx) and a range slider.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View, type TextStyle } from 'react-native';
-import type { TextMorphHandle } from 'react-native-torph-native';
+import type { TextMorphHandle } from 'react-native-torph';
 import { color, font } from '../theme';
 import type { Align, DecimalsKey, EasingKey, Locale, Speed } from './config';
 

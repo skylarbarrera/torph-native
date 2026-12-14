@@ -44,3 +44,58 @@ jobs:
         run: yarn site:build
         env:
           TORPH_DIR: ${{ github.workspace }}/torph
+
+  swift-package:
+    # The root Package.swift, as an app that adds the repo by URL builds it.
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build TorphCore for iOS, tvOS and visionOS
+        run: |
+          for platform in "iOS Simulator" "tvOS Simulator" "visionOS Simulator"; do
+            xcodebuild build -scheme TorphNative -destination "generic/platform=$platform" -quiet
+          done
+
+  android-artifacts:
+    # torph-core and torph-compose as published to Maven, signed only when keys are present.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build and publish to the local Maven repository
+        working-directory: packages/torph-native/android-publish
+        run: ./gradlew publishToMavenLocal --no-daemon
+
+  npm-package:
+    # The tarball npm would publish: built, and holding every native folder the builds need.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Pack
+        working-directory: packages/torph-native
+        run: |
+          yarn build
+          npm pack --json --ignore-scripts > ../../pack.json
+          node -e '
+            const files = require("../../pack.json")[0].files.map((f) => f.path);
+            const need = ["lib/module/index.js", "lib/typescript/src/index.d.ts", "android/build.gradle",
+              "android-core/torphcore.cmake", "apple-core", "apple-react", "apple-react-kit", "apple-fabric",
+              "cpp/engine/Engine.cpp", "nitrogen/generated", "Package.swift", "TorphNative.podspec"];
+            const missing = need.filter((n) => !files.some((f) => f.startsWith(n)));
+            if (missing.length) { console.error("Missing from the tarball:", missing); process.exit(1); }
+            console.log(files.length + " files packed");
+          ' 

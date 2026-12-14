@@ -15,7 +15,7 @@
     "example:react-native:android": "yarn workspace react-native-example android",
     "example:swiftui": "open apps/swiftui-example/TorphExample.xcodeproj",
     "example:compose": "cd apps/compose-example && ./gradlew :app:installDebug",
-    "test": "yarn workspace react-native-torph test && bun test tools/motion-compare/goldens",
+    "test": "scripts/check-swift-manifests.sh && yarn workspace react-native-torph test && bun test tools/motion-compare/goldens",
     "typecheck": "yarn workspace react-native-torph typecheck && yarn workspace react-native-example typecheck && tsc -p tools",
     "verify": "bun tools/motion-compare/goldens/compare.ts && bun tools/motion-compare/testbench.ts",
     "sync-cases": "scripts/sync-cases.sh",

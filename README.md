@@ -6,20 +6,65 @@ torph's engine (segmenting, diffing, timing and every plugin's motion) is ported
 
 ## Installation
 
+### React Native
+
+React Native 0.88+ on the New Architecture, iOS 16+, Android API 31+. torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
+
 ```shell
-yarn add react-native-torph react-native-nitro-modules nitro-core
+yarn add react-native-torph react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 nitro-core@1.0.0-alpha.nightly.138.g43e09c161101
 ```
 
-React Native 0.88+ on the New Architecture. For SwiftUI or UIKit (iOS 16+), add `packages/torph-native` as a Swift package (`TorphCore`). For Compose or Views (Android API 31+), use the Gradle projects `packages/torph-native/android-core` and `android-compose`.
+1. Android: in `android/build.gradle`, set `minSdkVersion = 31`.
+2. iOS: set the app's deployment target to iOS 16.0 (Xcode: the app target → General → Minimum Deployments; the build setting is `IPHONEOS_DEPLOYMENT_TARGET`).
+3. iOS: Nitro V1 builds with Swift Package Manager, not CocoaPods (Swift 6.4+, so a current Xcode). From the app's folder, run `npx react-native spm add --deintegrate` once: it moves the template's CocoaPods setup to SwiftPM. After adding or upgrading a native package, run `npx react-native spm update`.
+
+Then build and run as usual. Reanimated is optional; install it to pass a shared value as `value`.
+
+### Native apps
+
+For Compose or Views (Android API 31+, compileSdk 37), add one artifact; it carries the native engine for every ABI, so no NDK is needed:
+
+```kotlin
+dependencies {
+  implementation("io.github.skylarbarrera:torph-compose:0.1.0") // Compose; includes torph-core
+  // implementation("io.github.skylarbarrera:torph-core:0.1.0")  // Views only
+}
+```
+
+Until it's on Maven Central, publish it locally with `./gradlew publishToMavenLocal` in `packages/torph-native/android-publish` and add `mavenLocal()` to your repositories.
+
+SwiftUI or UIKit (iOS 16+, tvOS 16+, visionOS 1+, Mac Catalyst): in Xcode, choose **File → Add Package Dependencies…**, enter `https://github.com/skylarbarrera/torph-native`, and add the `TorphCore` library to your app target. In a `Package.swift`:
+
+```swift
+dependencies: [
+  .package(url: "https://github.com/skylarbarrera/torph-native", branch: "main"),
+],
+targets: [
+  .target(name: "MyApp", dependencies: [.product(name: "TorphCore", package: "torph-native")]),
+]
+```
+
+Then `import TorphCore`. There's no AppKit view, so a Mac app uses it through Mac Catalyst.
 
 ## Usage
 
 React Native:
 
 ```tsx
+import { useState } from "react";
+import { Pressable, View } from "react-native";
 import { TextMorph } from "react-native-torph";
 
-<TextMorph>Hello world</TextMorph>;
+export default function App() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <Pressable onPress={() => setCopied((c) => !c)}>
+        <TextMorph style={{ fontSize: 32 }}>{copied ? "Copied" : "Copy"}</TextMorph>
+      </Pressable>
+    </View>
+  );
+}
 ```
 
 SwiftUI:

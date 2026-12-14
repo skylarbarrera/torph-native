@@ -1,6 +1,20 @@
 # react-native-torph
 
-API reference. For what this is, installing and a quick start, see the [repository README](../../README.md). How each name maps to torph's: [docs/api.md](../../docs/api.md).
+[torph](https://github.com/lochie/torph)'s text morphing, drawn natively on iOS and Android. Overview and the SwiftUI and Compose packages: the [repository README](https://github.com/skylarbarrera/torph-native#readme). How each name maps to torph's: [docs/api.md](https://github.com/skylarbarrera/torph-native/blob/main/docs/api.md).
+
+## Install (React Native)
+
+React Native 0.88+ on the New Architecture, iOS 16+, Android API 31+. torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
+
+```shell
+yarn add react-native-torph react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 nitro-core@1.0.0-alpha.nightly.138.g43e09c161101
+```
+
+1. Android: in `android/build.gradle`, set `minSdkVersion = 31`.
+2. iOS: set the app's deployment target to iOS 16.0 (Xcode: the app target → General → Minimum Deployments; the build setting is `IPHONEOS_DEPLOYMENT_TARGET`).
+3. iOS: Nitro V1 builds with Swift Package Manager, not CocoaPods (Swift 6.4+, so a current Xcode). From the app's folder, run `npx react-native spm add --deintegrate` once: it moves the template's CocoaPods setup to SwiftPM. After adding or upgrading a native package, run `npx react-native spm update`.
+
+Then build and run as usual. Reanimated is optional; install it to pass a shared value as `value`.
 
 ## React Native: `<TextMorph>`
 
@@ -122,6 +136,8 @@ view.setText("$1,234.56")
 - **`TorphNumberSymbols`**: the separators `figure()` reads; by default the locale's.
 
 ## Android: `torph.core` and `torph.compose`
+
+`io.github.skylarbarrera:torph-compose` (Compose) or `torph-core` (Views), API 31+. The AAR holds `libtorphcore.so` for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86` (16 KB page aligned, C++ STL linked in) and its own R8 rules. The artifacts are built by [`android-publish`](android-publish/build.gradle); the example apps include `android-core` and `android-compose` as source projects instead.
 
 ```kotlin
 // Compose

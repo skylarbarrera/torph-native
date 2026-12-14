@@ -1,4 +1,10 @@
 // Curve mathematics and fade timings ported from lochie/torph c4c2359 (MIT).
+// Match JavaScript arithmetic: no fused multiply-add, so the bezier search decides as torph does.
+// In the source rather than as -ffp-contract=off, so every build of this file gets it (SwiftPM
+// refuses unsafe flags from a remote package). GCC builds pass the flag (CMakeLists.txt).
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
 #include "Motion.hpp"
 #include <algorithm>
 #include <cctype>
@@ -6,10 +12,6 @@
 #include <limits>
 #include <sstream>
 #include <stdexcept>
-// Match JavaScript arithmetic: a fused multiply-add can change the bezier search.
-#if defined(__clang__)
-#pragma clang fp contract(off)
-#endif
 namespace torph {
 namespace {
 // A clock landing exactly on start + duration can read a few ulps short.

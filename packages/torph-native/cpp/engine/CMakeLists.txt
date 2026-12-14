@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 3.22)
 project(TorphEngine LANGUAGES CXX)
 add_library(torph_engine STATIC Container.cpp Engine.cpp Marks.cpp Motion.cpp Presets.cpp Session.cpp Tween.cpp)
 target_compile_features(torph_engine PUBLIC cxx_std_20)
-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+# Clang builds turn floating-point contraction off in the sources (#pragma clang fp contract(off)),
+# which is what SwiftPM builds get; GCC has no such pragma, so it takes the flag.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   target_compile_options(torph_engine PRIVATE -ffp-contract=off)
 endif()
 target_include_directories(torph_engine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")

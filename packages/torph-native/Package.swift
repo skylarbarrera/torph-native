@@ -1,5 +1,11 @@
 // swift-tools-version: 6.2
 
+// The React Native binding. React Native's Swift Package autolinking reads this manifest from
+// node_modules/react-native-torph (see `react-native spm`); it builds the UIKit / SwiftUI core and the binding.
+//
+// A UIKit or SwiftUI app doesn't use this file: it adds the repository by git URL and gets the root
+// Package.swift, which builds the same core targets (the `torph-core` block below) and nothing else.
+
 import PackageDescription
 
 let package = Package(
@@ -7,110 +13,107 @@ let package = Package(
   platforms: [.iOS(.v16), .macOS(.v13), .tvOS(.v16), .visionOS(.v1)],
   cxxLanguageStandard: .cxx20
 )
+package.targets += torphCoreTargets(root: "")
 
-// The shared engine (matching, motion, container size): plain C++20, no React Native or OS dependency.
+// React Native's side, Objective-C: <Text>'s own styling and the shadow node's size clock by tag.
+// ReactNative and NitroModules are the packages React Native's autolinking places beside this one
+// (addNitrogenTargets below adds them).
 package.targets.append(
   .target(
-    name: "TorphEngine",
-    path: "cpp/engine",
-    exclude: ["tests", "CMakeLists.txt", "README.md", "UPSTREAM-LICENSE"],
-    sources: ["Container.cpp", "Engine.cpp", "Marks.cpp", "Motion.cpp", "Presets.cpp", "Session.cpp", "Tween.cpp"],
-    publicHeadersPath: ".",
+    name: "TorphReactKit",
+    dependencies: [
+      .product(name: "ReactHeaders", package: "ReactNative"),
+      .product(name: "ReactNativeHeaders", package: "ReactNative"),
+      .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
+    ],
+    path: "apple-react-kit",
+    publicHeadersPath: "include",
     cxxSettings: [
+      .define("DEBUG", .when(configuration: .debug)),
       .define("NDEBUG", .when(configuration: .release)),
-      // Keeps the bezier search's float decisions identical to JavaScript's (see README).
-      .unsafeFlags(["-ffp-contract=off"]),
+      .disableWarning("nullability-extension"),
     ]
   )
 )
 
-// The core, UIKit only (no React Native): TextKit layout and the engine's Objective-C face...
+// Nitrogen generates the native targets below when you run npm run specs: the binding lives in apple-react.
+// cpp/ is Android's (CMake); on Apple the shadow node builds in TorphFabric, after the Swift module it needs.
+addNitrogenTargets(to: package, swiftSources: ["apple-react"], cxxSources: [], dependencies: ["TorphCore", "TorphReactKit"])
+
+// The measuring shadow node and the category that installs it. Nitro v1 keeps string props as Swift Strings
+// in C++, so this has to build after the Swift module, with the generated Swift header in reach.
 package.targets.append(
   .target(
-    name: "TorphCoreKit",
-    dependencies: ["TorphEngine"],
-    path: "apple-core",
-    publicHeadersPath: "include",
-    cxxSettings: [.define("NDEBUG", .when(configuration: .release))]
+    name: "TorphFabric",
+    dependencies: [
+      "TorphNative",
+      "TorphReactKit",
+      "TorphEngine",
+      "TorphNativeAppleCxx",
+      "TorphNativeSwiftBridge",
+      .product(name: "NitroModules", package: "NitroModules"),
+      .product(name: "ReactHeaders", package: "ReactNative"),
+      .product(name: "ReactNativeHeaders", package: "ReactNative"),
+      .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
+    ],
+    path: ".",
+    exclude: nitrogenExcludes(in: ".", keeping: ["cpp/TorphShadowNode.cpp", "cpp/TorphContainer.cpp", "apple-fabric/TorphComponentOverride.mm"]),
+    sources: ["cpp/TorphShadowNode.cpp", "cpp/TorphContainer.cpp", "apple-fabric/TorphComponentOverride.mm"],
+    publicHeadersPath: "apple-fabric",
+    cxxSettings: [
+      .define("DEBUG", .when(configuration: .debug)),
+      .define("NDEBUG", .when(configuration: .release)),
+      .disableWarning("nullability-extension"),
+      .headerSearchPath("cpp"),
+      .headerSearchPath("cpp/engine"),
+      .headerSearchPath("nitrogen/generated/apple/c++/include"),
+      .unsafeFlags(["-I${GENERATED_MODULEMAP_DIR}", "-fno-modules"]),
+    ]
   )
 )
+package.products[0] = .library(name: "TorphNative", targets: ["TorphNativeCxx", "TorphNative", "TorphNativeSwiftBridge", "TorphReactKit", "TorphFabric", "TorphCore", "TorphCoreKit", "TorphEngine"])
+package.products.append(torphCoreProduct())
 
-// ...and the view itself: TextMorphView, for UIKit and SwiftUI apps, and under the React Native binding.
-package.targets.append(
-  .target(
-    name: "TorphCore",
-    dependencies: ["TorphCoreKit"],
-    path: "apple",
-    swiftSettings: [.swiftLanguageMode(.v6)]
-  )
-)
-
-// React Native's packages, where its autolinking places them. A UIKit or SwiftUI app has neither,
-// and gets the core alone: the TorphCore product below.
-let packageDirectory = URL(fileURLWithPath: Context.packageDirectory)
-let hasReactNative = ["../../../../xcframeworks", "../NitroModules"].allSatisfy {
-  FileManager.default.fileExists(atPath: packageDirectory.appendingPathComponent($0).standardized.path)
-}
-
-if hasReactNative {
-  // React Native's side, Objective-C: <Text>'s own styling and the shadow node's size clock by tag.
-  package.targets.append(
+// torph-core:begin
+// The UIKit / SwiftUI core, the same in ./Package.swift and packages/torph-native/Package.swift except for
+// `root`, the path from the manifest to packages/torph-native. Change both together.
+func torphCoreTargets(root: String) -> [Target] {
+  [
+    // The shared engine (matching, motion, container size): plain C++20, no React Native or OS dependency.
+    // Each source turns floating-point contraction off itself (#pragma clang fp contract(off)), so the
+    // bezier search decides as JavaScript does without a compiler flag.
     .target(
-      name: "TorphReactKit",
-      dependencies: [
-        .product(name: "ReactHeaders", package: "ReactNative"),
-        .product(name: "ReactNativeHeaders", package: "ReactNative"),
-        .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
-      ],
-      path: "apple-react-kit",
+      name: "TorphEngine",
+      path: root + "cpp/engine",
+      exclude: ["tests", "CMakeLists.txt", "README.md", "UPSTREAM-LICENSE"],
+      sources: ["Container.cpp", "Engine.cpp", "Marks.cpp", "Motion.cpp", "Presets.cpp", "Session.cpp", "Tween.cpp"],
+      publicHeadersPath: ".",
+      cxxSettings: [.define("NDEBUG", .when(configuration: .release))]
+    ),
+    // TextKit layout and the engine's Objective-C face (UIKit, no React Native)...
+    .target(
+      name: "TorphCoreKit",
+      dependencies: ["TorphEngine"],
+      path: root + "apple-core",
       publicHeadersPath: "include",
-      cxxSettings: [
-        .define("DEBUG", .when(configuration: .debug)),
-        .define("NDEBUG", .when(configuration: .release)),
-        .disableWarning("nullability-extension"),
-      ]
-    )
-  )
-
-  // Nitrogen generates the native targets below when you run npm run specs: the binding lives in apple-react.
-  // cpp/ is Android's (CMake); on Apple the shadow node builds in TorphFabric, after the Swift module it needs.
-  addNitrogenTargets(to: package, swiftSources: ["apple-react"], cxxSources: [], dependencies: ["TorphCore", "TorphReactKit"])
-
-  // The measuring shadow node and the category that installs it. Nitro v1 keeps string props as Swift Strings
-  // in C++, so this has to build after the Swift module, with the generated Swift header in reach.
-  package.targets.append(
+      cxxSettings: [.define("NDEBUG", .when(configuration: .release))]
+    ),
+    // ...and the view itself: TextMorphView and TextMorph, for UIKit and SwiftUI apps and under the
+    // React Native binding.
     .target(
-      name: "TorphFabric",
-      dependencies: [
-        "TorphNative",
-        "TorphReactKit",
-        "TorphEngine",
-        "TorphNativeAppleCxx",
-        "TorphNativeSwiftBridge",
-        .product(name: "NitroModules", package: "NitroModules"),
-        .product(name: "ReactHeaders", package: "ReactNative"),
-        .product(name: "ReactNativeHeaders", package: "ReactNative"),
-        .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
-      ],
-      path: ".",
-      exclude: nitrogenExcludes(in: ".", keeping: ["cpp/TorphShadowNode.cpp", "cpp/TorphContainer.cpp", "apple-fabric/TorphComponentOverride.mm"]),
-      sources: ["cpp/TorphShadowNode.cpp", "cpp/TorphContainer.cpp", "apple-fabric/TorphComponentOverride.mm"],
-      publicHeadersPath: "apple-fabric",
-      cxxSettings: [
-        .define("DEBUG", .when(configuration: .debug)),
-        .define("NDEBUG", .when(configuration: .release)),
-        .disableWarning("nullability-extension"),
-        .headerSearchPath("cpp"),
-        .headerSearchPath("cpp/engine"),
-        .headerSearchPath("nitrogen/generated/apple/c++/include"),
-        .unsafeFlags(["-I${GENERATED_MODULEMAP_DIR}", "-fno-modules"]),
-      ]
-    )
-  )
-  package.products[0] = .library(name: "TorphNative", targets: ["TorphNativeCxx", "TorphNative", "TorphNativeSwiftBridge", "TorphReactKit", "TorphFabric", "TorphCore", "TorphCoreKit", "TorphEngine"])
+      name: "TorphCore",
+      dependencies: ["TorphCoreKit"],
+      path: root + "apple",
+      swiftSettings: [.swiftLanguageMode(.v6)]
+    ),
+  ]
 }
-// A UIKit / SwiftUI app without React Native takes this one.
-package.products.append(.library(name: "TorphCore", targets: ["TorphCore", "TorphCoreKit", "TorphEngine"]))
+
+// A UIKit / SwiftUI app links this one.
+func torphCoreProduct() -> Product {
+  .library(name: "TorphCore", targets: ["TorphCore", "TorphCoreKit", "TorphEngine"])
+}
+// torph-core:end
 
 // nitrogen:begin
 //

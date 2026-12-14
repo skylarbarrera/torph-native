@@ -631,7 +631,7 @@ open class TextMorphView: UIView {
     }
   }
 
-  private func scale() -> CGFloat { window?.screen.scale ?? traitCollection.displayScale }
+  private func scale() -> CGFloat { window?.torphScreenScale ?? traitCollection.displayScale }
 
   /// The engine's marks for the value: its runs, and the keys for what shapes and what paints it.
   private func currentMarks() -> TorphMarks {
@@ -913,7 +913,7 @@ extension TextMorphView {
     guard let window else { return nil }
     let rect = convert(bounds, to: window).insetBy(dx: -padding, dy: -padding)
     let format = UIGraphicsImageRendererFormat()
-    format.scale = window.screen.scale
+    format.scale = window.torphScreenScale
     format.preferredRange = .standard
     return UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
       window.drawHierarchy(in: CGRect(origin: CGPoint(x: -rect.minX, y: -rect.minY), size: window.bounds.size),

@@ -14,7 +14,7 @@ A C++20 port of torph's text and number matching, motion and plugins (torph 0.2.
 
 Each renderer owns one session and uses it from one thread. Keep text as UTF-16 code units, unpaired surrogates included, as torph's character morphing splits with `split("")`.
 
-Floating-point contraction is off (`-ffp-contract=off`) in every build, so the bezier solver makes the same decisions as JavaScript.
+Floating-point contraction is off in every build, so the bezier solver makes the same decisions as JavaScript: each source file sets `#pragma clang fp contract(off)`, and GCC builds pass `-ffp-contract=off`. Don't add a file without the pragma.
 
 One intended difference: a critically damped spring uses its analytic limit, where torph divides by zero at a damping ratio of exactly 1.
 

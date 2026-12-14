@@ -493,7 +493,7 @@ final class TorphEngineRenderer {
 
   private func makePiece(_ source: (segment: TorphMorphSegment, layout: TorphTextLayout, size: CGSize), slot: Bool,
                          feather: Bool) -> Piece {
-    let scale = host.window?.screen.scale ?? UIScreen.main.scale
+    let scale = host.torphPixelScale
     func aligned(_ r: CGRect) -> CGRect {
       let x = (r.minX * scale).rounded(.down) / scale
       let y = (r.minY * scale).rounded(.down) / scale
@@ -1157,7 +1157,7 @@ final class TorphEngineRenderer {
       let key = "\(from) \(dir) \(steps) \(spacing)"
       if let raster, raster.key == key { return raster.image }
       let format = UIGraphicsImageRendererFormat()
-      format.scale = self.window?.screen.scale ?? UIScreen.main.scale
+      format.scale = self.torphPixelScale
       format.opaque = false
       format.preferredRange = .standard
       let colors = [UIColor.black.withAlphaComponent(0).cgColor, UIColor.black.cgColor] as CFArray
@@ -1243,5 +1243,28 @@ final class TorphEngineRenderer {
       let renderer = self.renderer
       MainActor.assumeIsolated { renderer?.tick() }
     }
+  }
+}
+
+// visionOS has no UIScreen: there a window's scale is its display scale.
+extension UIWindow {
+  /// Pixels per point on the window's screen.
+  var torphScreenScale: CGFloat {
+    #if os(visionOS)
+    traitCollection.displayScale
+    #else
+    screen.scale
+    #endif
+  }
+}
+
+extension UIView {
+  /// Pixels per point where the view draws: its window's screen, or the main screen before it has a window.
+  var torphPixelScale: CGFloat {
+    #if os(visionOS)
+    window?.torphScreenScale ?? traitCollection.displayScale
+    #else
+    window?.torphScreenScale ?? UIScreen.main.scale
+    #endif
   }
 }

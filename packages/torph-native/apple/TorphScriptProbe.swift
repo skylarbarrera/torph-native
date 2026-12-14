@@ -17,7 +17,7 @@ public enum TorphScriptProbe {
 
   private static func image(_ window: UIWindow, _ rect: CGRect) -> UIImage {
     let format = UIGraphicsImageRendererFormat()
-    format.scale = window.screen.scale
+    format.scale = window.torphScreenScale
     format.preferredRange = .standard
     return UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
       window.drawHierarchy(in: CGRect(origin: CGPoint(x: -rect.minX, y: -rect.minY), size: window.bounds.size),
@@ -138,7 +138,7 @@ public enum TorphScriptProbe {
     let composite = image(window, union)
     for (k, j) in jobs.enumerated() {
       let json: [String: Any] = [
-        "scale": window.screen.scale,
+        "scale": window.torphScreenScale,
         "root": ["x": j.root.minX, "y": j.root.minY, "w": j.root.width, "h": j.root.height],
         "padding": j.request.padding,
         "png": crop(composite, union, j.rect),

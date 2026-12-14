@@ -21,6 +21,7 @@ local.properties
 xcuserdata/
 *.xcuserstate
 .xcode.env.local
+.swiftpm/
 Package.resolved
 .metro-health-check*
 .idea/

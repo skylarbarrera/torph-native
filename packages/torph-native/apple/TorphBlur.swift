@@ -13,7 +13,7 @@ enum TorphBlur {
     guard let format = vImage_CGImageFormat(cgImage: image),
           var full = try? vImage_Buffer(cgImage: image, format: format),
           var src = try? vImage_Buffer(width: w, height: h, bitsPerPixel: 32),
-          var dst = try? vImage_Buffer(width: w, height: h, bitsPerPixel: 32)
+          let dst = try? vImage_Buffer(width: w, height: h, bitsPerPixel: 32)
     else { return nil }
     defer {
       full.free()

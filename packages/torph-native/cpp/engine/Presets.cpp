@@ -2,6 +2,12 @@
 // c4c2359669224593597d5987d4be106fe6646f6b (plugins/index.ts, fade.ts,
 // numbers.ts + utils/number-animate.ts, plugins/blur, plugins/slot,
 // plugins/wave, plugins/mask, plugins/trend, plugins/odometer). MIT.
+// Match JavaScript arithmetic: no fused multiply-add, so the bezier search decides as torph does.
+// In the source rather than as -ffp-contract=off, so every build of this file gets it (SwiftPM
+// refuses unsafe flags from a remote package). GCC builds pass the flag (CMakeLists.txt).
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
 #include "Motion.hpp"
 #include <algorithm>
 #include <cmath>

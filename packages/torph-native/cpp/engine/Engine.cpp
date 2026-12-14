@@ -1,4 +1,10 @@
 // Algorithm port of lochie/torph c4c2359, MIT. See UPSTREAM-LICENSE.
+// Match JavaScript arithmetic: no fused multiply-add, so the bezier search decides as torph does.
+// In the source rather than as -ffp-contract=off, so every build of this file gets it (SwiftPM
+// refuses unsafe flags from a remote package). GCC builds pass the flag (CMakeLists.txt).
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
 #include "Engine.hpp"
 #include <array>
 #include <algorithm>

@@ -97,7 +97,7 @@
 			mainGroup = A10000000000000000000050;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A10000000000000000000021 /* XCLocalSwiftPackageReference "../../packages/torph-native" */,
+				A10000000000000000000021 /* XCLocalSwiftPackageReference "../.." */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000051 /* Products */;
@@ -240,9 +240,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		A10000000000000000000021 /* XCLocalSwiftPackageReference "../../packages/torph-native" */ = {
+		A10000000000000000000021 /* XCLocalSwiftPackageReference "../.." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../packages/torph-native";
+			relativePath = ../..;
 		};
 /* End XCLocalSwiftPackageReference section */
 

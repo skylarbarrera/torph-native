@@ -25,6 +25,8 @@ struct NumberSymbols {
 
 // Whether a code point is a decimal digit (Unicode Nd).
 bool decimalDigit(uint32_t codePoint);
+// Whether a code point is a currency symbol (Unicode Sc).
+bool currencySymbol(uint32_t codePoint);
 
 // The figure marker: each figure in the text, by characters alone (no word
 // segmentation). Per figure, in this order:

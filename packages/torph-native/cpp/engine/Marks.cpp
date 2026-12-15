@@ -71,6 +71,8 @@ size_t symbolAt(const Text &t, const Points &p, size_t i, const Text &sym) {
 }
 } // namespace
 
+bool currencySymbol(uint32_t c) { return currency(c); }
+
 bool decimalDigit(uint32_t c) {
   for (uint32_t z : kZeros)
     if (c >= z && c <= z + 9)

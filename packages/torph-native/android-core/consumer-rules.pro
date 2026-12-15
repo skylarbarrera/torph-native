@@ -5,3 +5,8 @@
 -keepclasseswithmembernames,includedescriptorclasses class torph.core.** {
     native <methods>;
 }
+
+# Looked up by name from JNI_OnLoad for word and grapheme breaks.
+-keep class torph.core.TorphBreaks {
+    public static int[] boundaries(java.lang.String, boolean, java.lang.String);
+}

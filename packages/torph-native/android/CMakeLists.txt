@@ -41,4 +41,4 @@ target_include_directories(${PACKAGE_NAME} PRIVATE
         "../cpp/engine"
         "../cpp"
 )
-target_link_libraries(${PACKAGE_NAME} ${LOG_LIB} android icu)
+target_link_libraries(${PACKAGE_NAME} ${LOG_LIB} android)

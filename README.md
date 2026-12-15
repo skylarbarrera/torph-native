@@ -8,13 +8,13 @@ torph's engine (segmenting, diffing, timing and every plugin's motion) is ported
 
 ### React Native
 
-React Native 0.88+ on the New Architecture, iOS 16+, Android API 31+. torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
+React Native 0.88+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
 
 ```shell
 yarn add react-native-torph react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 nitro-core@1.0.0-alpha.nightly.138.g43e09c161101
 ```
 
-1. Android: in `android/build.gradle`, set `minSdkVersion = 31`.
+1. Android: in `android/build.gradle`, set `minSdkVersion` to 28 or higher.
 2. iOS: set the app's deployment target to iOS 16.0 (Xcode: the app target → General → Minimum Deployments; the build setting is `IPHONEOS_DEPLOYMENT_TARGET`).
 3. iOS: Nitro V1 builds with Swift Package Manager, not CocoaPods (Swift 6.4+, so a current Xcode). From the app's folder, run `npx react-native spm add --deintegrate` once: it moves the template's CocoaPods setup to SwiftPM. After adding or upgrading a native package, run `npx react-native spm update`.
 
@@ -22,7 +22,7 @@ Then build and run as usual. Reanimated is optional; install it to pass a shared
 
 ### Native apps
 
-For Compose or Views (Android API 31+, compileSdk 37), add one artifact; it carries the native engine for every ABI, so no NDK is needed:
+For Compose or Views (Android API 28+, compileSdk 37), add one artifact; it carries the native engine for every ABI, so no NDK is needed:
 
 ```kotlin
 dependencies {

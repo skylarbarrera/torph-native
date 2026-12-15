@@ -1,14 +1,14 @@
 // JNI bridge from torph.core to the shared engine: a Session per view, a ContainerSize per self-sizing one.
-// The NDK's libicu (API 31+) gives the same word and grapheme boundaries as upstream's Intl.Segmenter.
+// Word and grapheme boundaries come from android.icu's BreakIterator (torph.core.TorphBreaks), the ICU
+// that upstream's Intl.Segmenter is built on; the NDK's own libicu needs API 31.
 #include "Session.hpp"
 #include "Container.hpp"
+#include "Marks.hpp"
 #include "Motion.hpp"
 #include "Tween.hpp"
 #include <cmath>
 
 #include <jni.h>
-#include <unicode/ubrk.h>
-#include <unicode/uchar.h>
 
 #include <algorithm>
 #include <memory>
@@ -47,35 +47,70 @@ jobjectArray strings(JNIEnv *env, const std::vector<Text> &v) {
   return out;
 }
 
-std::vector<Text> pieces(const Text &text, bool byWord, const std::string &locale) {
+// torph.core.TorphBreaks.boundaries, resolved once in JNI_OnLoad (the app's class loader).
+JavaVM *vm = nullptr;
+jclass breaks = nullptr;
+jmethodID boundaries = nullptr;
+
+JNIEnv *currentEnv() {
+  JNIEnv *e = nullptr;
+  if (vm->GetEnv(reinterpret_cast<void **>(&e), JNI_VERSION_1_6) != JNI_OK)
+    vm->AttachCurrentThread(&e, nullptr);
+  return e;
+}
+
+std::vector<Text> pieces(const Text &text, bool byWord, jstring locale) {
   std::vector<Text> out;
-  UErrorCode status = U_ZERO_ERROR;
-  UBreakIterator *it = ubrk_open(byWord ? UBRK_WORD : UBRK_CHARACTER, locale.c_str(), text.data(),
-                                 static_cast<int32_t>(text.size()), &status);
-  if (U_FAILURE(status)) {
+  if (text.empty())
+    return out;
+  JNIEnv *e = currentEnv();
+  e->PushLocalFrame(4);
+  jstring s = toJava(e, text);
+  auto ends = static_cast<jintArray>(e->CallStaticObjectMethod(breaks, boundaries, s, byWord ? JNI_TRUE : JNI_FALSE, locale));
+  if (e->ExceptionCheck() || !ends) {
+    e->ExceptionClear();
     for (auto c : text)
       out.push_back(Text(1, c));
-    return out;
+  } else {
+    const jsize n = e->GetArrayLength(ends);
+    std::vector<jint> at(static_cast<size_t>(n));
+    e->GetIntArrayRegion(ends, 0, n, at.data());
+    size_t start = 0;
+    for (jint end : at) {
+      out.push_back(text.substr(start, static_cast<size_t>(end) - start));
+      start = static_cast<size_t>(end);
+    }
   }
-  int32_t start = ubrk_first(it);
-  for (int32_t end = ubrk_next(it); end != UBRK_DONE; start = end, end = ubrk_next(it))
-    out.push_back(text.substr(static_cast<size_t>(start), static_cast<size_t>(end - start)));
-  ubrk_close(it);
+  e->PopLocalFrame(nullptr);
   return out;
+}
+
+// A global reference to a Java string, released with the last Platform copy that holds it.
+std::shared_ptr<_jstring> globalString(JNIEnv *env, jstring s) {
+  return {static_cast<jstring>(env->NewGlobalRef(s)), [](jstring g) { currentEnv()->DeleteGlobalRef(g); }};
 }
 
 Handle &of(jlong ptr) { return *reinterpret_cast<Handle *>(ptr); }
 } // namespace
 
 extern "C" {
-// `locale`: ICU's, for splitting words (upstream's Intl.Segmenter locale); `decimal` its separator.
+// `locale`: a BCP 47 tag, for splitting words (upstream's Intl.Segmenter locale); `decimal` its separator.
 Platform platformFor(JNIEnv *env, jstring decimal, jstring group, jstring locale) {
-  const char *chars = env->GetStringUTFChars(locale, nullptr);
-  std::string icuLocale(chars);
-  env->ReleaseStringUTFChars(locale, chars);
-  std::replace(icuLocale.begin(), icuLocale.end(), '-', '_');
-  return {[icuLocale](const Text &text, bool byWord) { return pieces(text, byWord, icuLocale); },
-          [](char16_t c) { return u_charType(c) == U_CURRENCY_SYMBOL; }, fromJava(env, decimal), fromJava(env, group)};
+  auto tag = globalString(env, locale);
+  return {[tag](const Text &text, bool byWord) { return pieces(text, byWord, tag.get()); },
+          [](char16_t c) { return currencySymbol(c); }, fromJava(env, decimal), fromJava(env, group)};
+}
+
+JNIEXPORT jint JNI_OnLoad(JavaVM *javaVm, void *) {
+  vm = javaVm;
+  JNIEnv *e = currentEnv();
+  jclass local = e->FindClass("torph/core/TorphBreaks");
+  if (!local)
+    return JNI_ERR;
+  breaks = static_cast<jclass>(e->NewGlobalRef(local));
+  e->DeleteLocalRef(local);
+  boundaries = e->GetStaticMethodID(breaks, "boundaries", "(Ljava/lang/String;ZLjava/lang/String;)[I");
+  return boundaries ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 JNIEXPORT void JNICALL Java_torph_core_TorphEngine_nativeSetLocale(JNIEnv *env, jclass, jlong ptr,

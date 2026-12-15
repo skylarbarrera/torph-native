@@ -22,6 +22,7 @@ import android.graphics.RectF
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.graphics.text.TextRunShaper
+import android.os.Build
 import android.provider.Settings
 import android.text.Layout
 import android.text.Spannable
@@ -186,7 +187,8 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
       runEnd = spanned.nextSpanTransition(runStart, lineEnd, CharacterStyle::class.java)
     }
     var found: ContextRun? = null
-    if (runStart < start || runEnd > end) {
+    // Glyph IDs need TextRunShaper (API 31); below it a piece shapes alone, as most do anyway.
+    if ((runStart < start || runEnd > end) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       val run = TextRunShaper.shapeTextRun(spanned, runStart, runEnd - runStart, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
       val alone = TextRunShaper.shapeTextRun(spanned, start, end - start, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
       // The piece's glyphs in the run: those whose origin falls within its advance there.
@@ -417,7 +419,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     val first = key != plannedKey && ++valuesShown == 2
     val morphing = plan(text, spanned, paint, options, width, height)
     // Testing: the first change's setup time in µs, as a trace counter.
-    if (first) android.os.Trace.setCounter("torph.setup:${options.preset}", (System.nanoTime() - began) / 1000)
+    if (first && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) android.os.Trace.setCounter("torph.setup:${options.preset}", (System.nanoTime() - began) / 1000)
     return morphing
   }
 
@@ -805,8 +807,15 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     // Cached per font and pair: scrubbing reshapes the same digit pairs repeatedly.
     val key = "$font|$a|$b"
     ligatures[key]?.let { return it }
-    fun glyphs(t: String) = TextRunShaper.shapeTextRun(t, 0, t.length, 0, t.length, 0f, 0f, false, p).glyphCount()
     if (ligatures.size > 512) ligatures.clear()
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      // Without glyph counts: a ligature is one cluster, so b's first unit gets no advance of its own.
+      val ab = a + b
+      val advances = FloatArray(ab.length)
+      p.getTextWidths(ab, advances)
+      return (advances[a.length] == 0f && p.measureText(b) > 0f).also { ligatures[key] = it }
+    }
+    fun glyphs(t: String) = TextRunShaper.shapeTextRun(t, 0, t.length, 0, t.length, 0f, 0f, false, p).glyphCount()
     return (glyphs(a + b) < glyphs(a) + glyphs(b)).also { ligatures[key] = it }
   }
   private val ligatures = HashMap<String, Boolean>()
@@ -986,7 +995,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       val ry = f[o + TorphFrame.ROTATE_Y]
       if (rx != 0f || ry != 0f) {
         if (linear) {
-          inner.animationMatrix = null
+          inner.linear(null)
           linear = false
         }
         inner.translationX = 0f
@@ -1015,11 +1024,11 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
           linearValues[3] = mb; linearValues[4] = md; linearValues[5] = dy + oy - mb * ox - md * oy
           linearValues[6] = 0f; linearValues[7] = 0f; linearValues[8] = 1f
           linearMatrix.setValues(linearValues)
-          inner.animationMatrix = linearMatrix
+          inner.linear(linearMatrix)
           linear = true
         } else {
           if (linear) {
-            inner.animationMatrix = null
+            inner.linear(null)
             linear = false
           }
           inner.translationX = f[o + TorphFrame.DX]
@@ -1041,7 +1050,9 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         shownBlur = blur
         // CSS blur(r) has σ = r; Android maps radius to σ = 0.57735·radius + 0.5, so invert that.
         val radius = if (blur > 0.5f) (blur - 0.5f) / 0.57735f else blur * 0.01f
-        inner.setRenderEffect(if (blur > 0f) RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.DECAL) else null)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+          inner.setRenderEffect(if (blur > 0f) RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.DECAL) else null)
+        else inner.maskBlur = blur // before RenderEffect: a mask filter on the glyphs' own paint
       }
     }
   }
@@ -1105,6 +1116,24 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     /** glitch: copies `split` px right in the first colour and left in the second, under the glyphs. */
     var split = 0f
     var splitColors: Pair<Int, Int>? = null
+    /** Below API 31 (no RenderEffect): CSS blur(r) as a mask filter on the glyphs; 0, none. */
+    var maskBlur = 0f
+      set(value) {
+        if (field == value) return
+        field = value
+        invalidate()
+      }
+    /** Below API 29 (no View.animationMatrix): the 2D linear matrix, applied when drawing. */
+    private var drawnLinear: android.graphics.Matrix? = null
+
+    /** The 2D linear part as the render node's matrix, or drawn through it before API 29. */
+    fun linear(m: android.graphics.Matrix?) {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) animationMatrix = m
+      else {
+        drawnLinear = m
+        invalidate()
+      }
+    }
     var roll = 0f
     var rollFrom = 0
     var rollDir = 1
@@ -1117,7 +1146,9 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     private var wheel: Pair<Wheel, WheelMetrics>? = null
     /** The substitute drawn instead of the unit's glyphs (1-based; 0: its own). */
     var swapped = 0
-    private class Shaped(val text: String, val glyphs: IntArray, val positions: FloatArray, val font: android.graphics.fonts.Font?)
+    /** A substitute's glyphs; below API 31 (no TextRunShaper), none: it draws as a text run at (x, y). */
+    private class Shaped(val text: String, val glyphs: IntArray, val positions: FloatArray, val font: android.graphics.fonts.Font?,
+      val x: Float = 0f, val y: Float = 0f)
     private var shapes: Array<Shaped> = emptyArray()
     private var swapPaint: Paint? = null
     /** Testing: the substitute while it is drawn. */
@@ -1132,6 +1163,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       val y = source.layout.getLineBaseline(line).toFloat() + source.view.extendedPaddingTop
       shapes = Array(minOf(texts.size, MAX_SUBSTITUTES)) { k ->
         val text = texts[k]
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@Array Shaped(text, IntArray(0), FloatArray(0), null, x, y)
         val shaped = TextRunShaper.shapeTextRun(text, 0, text.length, 0, text.length, x, y, false, p)
         val n = shaped.glyphCount()
         Shaped(text, IntArray(n) { shaped.getGlyphId(it) },
@@ -1175,7 +1207,8 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     /** Testing: maps points from this view's drawing to its frame, as drawn now. */
     fun mapDrawn(pts: FloatArray) {
       if (turned) turnMatrix.mapPoints(pts)
-      animationMatrix?.mapPoints(pts)
+      drawnLinear?.mapPoints(pts)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) animationMatrix?.mapPoints(pts)
       matrix.mapPoints(pts)
     }
 
@@ -1188,6 +1221,7 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
     override fun onDraw(canvas: Canvas) {
       canvas.save()
       if (turned) canvas.concat(turnMatrix)
+      drawnLinear?.let { canvas.concat(it) }
       canvas.translate(-pad.left.toFloat(), -pad.top.toFloat())
       if (caret > 0.001f) {
         // Outside the text's own clip: the shadow reaches past the root's edge, as on the web.
@@ -1263,7 +1297,8 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
       if (swapped > 0) {
         // Substitutes aren't clipped to the paragraph: on the web they overflow their box.
         shapes.getOrNull(swapped - 1)?.let { sh ->
-          sh.font?.let { canvas.drawGlyphs(sh.glyphs, 0, sh.positions, 0, sh.glyphs.size, it, swapPaint!!) }
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) sh.font?.let { canvas.drawGlyphs(sh.glyphs, 0, sh.positions, 0, sh.glyphs.size, it, swapPaint!!) }
+          else canvas.drawTextRun(sh.text, 0, sh.text.length, 0, sh.text.length, sh.x, sh.y, false, swapPaint!!)
         }
         canvas.restore()
         return
@@ -1288,8 +1323,10 @@ internal class TorphEngineRenderer(private val host: android.view.ViewGroup, pri
         canvas.restore()
       }
       // trend: blend each run's colour toward the tint, as CSS does; an overlaid copy would darken edges.
-      if (tint > 0f && tintColor != 0) unit.source.draw(canvas, unit.start, unit.end, tint = tintColor, amount = tint)
-      else unit.source.draw(canvas, unit.start, unit.end)
+      // CSS blur(r) has σ = r; blurOf takes a shadow's r (σ = r/2).
+      val blurred = if (maskBlur > 0f) blurOf(2f * maskBlur) else null
+      if (tint > 0f && tintColor != 0) unit.source.draw(canvas, unit.start, unit.end, tint = tintColor, amount = tint, blur = blurred)
+      else unit.source.draw(canvas, unit.start, unit.end, blur = blurred)
       canvas.restore()
     }
   }

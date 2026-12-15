@@ -40,8 +40,8 @@ android {
   compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
   defaultConfig {
-    // API 31 at least: the engine links the NDK's ICU (libicu, API 31+) for word and grapheme breaks.
-    minSdkVersion Math.max(31, getExtOrIntegerDefault("minSdkVersion") as int)
+    // API 28 at least, as android-core.
+    minSdkVersion Math.max(28, getExtOrIntegerDefault("minSdkVersion") as int)
     targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
 
     externalNativeBuild {

@@ -4,13 +4,13 @@
 
 ## Install (React Native)
 
-React Native 0.88+ on the New Architecture, iOS 16+, Android API 31+. torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
+React Native 0.88+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
 
 ```shell
 yarn add react-native-torph react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 nitro-core@1.0.0-alpha.nightly.138.g43e09c161101
 ```
 
-1. Android: in `android/build.gradle`, set `minSdkVersion = 31`.
+1. Android: in `android/build.gradle`, set `minSdkVersion` to 28 or higher.
 2. iOS: set the app's deployment target to iOS 16.0 (Xcode: the app target → General → Minimum Deployments; the build setting is `IPHONEOS_DEPLOYMENT_TARGET`).
 3. iOS: Nitro V1 builds with Swift Package Manager, not CocoaPods (Swift 6.4+, so a current Xcode). From the app's folder, run `npx react-native spm add --deintegrate` once: it moves the template's CocoaPods setup to SwiftPM. After adding or upgrading a native package, run `npx react-native spm update`.
 
@@ -137,7 +137,13 @@ view.setText("$1,234.56")
 
 ## Android: `torph.core` and `torph.compose`
 
-`io.github.skylarbarrera:torph-compose` (Compose) or `torph-core` (Views), API 31+. The AAR holds `libtorphcore.so` for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86` (16 KB page aligned, C++ STL linked in) and its own R8 rules. The artifacts are built by [`android-publish`](android-publish/build.gradle); the example apps include `android-core` and `android-compose` as source projects instead.
+`io.github.skylarbarrera:torph-compose` (Compose) or `torph-core` (Views), API 28+. The AAR holds `libtorphcore.so` for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86` (16 KB page aligned, C++ STL linked in) and its own R8 rules. The artifacts are built by [`android-publish`](android-publish/build.gradle); the example apps include `android-core` and `android-compose` as source projects instead.
+
+On Android 9–11 (API 28–30) every look runs, with three differences from Android 12+:
+
+- Blur is drawn with a mask filter on the glyphs instead of `RenderEffect`, so it costs more per frame.
+- A piece whose glyphs change with their neighbours (a font's contextual alternates, such as Inter's raised `:` between digits) is drawn shaped on its own while it moves.
+- A ligature is found from its advances instead of its glyph count.
 
 ```kotlin
 // Compose

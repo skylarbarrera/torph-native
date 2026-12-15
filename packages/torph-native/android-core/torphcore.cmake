@@ -17,4 +17,4 @@ add_library(torphcore SHARED ${TORPH_ENGINE} ${TORPH_ROOT}/android-core/src/main
 target_compile_features(torphcore PUBLIC cxx_std_20)
 target_include_directories(torphcore PRIVATE "${TORPH_ROOT}/cpp/engine")
 find_library(LOG_LIB log)
-target_link_libraries(torphcore ${LOG_LIB} android icu) # NDK ICU (API 31+): word and grapheme breaks
+target_link_libraries(torphcore ${LOG_LIB} android)

@@ -12,7 +12,7 @@ android {
   namespace "torph.compose"
   compileSdkVersion ext("compileSdkVersion", 37)
   defaultConfig {
-    minSdkVersion 31
+    minSdkVersion 28
   }
   buildFeatures {
     compose true

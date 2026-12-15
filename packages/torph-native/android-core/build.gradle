@@ -19,8 +19,9 @@ android {
   ndkVersion ext("ndkVersion", "27.1.12297006")
 
   defaultConfig {
-    // TextRunShaper, the NDK's ICU and RenderEffect blur.
-    minSdkVersion 31
+    // Android 9. Blur (RenderEffect) and glyph-level shaping (TextRunShaper) need 31; below it, a
+    // blur is left out and shaping falls back to Paint and Canvas text runs.
+    minSdkVersion 28
     targetSdkVersion ext("targetSdkVersion", 36)
     // libtorphcore.so is resolved by name from JNI: keep the native methods' classes and names.
     consumerProguardFiles "consumer-rules.pro"

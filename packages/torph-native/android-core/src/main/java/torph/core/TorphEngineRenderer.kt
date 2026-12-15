@@ -210,40 +210,34 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
 
 /**
  * Whether `piece` draws differently inside its style run `run` than shaped alone, from outlines (API <31,
- * no glyph IDs): within the piece's own ink columns, a contextual alternate moves the ink up or down (Inter's
- * `:` between digits) or changes its shape. A neighbour's overhang only reaches into the column's edges.
+ * no glyph IDs): shaped alone and placed where it starts in the run, its ink must lie within the run's.
+ * A contextual alternate (Inter's `:` raised between digits) leaves some of it uncovered; a neighbour's
+ * ink only adds to the run's, so it can't.
  */
 private fun reshapedInRun(p: TextPaint, run: String, piece: String, at: Float): Boolean {
   val alone = pathOf(p, piece, at)
-  val own = inkOf(alone, null)
-  if (own.isEmpty) return false
-  // The piece's columns, a quarter pixel in from each side, at 4x.
-  val cols = Rect(own.left + 1, Int.MIN_VALUE / 2, own.right - 1, Int.MAX_VALUE / 2)
-  if (cols.width() <= 0) return false
-  val inRun = inkOf(pathOf(p, run, 0f), cols)
-  val ownCols = inkOf(alone, cols)
-  return kotlin.math.abs(inRun.top - ownCols.top) > 2 || kotlin.math.abs(inRun.bottom - ownCols.bottom) > 2
+  if (alone.isEmpty) return false
+  val uncovered = android.graphics.Path()
+  if (!uncovered.op(alone, pathOf(p, run, 0f), android.graphics.Path.Op.DIFFERENCE)) return false
+  // Outline arithmetic leaves slivers along shared edges, under a quarter pixel across: count only spans
+  // at least half a pixel wide, and call it reshaped from half a square pixel of them.
+  val b = RectF()
+  uncovered.computeBounds(b, true)
+  if (b.isEmpty) return false
+  val region = android.graphics.Region()
+  region.setPath(uncovered, android.graphics.Region(floor(b.left).toInt() - 1, floor(b.top).toInt() - 1,
+    ceil(b.right).toInt() + 1, ceil(b.bottom).toInt() + 1))
+  val it = android.graphics.RegionIterator(region)
+  val r = Rect()
+  var area = 0
+  while (it.next(r)) if (r.width() >= 2) area += r.width() * r.height()
+  return area >= 8
 }
 
+/** `text`'s outlines from x, at 4x (quarter pixels). */
 private fun pathOf(p: TextPaint, text: String, x: Float) = android.graphics.Path().also {
   p.getTextPath(text, 0, text.length, x, 0f, it)
   it.transform(android.graphics.Matrix().apply { setScale(4f, 4f) })
-}
-
-/** The bounds of `path`'s ink in whole pixels (4x), within `clip` columns if given. */
-private fun inkOf(path: android.graphics.Path, clip: Rect?): Rect {
-  val b = RectF()
-  path.computeBounds(b, true)
-  if (b.isEmpty) return Rect()
-  val area = Rect(floor(b.left).toInt() - 1, floor(b.top).toInt() - 1, ceil(b.right).toInt() + 1, ceil(b.bottom).toInt() + 1)
-  if (clip != null) {
-    area.left = maxOf(area.left, clip.left)
-    area.right = minOf(area.right, clip.right)
-    if (area.left >= area.right) return Rect()
-  }
-  val region = android.graphics.Region()
-  region.setPath(path, android.graphics.Region(area))
-  return region.bounds
 }
 
 /** A piece drawn from its style run [start, end): it starts `from` px into the run and ends at `to`. */

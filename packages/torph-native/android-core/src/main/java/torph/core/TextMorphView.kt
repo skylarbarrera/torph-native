@@ -622,8 +622,12 @@ open class TextMorphView(context: Context) : FrameLayout(context) {
   /** Sets everything at once and renders on the next frame turn. */
   fun update(text: String, cursorIndex: Int?, style: TorphTextStyle, options: TextMorphOptions,
              markStyles: Map<String, TorphMarkStyle> = emptyMap(), numberSymbols: TorphNumberSymbols? = null) {
-    this.text = text
-    fromHost = true
+    // A host re-commit of the value a countup is counting to (React Native re-applies props as the
+    // container eases): the count keeps its step on screen and goes on.
+    if (tween == null || text != requested) {
+      this.text = text
+      fromHost = true
+    }
     this.cursorIndex = cursorIndex
     this.style = style
     this.options = options

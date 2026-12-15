@@ -1,5 +1,8 @@
 import Foundation
+#if SWIFT_PACKAGE
+// A target of its own under Swift Package Manager; the same module as this file in the CocoaPods build.
 internal import TorphCoreKit
+#endif
 
 /// Testing only: see DEVELOPMENT.md.
 enum TorphBridgeTest {

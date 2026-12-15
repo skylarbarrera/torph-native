@@ -8,15 +8,15 @@ torph's engine (segmenting, diffing, timing and every plugin's motion) is ported
 
 ### React Native
 
-React Native 0.88+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view built against Nitro V1, which is in alpha: install the exact Nitro version below (Nitro's `latest` tag is 0.x, which won't work).
+React Native 0.86+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view: it needs `react-native-nitro-modules` 0.35.x, the version other Nitro libraries (react-native-mmkv 4, react-native-nitro-fetch) use, so an app that has one already keeps it.
 
 ```shell
-yarn add react-native-torph react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 nitro-core@1.0.0-alpha.nightly.138.g43e09c161101
+yarn add react-native-torph react-native-nitro-modules@^0.35.10
 ```
 
 1. Android: in `android/build.gradle`, set `minSdkVersion` to 28 or higher.
 2. iOS: set the app's deployment target to iOS 16.0 (Xcode: the app target → General → Minimum Deployments; the build setting is `IPHONEOS_DEPLOYMENT_TARGET`).
-3. iOS: Nitro V1 builds with Swift Package Manager, not CocoaPods (Swift 6.4+, so a current Xcode). From the app's folder, run `npx react-native spm add --deintegrate` once: it moves the template's CocoaPods setup to SwiftPM. After adding or upgrading a native package, run `npx react-native spm update`.
+3. iOS: run `pod install` in `ios/` (Expo's prebuild runs it). The library builds with CocoaPods.
 
 Then build and run as usual. Reanimated is optional; install it to pass a shared value as `value`.
 
@@ -149,7 +149,7 @@ The site runs torph from a local checkout: `~/src/torph`, or set `TORPH_DIR`.
 ```sh
 TORPH_DIR=/path/to/torph yarn site:dev   # http://localhost:5173: torph beside native recordings, and the testbench
 yarn example:react-native   # Metro for the React Native testbench, then:
-yarn example:react-native:ios    # first time: cd apps/react-native-example && npx react-native spm update
+yarn example:react-native:ios    # first time: cd apps/react-native-example/ios && pod install
 yarn example:react-native:android
 yarn example:swiftui        # opens the SwiftUI example in Xcode
 yarn example:compose        # installs the Compose example

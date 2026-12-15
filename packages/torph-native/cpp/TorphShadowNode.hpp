@@ -1,6 +1,6 @@
 #pragma once
 
-#include <TorphNative/private/views/HybridTorphNativeComponent.hpp>
+#include "HybridTorphNativeComponent.hpp"
 
 #include <react/renderer/components/view/ConcreteViewShadowNode.h>
 #include <react/renderer/core/ConcreteComponentDescriptor.h>
@@ -43,7 +43,7 @@ class TorphShadowNode final : public react::ConcreteViewShadowNode<
   std::shared_ptr<const react::TextLayoutManager> textLayoutManager_;
 };
 
-/** nitro::ViewComponentDescriptor's behaviour (fast cloneProps, Android props-in-state), plus RN's TextLayoutManager. */
+/** nitrogen's HybridTorphNativeComponentDescriptor (fast cloneProps, Android props-in-state), plus RN's TextLayoutManager. */
 class TorphComponentDescriptor final : public react::ConcreteComponentDescriptor<TorphShadowNode> {
  public:
   explicit TorphComponentDescriptor(const react::ComponentDescriptorParameters& parameters);

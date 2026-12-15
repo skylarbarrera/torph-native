@@ -1,7 +1,5 @@
 import NitroModules
 import UIKit
-internal import TorphCore
-internal import TorphReactKit
 
 /// React Native's own text styling: drawn by the core it is pixel-identical to <Text>.
 @MainActor
@@ -52,17 +50,24 @@ final class TorphViewBox {
   }
 }
 
+/// A JS function prop as Nitro hands it over. A `() -> Void` from JS doesn't run JS where it is called: Nitro
+/// schedules the call on the JS thread (an async JS callback), so calling it from the main thread is safe.
+private struct JSCallback: @unchecked Sendable {
+  let call: () -> Void
+  init(_ call: @escaping () -> Void) { self.call = call }
+}
+
 /// Nitro's object: plain stored props, handed to the core view once per commit.
 final class HybridTorphNative: HybridTorphNativeSpec {
   private let box: TorphViewBox
   let view: UIView
 
-  override init() throws {
+  override init() {
     // Fabric creates views on the main thread.
     let box = MainActor.assumeIsolated { TorphViewBox() }
     self.box = box
     view = MainActor.assumeIsolated { box.view as UIView }
-    try super.init()
+    super.init()
   }
 
   var text = ""
@@ -87,9 +92,10 @@ final class HybridTorphNative: HybridTorphNativeSpec {
   var disabled = false
   var respectReducedMotion = true
   var debug = false
-  var onAnimationStart: any Callback<(), Void> = Callback_void.native {}
-  var onAnimationComplete: any Callback<(), Void> = Callback_void.native {}
-  var onAnimationCancel: any Callback<(), Void> = Callback_void.native {}
+  // JS callbacks: Nitro calls them on the JS thread, asynchronously.
+  var onAnimationStart: () -> Void = {}
+  var onAnimationComplete: () -> Void = {}
+  var onAnimationCancel: () -> Void = {}
 
   /// Text native code set (a shared value), standing in for the `text` prop until that prop changes.
   private var nativeText: (base: String, text: String, cursor: Int?, keys: [String]?, side: String?)?
@@ -133,8 +139,8 @@ final class HybridTorphNative: HybridTorphNativeSpec {
     DispatchQueue.main.async { MainActor.assumeIsolated { box.view.seek(ms) } }
   }
 
-  func snapshot(padding: Double) throws -> any Promise<String> {
-    let promise = Promise_swift__String.pending()
+  func snapshot(padding: Double) throws -> Promise<String> {
+    let promise = Promise<String>()
     let box = self.box
     // Two run loop turns, so props, layout and the held frame are all on screen.
     DispatchQueue.main.async {
@@ -144,17 +150,17 @@ final class HybridTorphNative: HybridTorphNativeSpec {
           if padding < 0 {
             TorphScriptProbe.capture(view: box.view, padding: -1 - padding) { json in
               if let json {
-                promise.resolve(result: json)
+                promise.resolve(withResult: json)
               } else {
-                promise.reject(error: RuntimeError("no scripted view"))
+                promise.reject(withError: RuntimeError.error(withMessage: "no scripted view"))
               }
             }
             return
           }
           if let png = box.view.snapshot(padding: padding)?.pngData()?.base64EncodedString() {
-            promise.resolve(result: png)
+            promise.resolve(withResult: png)
           } else {
-            promise.reject(error: RuntimeError("not on screen"))
+            promise.reject(withError: RuntimeError.error(withMessage: "not on screen"))
           }
         }
       }
@@ -189,7 +195,8 @@ final class HybridTorphNative: HybridTorphNativeSpec {
     let options = TextMorphOptions(
       preset: preset, duration: duration.isNaN ? nil : duration, ease: ease, locale: locale, disabled: disabled,
       respectReducedMotion: respectReducedMotion, debug: debug)
-    let start = onAnimationStart, complete = onAnimationComplete, cancel = onAnimationCancel
+    let start = JSCallback(onAnimationStart), complete = JSCallback(onAnimationComplete)
+    let cancel = JSCallback(onAnimationCancel)
     // The prop is what shows, unless native code set text since and the prop hasn't changed.
     if let o = nativeText, o.base != self.text { nativeText = nil }
     let text = nativeText?.text ?? self.text
@@ -202,9 +209,9 @@ final class HybridTorphNative: HybridTorphNativeSpec {
     // Fabric sets props on the main thread; the frame lands in the same mount, so render after both.
     MainActor.assumeIsolated {
       let morph = box.view
-      morph.onAnimationStart = { start.callAndForget(()) }
-      morph.onAnimationComplete = { complete.callAndForget(()) }
-      morph.onAnimationCancel = { cancel.callAndForget(()) }
+      morph.onAnimationStart = { start.call() }
+      morph.onAnimationComplete = { complete.call() }
+      morph.onAnimationCancel = { cancel.call() }
       morph.rowKeys = keys
       morph.maskSide = side
       morph.update(text: text, cursorIndex: cursor, style: style, options: options, markStyles: marks,

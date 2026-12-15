@@ -1,7 +1,6 @@
 import NitroModules
-internal import TorphCoreKit
 
-/// JavaScript's `new TorphSegmenter()`: the engine's own segmentation (TorphCoreKit's TorphSegmenter).
+/// JavaScript's `new TorphSegmenter()`: the engine's own segmentation (apple-core's TorphSegmenter).
 final class HybridTorphSegmenter: HybridTorphSegmenterSpec {
   private let segmenter = TorphSegmenter()
 

@@ -1,7 +1,10 @@
 import CoreText
 import QuartzCore
 import UIKit
+#if SWIFT_PACKAGE
+// A target of its own under Swift Package Manager; the same module as this file in the CocoaPods build.
 internal import TorphCoreKit
+#endif
 
 /// Ink bounds of `string` as CoreText shapes it in `font`, in font space (y up from the baseline).
 /// Shaping applies font features (tabular figures are other glyphs), unlike a cmap lookup. Nil when nothing draws.

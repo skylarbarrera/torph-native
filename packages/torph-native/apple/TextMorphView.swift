@@ -1,5 +1,8 @@
 import UIKit
+#if SWIFT_PACKAGE
+// A target of its own under Swift Package Manager; the same module as this file in the CocoaPods build.
 internal import TorphCoreKit
+#endif
 
 /// How text looks, as a <Text> style gives it; nil fields are unset (0 letterSpacing turns kerning off).
 public struct TorphTextStyle: Equatable, Sendable {

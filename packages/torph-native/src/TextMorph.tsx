@@ -1,11 +1,12 @@
 import { Children, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react';
 import { StyleSheet, processColor, type ColorValue, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { callback } from 'react-native-nitro-modules';
 import { presetOf, type MaskSide, type TorphPlugin } from './plugins';
 import { symbolsOf } from './number';
 import { SharedText, format, type SharedValueLike } from './shared';
+import { TorphNativeComponent, type TorphNativeRef } from './native';
 
 const NO_KEYS: string[] = [];
-import { TorphNativeComponent, type TorphNativeRef } from './specs/TorphNative.nitro';
 
 /** A spring for `ease`; it also sets the duration. torph's `SpringParams`. */
 export interface SpringParams {
@@ -178,16 +179,17 @@ export const TextMorph = memo(
       },
     }));
     // Callbacks go through a ref (as in torph's React binding) so new functions don't touch the view.
+    // Nitro takes function props wrapped with `callback()` (React Native would turn a bare function into `true`).
     const handlers = useRef(props);
     handlers.current = props;
     const callbacks = useRef({
-      start: () => handlers.current.onAnimationStart?.(),
-      complete: () => handlers.current.onAnimationComplete?.(),
-      cancel: () => handlers.current.onAnimationCancel?.(),
-      ref: (r: TorphNativeRef) => {
+      start: callback(() => handlers.current.onAnimationStart?.()),
+      complete: callback(() => handlers.current.onAnimationComplete?.()),
+      cancel: callback(() => handlers.current.onAnimationCancel?.()),
+      ref: callback((r: TorphNativeRef) => {
         native.current = r;
         setNativeObject(r);
-      },
+      }),
     }).current;
     const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
     const align = flat.textAlign === 'left' || flat.textAlign === 'center' || flat.textAlign === 'right' ? flat.textAlign : '';

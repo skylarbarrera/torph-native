@@ -1,15 +1,13 @@
 package com.margelo.nitro.torphnative
 
+import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import torph.core.TorphSegmenter
 
-/** Backs JS `new TorphSegmenter()` with torph.core.TorphSegmenter. */
+/** Backs JS `new TorphSegmenter()` with torph.core.TorphSegmenter (created through nitro.json's autolinking). */
 @DoNotStrip
+@Keep
 class HybridTorphSegmenter : HybridTorphSegmenterSpec() {
-  companion object : HybridTorphSegmenterSpec.Companion {
-    override fun constructor() = HybridTorphSegmenter()
-  }
-
   private val segmenter = TorphSegmenter()
 
   override fun segmentText(value: String, locale: String) = segmenter.segmentText(value, locale)

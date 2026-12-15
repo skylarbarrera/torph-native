@@ -1,8 +1,4 @@
-import { Android, Apple, type HybridObject } from 'nitro-core';
-import type { HybridView } from 'react-native-nitro-modules';
-
-export * from '#nitro/TorphNative';
-export * from '#nitro/TorphSegmenter';
+import type { HybridObject, HybridView, HybridViewMethods, HybridViewProps } from 'react-native-nitro-modules';
 
 /** A marker range's style: '' and NaN are unset. */
 export interface MarkStyle {
@@ -20,16 +16,8 @@ export interface NumberSymbols {
   group: string;
 }
 
-/** Native morphing text view, drawn with React Native's own text stack. */
-@Android({
-  language: 'kotlin',
-  implementation: { className: 'HybridTorphNative' },
-})
-@Apple({
-  language: 'swift',
-  implementation: { className: 'HybridTorphNative' },
-})
-export declare class TorphNative extends HybridView {
+/** The native morphing text view's props. */
+export interface TorphNativeProps extends HybridViewProps {
   text: string;
   /** '' = the system font. */
   fontFamily: string;
@@ -77,6 +65,10 @@ export declare class TorphNative extends HybridView {
   duration: number;
   /** CSS easing: a keyword, cubic-bezier() or linear(); '' = the default. */
   ease: string;
+}
+
+/** The native morphing text view's methods, on its `hybridRef`. */
+export interface TorphNativeMethods extends HybridViewMethods {
   /** Shows `text` without a React render (callable from a worklet), until the `text` prop changes. */
   showText(text: string, cursorIndex: number): void;
   /** As showText, with rows' keys per line. */
@@ -89,17 +81,11 @@ export declare class TorphNative extends HybridView {
   snapshot(padding: number): Promise<string>;
 }
 
+/** Native morphing text view, drawn with React Native's own text stack. */
+export type TorphNative = HybridView<TorphNativeProps, TorphNativeMethods, { ios: 'swift'; android: 'kotlin' }>;
+
 /** The engine's segmentation as upstream exports it. Segments travel as JSON since IDs contain NULs. */
-@Android({
-  language: 'kotlin',
-  implementation: { className: 'HybridTorphSegmenter' },
-})
-@Apple({
-  language: 'swift',
-  implementation: { className: 'HybridTorphSegmenter' },
-})
-export declare class TorphSegmenter extends HybridObject {
-  public constructor();
+export interface TorphSegmenter extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
   /** Segment[] as JSON. `locale` '' = 'en'. */
   segmentText(value: string, locale: string): string;
   /** `previous`: Segment[] as JSON. Returns { segments, splits: [id, Segment[]][] } as JSON. */

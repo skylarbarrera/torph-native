@@ -7,14 +7,15 @@
 #import "TorphContainerClock.h"
 
 
-// nitrogen's generated component view; declared here only to attach the category.
-@interface TorphNative_HybridTorphNativeComponent : RCTViewComponentView
+// nitrogen's generated component view (nitrogen/generated/ios/c++/views/HybridTorphNativeComponent.mm);
+// declared here only to attach the category.
+@interface HybridTorphNativeComponent : RCTViewComponentView
 @end
 
 using namespace facebook;
 
 /// Swaps nitrogen's 0x0 leaf shadow node for TorphShadowNode, without editing generated code.
-@implementation TorphNative_HybridTorphNativeComponent (TorphMeasuredShadowNode)
+@implementation HybridTorphNativeComponent (TorphMeasuredShadowNode)
 
 /// Hands the renderer (Swift, which can't see this target) the container clock's calls.
 + (void)load

@@ -10,7 +10,8 @@ The engine in [`cpp/engine`](cpp/engine) is plain C++20 with no dependency on Re
 - `apple/`: `TextMorphView`, `TextMorph` and the Core Text renderer, in Swift.
 - `android-core/`: `TextMorphView`, the renderer, and the engine's JNI bridge (`libtorphcore.so`).
 - `android-compose/`: the Compose `TextMorph`.
-- `src/`, `apple-react*/`, `apple-fabric/`, `android/`, `cpp/Torph*`: the React Native binding, a [Nitro](https://nitro.margelo.com/) view. `nitrogen/generated` is generated from `src/specs` by `yarn nitrogen`.
+- `src/`, `apple-react*/`, `apple-fabric/`, `android/`, `cpp/Torph*`: the React Native binding, a [Nitro](https://nitro.margelo.com/) view (react-native-nitro-modules 0.35). `nitrogen/generated` is generated from `src/specs` and `nitro.json` by `yarn nitrogen`.
+- iOS builds the binding with CocoaPods (`TorphNative.podspec`): one pod and one Swift module, `TorphNative`, holding the engine, the core (`apple-core`, `apple`) and the binding. Under Swift Package Manager (the root `Package.swift`) the core is its own targets, so `apple/` imports `TorphCoreKit` only `#if SWIFT_PACKAGE`. An app's own Swift can't `import TorphNative` (a Nitro module, built with C++ interop); the UIKit and SwiftUI API is for apps that add the Swift package.
 
 ## Engine tests
 

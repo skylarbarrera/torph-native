@@ -40,5 +40,7 @@ target_include_directories(${PACKAGE_NAME} PRIVATE
         "src/main/cpp"
         "../cpp/engine"
         "../cpp"
+        # nitrogen's view component, which the measuring shadow node (../cpp) builds on
+        "../nitrogen/generated/shared/c++/views"
 )
 target_link_libraries(${PACKAGE_NAME} ${LOG_LIB} android)

@@ -1,6 +1,6 @@
 #include "TorphContainer.hpp"
 
-#include <TorphNative/private/views/HybridTorphNativeComponent.hpp>
+#include "HybridTorphNativeComponent.hpp"
 #include <react/renderer/core/ConcreteState.h>
 
 #include <chrono>

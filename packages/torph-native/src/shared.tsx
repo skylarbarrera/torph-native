@@ -1,6 +1,6 @@
 // Shared-value input: a Reanimated shared value drives the native view on the UI thread, with no
 // React render. Reanimated is optional: this file only loads it when a `value` is given.
-import type { TorphNativeRef } from './specs/TorphNative.nitro';
+import type { TorphNativeRef } from './native';
 
 /** A Reanimated shared value (structurally, so Reanimated stays an optional dependency). */
 export type SharedValueLike<T> = { value: T; get(): T };

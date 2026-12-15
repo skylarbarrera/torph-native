@@ -23,4 +23,4 @@ export { engineSegmentation, type EngineSegmentation } from './segmenter';
 export { type TextMorphTesting } from './TextMorph';
 
 // The Nitro view and segmenter the components are built on.
-export * from './specs/TorphNative.nitro';
+export * from './native';

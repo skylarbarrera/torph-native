@@ -3,7 +3,8 @@
 // example-app probe drives the public builders) and React Native (the API lab, api.ts).
 //
 //   bun tools/motion-compare/surfaces.ts --ios <sim udid> --android <serial>
-// (Android reads the probe's results with run-as, so it needs the example's debug build.)
+// iOS runs apps/swiftui-example's probe (install it on the simulator first); Android, the React Native
+// example's SurfacesActivity. (Android reads the probe's results with run-as, so it needs the example's debug build.)
 //
 // Each native probe runs the same steps on "$1,204.42" with [counter(), figure()] and cents
 // styled smaller, and writes what it saw; this judges it:
@@ -32,12 +33,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const adb = join(process.env.ANDROID_HOME ?? join(process.env.HOME!, "Library/Android/sdk"), "platform-tools/adb");
 
 async function iosResults(udid: string) {
-  const data = sh("xcrun", ["simctl", "get_app_container", udid, "torphnative.example", "data"]).stdout.trim();
+  const data = sh("xcrun", ["simctl", "get_app_container", udid, "dev.torph.example", "data"]).stdout.trim();
   sh("rm", ["-rf", join(data, "Documents/surfaces")]);
-  sh("xcrun", ["simctl", "terminate", udid, "torphnative.example"]);
-  sh("xcrun", ["simctl", "launch", udid, "torphnative.example", "-torphSurfaces", "YES"]);
+  sh("xcrun", ["simctl", "terminate", udid, "dev.torph.example"]);
+  sh("xcrun", ["simctl", "launch", udid, "dev.torph.example", "-torphSurfaces", "YES"]);
   for (let i = 0; i < 90 && sh("test", ["-f", join(data, "Documents/surfaces/DONE")]).status !== 0; i++) await sleep(1000);
-  sh("xcrun", ["simctl", "terminate", udid, "torphnative.example"]);
+  sh("xcrun", ["simctl", "terminate", udid, "dev.torph.example"]);
   return JSON.parse(await Bun.file(join(data, "Documents/surfaces/results.json")).text());
 }
 

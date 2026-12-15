@@ -4,11 +4,10 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.util.Base64
 import android.view.View
+import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import com.facebook.react.uimanager.ThemedReactContext
-import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.Promise
-import com.margelo.nitro.core.callAndForget
 import torph.core.TextMorphOptions
 import torph.core.TorphMarkStyle
 import torph.core.TorphNumberSymbols
@@ -19,9 +18,8 @@ import java.io.ByteArrayOutputStream
 
 /** Nitro view: stores props and hands them to the core TextMorphView once per commit. */
 @DoNotStrip
+@Keep
 class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec() {
-  companion object : HybridTorphNativeSpec.Companion {}
-
   private val morph = TextMorphView(context).apply {
     styler = TorphReactStyler
     externalSizing = TorphReactSizing
@@ -50,14 +48,15 @@ class HybridTorphNative(val context: ThemedReactContext) : HybridTorphNativeSpec
   override var disabled: Boolean = false
   override var respectReducedMotion: Boolean = true
   override var debug: Boolean = false
-  override var onAnimationStart: Callback<() -> Unit> = Callback.Arity0 { }
-  override var onAnimationComplete: Callback<() -> Unit> = Callback.Arity0 { }
-  override var onAnimationCancel: Callback<() -> Unit> = Callback.Arity0 { }
+  // JS callbacks: Nitro calls them on the JS thread, asynchronously.
+  override var onAnimationStart: () -> Unit = {}
+  override var onAnimationComplete: () -> Unit = {}
+  override var onAnimationCancel: () -> Unit = {}
 
   init {
-    morph.onAnimationStart = { onAnimationStart.callAndForget() }
-    morph.onAnimationComplete = { onAnimationComplete.callAndForget() }
-    morph.onAnimationCancel = { onAnimationCancel.callAndForget() }
+    morph.onAnimationStart = { onAnimationStart() }
+    morph.onAnimationComplete = { onAnimationComplete() }
+    morph.onAnimationCancel = { onAnimationCancel() }
   }
 
   /** Releases the shadow node's size entry and the engine. */

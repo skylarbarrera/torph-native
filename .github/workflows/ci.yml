@@ -94,7 +94,7 @@ jobs:
             const files = require("../../pack.json")[0].files.map((f) => f.path);
             const need = ["lib/module/index.js", "lib/typescript/src/index.d.ts", "android/build.gradle",
               "android-core/torphcore.cmake", "apple-core", "apple-react", "apple-react-kit", "apple-fabric",
-              "cpp/engine/Engine.cpp", "nitrogen/generated", "Package.swift", "TorphNative.podspec"];
+              "cpp/engine/Engine.cpp", "nitrogen/generated", "TorphNative.podspec"];
             const missing = need.filter((n) => !files.some((f) => f.startsWith(n)));
             if (missing.length) { console.error("Missing from the tarball:", missing); process.exit(1); }
             console.log(files.length + " files packed");

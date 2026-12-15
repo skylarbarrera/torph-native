@@ -2,7 +2,6 @@
 #include "TorphContainer.hpp"
 #include "Session.hpp"
 
-#include <NitroModules/ReactNativeCore.hpp>
 #include <react/renderer/attributedstring/AttributedStringBox.h>
 #include <react/renderer/attributedstring/ParagraphAttributes.h>
 #include <react/renderer/attributedstring/TextAttributes.h>
@@ -15,10 +14,6 @@
 #include <cstring>
 #include <optional>
 #include <string>
-
-#ifdef ANDROID
-#include <fbjni/fbjni.h>
-#endif
 
 namespace margelo::nitro::torphnative::views {
 
@@ -40,20 +35,6 @@ static react::SharedColor colorFromHex(const std::string& hex) {
   value = static_cast<unsigned int>(std::strtoul(digits, nullptr, 16));
   return react::colorFromRGBA((value >> 16) & 0xFF, (value >> 8) & 0xFF, value & 0xFF, 0xFF);
 }
-
-// Nitro v1 keeps string props in the platform's own type: a Swift String on Apple, a JNI string on Android.
-#ifdef ANDROID
-static std::string toStd(const jni::global_ref<jni::JString>& value) {
-  if (!value) return {};
-  // Layout runs on React Native's own threads; make sure this one can talk to the JVM.
-  jni::ThreadScope scope;
-  return value->toStdString();
-}
-#else
-static std::string toStd(const swift::String& value) {
-  return std::string(value);
-}
-#endif
 
 // RN's fontVariant from the prop's space-joined names, by RN's own parser (a style string, as <Text>
 // takes one); nullopt for '' (unset), so nothing changes without one.
@@ -81,23 +62,9 @@ static std::vector<torph::MarkStyle> markStylesOf(const HybridTorphNativeProps& 
     }
     out.push_back(std::move(m));
   };
-#ifdef ANDROID
-  if (!props.markStyles.get()) return out;
-  jni::ThreadScope scope;
-  auto styles = jni::make_local(props.markStyles.get());
-  for (size_t i = 0; i < styles->size(); ++i) {
-    auto m = styles->getElement(i);
-    auto str = [](jni::local_ref<jni::JString> s) { return s ? s->toStdString() : std::string(); };
-    add(str(m->getName()), str(m->getFontFamily()), m->getFontSize(), m->getFontWeight(), str(m->getColor()), m->getLetterSpacing());
+  for (const auto& m : props.markStyles.value) {
+    add(m.name, m.fontFamily, m.fontSize, m.fontWeight, m.color, m.letterSpacing);
   }
-#else
-  const auto& styles = props.markStyles.get();
-  for (swift::Int i = 0; i < styles.getCount(); ++i) {
-    auto m = styles[i];
-    add(std::string(m.getName()), std::string(m.getFontFamily()), m.getFontSize(), m.getFontWeight(), std::string(m.getColor()),
-        m.getLetterSpacing());
-  }
-#endif
   return out;
 }
 
@@ -134,25 +101,16 @@ static torph::NumberSymbols symbolsOf(const HybridTorphNativeProps& props) {
     std::vector<size_t> unused;
     return toUtf16(s, unused);
   };
-#ifdef ANDROID
-  if (!props.numberSymbols.get()) return out;
-  jni::ThreadScope scope;
-  auto sym = jni::make_local(props.numberSymbols.get());
-  auto d = sym->getDecimal(), g = sym->getGroup();
-  if (d) out.decimal = utf16(d->toStdString());
-  if (g) out.group = utf16(g->toStdString());
-#else
-  const auto& sym = props.numberSymbols.get();
-  out.decimal = utf16(std::string(sym.getDecimal()));
-  out.group = utf16(std::string(sym.getGroup()));
-#endif
+  const auto& sym = props.numberSymbols.value;
+  out.decimal = utf16(sym.decimal);
+  out.group = utf16(sym.group);
   return out;
 }
 
 // The text's runs: the plugin list's marks styled by markStyles (Marks.hpp), one resolver for
 // every surface.
 static std::vector<torph::StyledRun> runsFor(const HybridTorphNativeProps& props, const torph::Text& text) {
-  auto composed = torph::composeNamed(toStd(props.preset.get()));
+  auto composed = torph::composeNamed(props.preset.value);
   if (!composed || composed->markers.empty()) return {{0, static_cast<uint32_t>(text.size()), {}}};
   auto marks = torph::marksOf(composed->markers, text, symbolsOf(props));
   return torph::resolveRuns(text, marks, markStylesOf(props));
@@ -163,20 +121,20 @@ react::AttributedString TorphShadowNode::attributedStringFor(const HybridTorphNa
   // ParagraphShadowNode::getContent: defaults, the layout context's multiplier, then the props.
   auto attributes = react::TextAttributes::defaultTextAttributes();
   attributes.fontSizeMultiplier = fontSizeMultiplier;
-  if (!toStd(props.fontFamily.get()).empty()) {
-    attributes.fontFamily = toStd(props.fontFamily.get());
+  if (!props.fontFamily.value.empty()) {
+    attributes.fontFamily = props.fontFamily.value;
   }
-  attributes.fontSize = static_cast<react::Float>(props.fontSize.get());
+  attributes.fontSize = static_cast<react::Float>(props.fontSize.value);
   // NaN = unset, exactly as <Text> leaves an unset style prop empty.
-  if (!std::isnan(props.fontWeight.get())) {
-    attributes.fontWeight = static_cast<react::FontWeight>(static_cast<int>(props.fontWeight.get()));
+  if (!std::isnan(props.fontWeight.value)) {
+    attributes.fontWeight = static_cast<react::FontWeight>(static_cast<int>(props.fontWeight.value));
   }
-  attributes.lineHeight = static_cast<react::Float>(props.lineHeight.get());
-  attributes.letterSpacing = static_cast<react::Float>(props.letterSpacing.get());
-  attributes.allowFontScaling = props.allowFontScaling.get();
-  if (auto variant = fontVariantOf(toStd(props.fontVariant.get()))) attributes.fontVariant = variant;
-  attributes.foregroundColor = colorFromHex(toStd(props.color.get()));
-  const auto align = toStd(props.textAlign.get());
+  attributes.lineHeight = static_cast<react::Float>(props.lineHeight.value);
+  attributes.letterSpacing = static_cast<react::Float>(props.letterSpacing.value);
+  attributes.allowFontScaling = props.allowFontScaling.value;
+  if (auto variant = fontVariantOf(props.fontVariant.value)) attributes.fontVariant = variant;
+  attributes.foregroundColor = colorFromHex(props.color.value);
+  const auto align = props.textAlign.value;
   if (align == "left") {
     attributes.alignment = react::TextAlignment::Left;
   } else if (align == "center") {
@@ -224,14 +182,14 @@ container::Measured measureFor(const HybridTorphNativeProps& props, const react:
   // What a change of value is: the text and everything that shapes it.
   std::string valueKey = text;
   valueKey += '\0';
-  valueKey += toStd(props.fontFamily.get());
+  valueKey += props.fontFamily.value;
   valueKey += '\0';
-  valueKey += toStd(props.textAlign.get());
-  if (auto variant = toStd(props.fontVariant.get()); !variant.empty()) {
+  valueKey += props.textAlign.value;
+  if (auto variant = props.fontVariant.value; !variant.empty()) {
     valueKey += '\0';
     valueKey += variant;
   }
-  for (double v : {props.fontSize.get(), props.fontWeight.get(), props.lineHeight.get(), props.letterSpacing.get()}) {
+  for (double v : {props.fontSize.value, props.fontWeight.value, props.lineHeight.value, props.letterSpacing.value}) {
     valueKey += '\0';
     valueKey += std::to_string(v);
   }
@@ -242,10 +200,10 @@ container::Measured measureFor(const HybridTorphNativeProps& props, const react:
     valueKey += torph::metricKey(runsFor(props, toUtf16(text, byteAt)));
   }
   out.valueKey = std::move(valueKey);
-  if (!std::isnan(props.duration.get())) {
-    out.timing.durationMs = props.duration.get();
+  if (!std::isnan(props.duration.value)) {
+    out.timing.durationMs = props.duration.value;
   }
-  if (auto ease = toStd(props.ease.get()); !ease.empty()) {
+  if (auto ease = props.ease.value; !ease.empty()) {
     if (auto spring = torph::parseSpring(ease)) {
       out.timing.easing = spring->curve;
       out.timing.durationMs = spring->durationMs;
@@ -253,7 +211,7 @@ container::Measured measureFor(const HybridTorphNativeProps& props, const react:
       out.timing.easing = *curve;
     }
   }
-  out.timing.preset = torph::presetNamed(toStd(props.preset.get()));
+  out.timing.preset = torph::presetNamed(props.preset.value);
   return out;
 }
 } // namespace
@@ -264,7 +222,7 @@ react::Size TorphShadowNode::measureContent(const react::LayoutContext& layoutCo
     return layoutConstraints.clamp({0, 0});
   }
   // What is shown: the prop, or text native code set since (a shared value).
-  const auto text = container::textFor(getTag(), toStd(getConcreteProps().text.get()));
+  const auto text = container::textFor(getTag(), getConcreteProps().text.value);
   react::TextLayoutContext textLayoutContext{
       .pointScaleFactor = layoutContext.pointScaleFactor,
       .surfaceId = getSurfaceId(),
@@ -288,12 +246,13 @@ bool TorphShadowNode::shouldNewRevisionDirtyMeasurement(const react::ShadowNode&
 }
 
 TorphComponentDescriptor::TorphComponentDescriptor(const react::ComponentDescriptorParameters& parameters)
-    : ConcreteComponentDescriptor(parameters),
+    : ConcreteComponentDescriptor(parameters, react::RawPropsParser()),
       textLayoutManager_(std::make_shared<const react::TextLayoutManager>(parameters.contextContainer)) {}
 
 std::shared_ptr<const react::Props> TorphComponentDescriptor::cloneProps(const react::PropsParserContext& context,
                                                                          const std::shared_ptr<const react::Props>& props,
                                                                          react::RawProps rawProps) const {
+  // As nitrogen's descriptor: parse once, then copy with Nitro's cached props constructor.
   rawProps.parse(this->rawPropsParser_);
   return TorphShadowNode::Props(context, /* & */ rawProps, props);
 }
@@ -302,18 +261,15 @@ void TorphComponentDescriptor::adopt(react::ShadowNode& shadowNode) const {
   ConcreteComponentDescriptor::adopt(shadowNode);
   auto& node = static_cast<TorphShadowNode&>(shadowNode);
   node.setTextLayoutManager(textLayoutManager_);
-  // Where the renderer's container ticks re-apply state (TorphContainer).
-  container::track(node.getTag(), node.getState());
 #ifdef ANDROID
-  // nitro::ViewComponentDescriptor::adopt: Android routes props to the Kotlin view through State.
-  auto constProps = std::static_pointer_cast<const HybridTorphNativeProps>(node.getProps());
-  const auto& previousProps = node.getStateData().getProps();
-  if (previousProps != nullptr && constProps->hasSameProps(*previousProps)) {
-    return;
-  }
-  HybridTorphNativeState state{std::move(constProps)};
+  // As nitrogen's descriptor: Android routes props to the Kotlin view through State.
+  const std::shared_ptr<const HybridTorphNativeProps>& constProps = node.getConcreteSharedProps();
+  const std::shared_ptr<HybridTorphNativeProps>& props = std::const_pointer_cast<HybridTorphNativeProps>(constProps);
+  HybridTorphNativeState state{props};
   node.setStateData(std::move(state));
 #endif
+  // Where the renderer's container ticks re-apply state (TorphContainer).
+  container::track(node.getTag(), node.getState());
 }
 
 } // namespace margelo::nitro::torphnative::views

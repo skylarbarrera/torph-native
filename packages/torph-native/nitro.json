@@ -1,17 +1,38 @@
 {
   "$schema": "https://nitro.margelo.com/nitro.schema.json",
-  "environment": "react-native",
   "cxxNamespace": [
     "torphnative"
   ],
-  "apple": {
-    "moduleName": "TorphNative"
+  "ios": {
+    "iosModuleName": "TorphNative"
   },
   "android": {
-    "namespace": [
+    "androidNamespace": [
       "torphnative"
     ],
-    "cxxLibName": "torphnative"
+    "androidCxxLibName": "torphnative"
+  },
+  "autolinking": {
+    "TorphNative": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridTorphNative"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridTorphNative"
+      }
+    },
+    "TorphSegmenter": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridTorphSegmenter"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridTorphSegmenter"
+      }
+    }
   },
   "ignorePaths": [
     "**/node_modules"

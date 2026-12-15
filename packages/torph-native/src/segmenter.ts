@@ -1,6 +1,6 @@
 // The native engine's segmentation in upstream's shapes and names (segmentText, diffSegments,
 // segmentNumber), used by the testbench's checks.
-import { TorphSegmenter } from './specs/TorphNative.nitro';
+import { TorphSegmenter } from './native';
 
 export type Segment = { id: string; string: string; kind?: string };
 export type NumberSegment = { id: string; string: string; kind: 'digit' | 'symbol' };

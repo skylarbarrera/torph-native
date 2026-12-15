@@ -187,8 +187,13 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
       runEnd = spanned.nextSpanTransition(runStart, lineEnd, CharacterStyle::class.java)
     }
     var found: ContextRun? = null
-    // Glyph IDs need TextRunShaper (API 31); below it a piece shapes alone, as most do anyway.
-    if ((runStart < start || runEnd > end) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    if ((runStart < start || runEnd > end) && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      // Without glyph IDs (TextRunShaper is API 31): compare the piece's ink in its run with its ink alone.
+      val from = p.getRunAdvance(spanned, runStart, runEnd, lineStart, lineEnd, false, start)
+      val to = p.getRunAdvance(spanned, runStart, runEnd, lineStart, lineEnd, false, end)
+      if (reshapedInRun(p, spanned.substring(runStart, runEnd), spanned.substring(start, end), from))
+        found = ContextRun(runStart, runEnd, from, to)
+    } else if (runStart < start || runEnd > end) {
       val run = TextRunShaper.shapeTextRun(spanned, runStart, runEnd - runStart, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
       val alone = TextRunShaper.shapeTextRun(spanned, start, end - start, lineStart, lineEnd - lineStart, 0f, 0f, false, p)
       // The piece's glyphs in the run: those whose origin falls within its advance there.
@@ -201,6 +206,44 @@ internal class TorphSource(val spanned: Spannable, val view: TorphParagraph, val
     contextual[key] = found
     return found
   }
+}
+
+/**
+ * Whether `piece` draws differently inside its style run `run` than shaped alone, from outlines (API <31,
+ * no glyph IDs): within the piece's own ink columns, a contextual alternate moves the ink up or down (Inter's
+ * `:` between digits) or changes its shape. A neighbour's overhang only reaches into the column's edges.
+ */
+private fun reshapedInRun(p: TextPaint, run: String, piece: String, at: Float): Boolean {
+  val alone = pathOf(p, piece, at)
+  val own = inkOf(alone, null)
+  if (own.isEmpty) return false
+  // The piece's columns, a quarter pixel in from each side, at 4x.
+  val cols = Rect(own.left + 1, Int.MIN_VALUE / 2, own.right - 1, Int.MAX_VALUE / 2)
+  if (cols.width() <= 0) return false
+  val inRun = inkOf(pathOf(p, run, 0f), cols)
+  val ownCols = inkOf(alone, cols)
+  return kotlin.math.abs(inRun.top - ownCols.top) > 2 || kotlin.math.abs(inRun.bottom - ownCols.bottom) > 2
+}
+
+private fun pathOf(p: TextPaint, text: String, x: Float) = android.graphics.Path().also {
+  p.getTextPath(text, 0, text.length, x, 0f, it)
+  it.transform(android.graphics.Matrix().apply { setScale(4f, 4f) })
+}
+
+/** The bounds of `path`'s ink in whole pixels (4x), within `clip` columns if given. */
+private fun inkOf(path: android.graphics.Path, clip: Rect?): Rect {
+  val b = RectF()
+  path.computeBounds(b, true)
+  if (b.isEmpty) return Rect()
+  val area = Rect(floor(b.left).toInt() - 1, floor(b.top).toInt() - 1, ceil(b.right).toInt() + 1, ceil(b.bottom).toInt() + 1)
+  if (clip != null) {
+    area.left = maxOf(area.left, clip.left)
+    area.right = minOf(area.right, clip.right)
+    if (area.left >= area.right) return Rect()
+  }
+  val region = android.graphics.Region()
+  region.setPath(path, android.graphics.Region(area))
+  return region.bounds
 }
 
 /** A piece drawn from its style run [start, end): it starts `from` px into the run and ends at `to`. */

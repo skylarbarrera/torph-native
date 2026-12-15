@@ -8,10 +8,10 @@ torph's engine (segmenting, diffing, timing and every plugin's motion) is ported
 
 ### React Native
 
-React Native 0.86+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view: it needs `react-native-nitro-modules` 0.35.x, the version other Nitro libraries (react-native-mmkv 4, react-native-nitro-fetch) use, so an app that has one already keeps it.
+React Native 0.86+ on the New Architecture, iOS 16+, Android API 28+ (Android 9). torph is a [Nitro](https://nitro.margelo.com) view: it works with `react-native-nitro-modules` 0.35.10 through 0.37.x, so an app that already has a Nitro library (react-native-mmkv 4, react-native-nitro-fetch) keeps its version. On iOS with React Native 0.88+, use Nitro 0.36 or later: Nitro 0.35 doesn't install on React Native 0.88's iOS runtime.
 
 ```shell
-yarn add react-native-torph react-native-nitro-modules@^0.35.10
+yarn add react-native-torph react-native-nitro-modules
 ```
 
 1. Android: in `android/build.gradle`, set `minSdkVersion` to 28 or higher.

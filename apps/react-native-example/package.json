@@ -12,7 +12,7 @@
     "@torph/test-cases": "workspace:*",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "react-native-nitro-modules": "0.35.10",
+    "react-native-nitro-modules": "0.37.2",
     "react-native-reanimated": "4.8.0",
     "react-native-torph": "workspace:*",
     "react-native-worklets": "0.14.0"

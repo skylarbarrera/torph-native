@@ -32,6 +32,7 @@
     "apple-fabric",
     "android",
     "android-core/torphcore.cmake",
+    "android-core/consumer-rules.pro",
     "android-core/src/main/java/**",
     "android-core/src/main/cpp/**",
     "!cpp/engine/tests",

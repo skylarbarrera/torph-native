@@ -43,6 +43,10 @@ android {
     // API 28 at least, as android-core.
     minSdkVersion Math.max(28, getExtOrIntegerDefault("minSdkVersion") as int)
     targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
+    // R8 keep rules for apps that minify: this module's JNI, and android-core's when it's compiled in
+    // here (as its own project, :torph-core ships them in its AAR).
+    consumerProguardFiles "consumer-rules.pro"
+    if (coreProject == null) consumerProguardFiles "../android-core/consumer-rules.pro"
 
     externalNativeBuild {
       cmake {

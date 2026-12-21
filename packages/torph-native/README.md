@@ -139,11 +139,12 @@ view.setText("$1,234.56")
 
 `io.github.skylarbarrera:torph-compose` (Compose) or `torph-core` (Views), API 28+. The AAR holds `libtorphcore.so` for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86` (16 KB page aligned, C++ STL linked in) and its own R8 rules. The artifacts are built by [`android-publish`](android-publish/build.gradle); the example apps include `android-core` and `android-compose` as source projects instead.
 
-On Android 9–11 (API 28–30) every look runs, with three differences from Android 12+:
+On Android 9–11 (API 28–30) every look runs, with these differences from Android 12+:
 
 - Blur is drawn with a mask filter on the glyphs instead of `RenderEffect`, so it costs more per frame.
-- A piece whose glyphs change with their neighbours (a font's contextual alternates, such as Inter's raised `:` between digits) is drawn shaped on its own while it moves.
+- A piece whose glyphs change with their neighbours (a font's contextual alternates, such as Inter's raised `:` between digits) is found from the ink its run leaves uncovered instead of from shaped glyphs.
 - A ligature is found from its advances instead of its glyph count.
+- On Android 9 only, a moving piece's first frame can sit up to a pixel from where it rests, from how that version rasterizes text in a moved layer.
 
 ```kotlin
 // Compose

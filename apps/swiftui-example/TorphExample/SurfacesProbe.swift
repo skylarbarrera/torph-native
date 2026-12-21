@@ -94,7 +94,7 @@ struct SurfacesProbeView: UIViewControllerRepresentable {
 
 /// Drives UIKit and SwiftUI through the same steps; writes Documents/surfaces/results.json.
 @MainActor final class SurfacesProbe: UIViewController {
-  /// a licensed face if the app bundles it, else Inter (the bundled face).
+  /// A licensed face if the app bundles it, else Inter (the bundled face).
   nonisolated private static func face(_ size: CGFloat) -> UIFont {
     UIFont(name: "FTRegolaNeue-Bold", size: size) ?? UIFont(name: "Inter-SemiBold", size: size) ?? .systemFont(ofSize: size, weight: .semibold)
   }

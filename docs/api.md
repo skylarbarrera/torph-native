@@ -108,8 +108,8 @@ RN: `import { … } from "react-native-torph/additions"`. Swift: the `// MARK: -
 | `figure()` | `figure()` | `.figure` | `TorphPlugin.figure` | Styled parts: names a number's parts |
 | `markStyles` | prop, type `MarkStyleProps` | `.markStyle(_:_:)`, `view.markStyles`, `TorphMarkStyle` | `markStyles`, `TorphMarkStyle` | Styled parts: styles the named parts |
 | number separators | — | `TorphNumberSymbols`, `.numberSymbols(_:)` | `TorphNumberSymbols`, `numberSymbols` | Styled parts: the separators `figure` reads |
-| `counter()` | `counter()` | `.counter(mode:)` | `TorphPlugin.counter(mode)` | App |
-| `fill()` | `fill()` | `.fill(colors:)` | `TorphPlugin.fill(colors)` | App |
+| `counter()` | `counter()` | `.counter(mode:)` | `TorphPlugin.counter(mode)` | A counting label's odometer, on one spring |
+| `fill()` | `fill()` | `.fill(colors:)` | `TorphPlugin.fill(colors)` | A gradient fill |
 | shared value | `value` prop, `SharedValueLike` | — | — | Reanimated: morph from the UI thread |
 | `MaskSide` | type | — | — | torph keeps the type private |
 | `engineSegmentation()` | `engineSegmentation()`, `EngineSegmentation` | `TorphSegmenter` | `TorphSegmenter` | An engine with its own ID counter, for the testbench |

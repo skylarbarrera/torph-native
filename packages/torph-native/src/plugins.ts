@@ -251,13 +251,13 @@ export const words = (): TorphPlugin => ({ name: 'words' });
 
 // ---- Native additions: not in torph (see README "Native additions") ----
 
-/** App: an odometer for counting labels, digits on wheels behind a fading window, one 350ms spring. */
+/** An odometer for counting labels, digits on wheels behind a fading window, one 350ms spring. */
 export const counter = (options: CounterOptions = {}): TorphPlugin => ({ name: 'counter', options });
 
 /** A marker: names a figure's parts for `markStyles`: figure.prefix, .whole, .group, .point, .fraction, .suffix. */
 export const figure = (): TorphPlugin => ({ name: 'figure' });
 
-/** App: fills the text with a gradient, replacing its colour. */
+/** Fills the text with a gradient, replacing its colour. */
 export const fill = (options: FillOptions): TorphPlugin => ({ name: 'fill', options });
 
 /**

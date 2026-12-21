@@ -33,4 +33,3 @@ The device tools drive the React Native example's dev screens (`apps/react-nativ
 | `bridge.ts` | every frame field crosses each bridge intact | |
 | `bench.ts` | per-look frame cost ([benchmarks](../benchmarks/README.md)) | |
 
-`app.ts` checks `counter()` against an app's counting label. It needs that app's reference frames and the licensed font, kept in the gitignored `apps/react-native-example/local/`.

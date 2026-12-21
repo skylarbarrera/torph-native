@@ -7,7 +7,7 @@
 export { figure } from './plugins';
 export { type MarkStyleProps } from './TextMorph';
 
-// App-specific plugins.
+// Native plugins with no upstream counterpart.
 export { counter, fill, type CounterOptions, type FillOptions } from './plugins';
 
 // mask's sides, as its `from` takes them (torph keeps the type private).

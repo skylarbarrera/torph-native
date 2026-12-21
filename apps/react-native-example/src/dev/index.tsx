@@ -1,7 +1,7 @@
 // The dev harness: the screens tools/motion-compare drives, behind the testbench's "Dev" button.
 // A host script takes the app over at launch (useHarness); otherwise they open from the menu.
 //
-//   lab           Lab: the visual lab's cases, frame by frame (oracle.ts, app.ts)
+//   lab           Lab: the visual lab's cases, frame by frame (oracle.ts)
 //   labApi        LabApi: the ref and plugin API over the bridge (api.ts)
 //   parity        ParityLab: specimens at rest against the platform's own text (rest.ts)
 //   benchCountup  BenchCountup: countup's frame cost (/ping answers "bench-countup")

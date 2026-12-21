@@ -34,5 +34,5 @@ Package.resolved
 tools/motion-compare/out/
 packages/torph-native/cpp/engine/build-compare/
 
-# Local only, never published: a licensed face, a licensed face (tools/motion-compare/app.ts).
+# Local only, never published: a licensed face for the parity lab.
 apps/react-native-example/local/

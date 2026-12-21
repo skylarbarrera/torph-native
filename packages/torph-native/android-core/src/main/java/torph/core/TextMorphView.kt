@@ -200,11 +200,11 @@ data class TorphPlugin(
 
     // ---- Native additions: not in torph (see README "Native additions") ----
 
-    /** App: an odometer for counting labels; [mode] "roll" (default), "direction", "shift" or "none". */
+    /** An odometer for counting labels: digits on wheels behind a fading window, on one spring; [mode] "roll" (default), "direction", "shift" or "none". */
     fun counter(mode: String? = null) = with("counter", "mode" to mode)
     /** Marker: names each figure's parts ('figure.prefix' … 'figure.suffix') for markStyles. */
     val figure = TorphPlugin("figure")
-    /** App: fills the text left to right with [colors] (one = solid). */
+    /** Fills the text left to right with [colors] (one = solid). */
     fun fill(colors: List<Int>) = with("fill", "colors" to colors.map { hex(it) })
   }
 }

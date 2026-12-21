@@ -12,9 +12,8 @@ Checks that the native engine and the iOS/Android renderers move text the way to
 | `testbench-device.ts` | the testbench's checks plus layout checks, on devices | devices, a Release build |
 | `rest.ts`, `api.ts`, `surfaces.ts`, `bridge.ts` | text at rest vs `<Text>`, the RN API, every native surface, the frame bridges | devices |
 | `bench.ts` | setup and per-frame cost of each look against classic | a device |
-| `app.ts` | `counter()` against an app's counting label | devices, reference frames, the local font |
 
-The device tools drive the example app's dev screens (`apps/react-native-example/src/dev/`). The tool serves a small harness on localhost (Android reaches it through `adb reverse`); at launch the app opens the screen the harness asks for. Paths come from flags (`--torph`, `--out`, `--ref`), with output under `tools/motion-compare/out/`.
+The device tools drive the example app's dev screens (`apps/react-native-example/src/dev/`). The tool serves a small harness on localhost (Android reaches it through `adb reverse`); at launch the app opens the screen the harness asks for. Paths come from flags (`--torph`, `--out`), with output under `tools/motion-compare/out/`.
 
 ## Engine checks (host only)
 

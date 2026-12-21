@@ -225,11 +225,11 @@ public struct TorphPlugin: Equatable, @unchecked Sendable {
 // MARK: - Native additions (not in torph; see README "Native additions")
 
 extension TorphPlugin {
-  /// App: a counting label. `mode` "roll" (default), "direction", "shift" or "none".
+  /// An odometer for counting labels: digits on wheels behind a fading window, on one spring. `mode` "roll" (default), "direction", "shift" or "none".
   public static func counter(mode: String? = nil) -> TorphPlugin { with("counter", [("mode", mode)]) }
   /// A marker: names each figure's parts, 'figure.prefix' … 'figure.suffix', for `markStyles`.
   public static let figure = TorphPlugin(named: "figure")
-  /// App: fills the text left to right with `colors` (one: solid), replacing its colour.
+  /// Fills the text left to right with `colors` (one: solid), replacing its colour.
   public static func fill(colors: [UIColor]) -> TorphPlugin {
     with("fill", [], lists: [("colors", colors.map(hex))])
   }

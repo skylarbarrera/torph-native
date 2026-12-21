@@ -11,6 +11,6 @@ yarn example:react-native:android
 
 iOS builds with CocoaPods (`ios/Podfile`). The cases are the repo's `packages/test-cases`. Inter and SN Pro are under the SIL Open Font License (`licenses/`).
 
-**Dev** (top right) opens the screens `tools/motion-compare` drives: the labs, the parity specimens, the countup bench and the device runner (`src/dev/`). A harness on localhost opens them directly at launch. The gitignored `local/` holds one licensed face for `tools/motion-compare/app.ts`; without it the app uses Inter.
+**Dev** (top right) opens the screens `tools/motion-compare` drives: the labs, the parity specimens, the countup bench and the device runner (`src/dev/`). A harness on localhost opens them directly at launch. The gitignored `local/` can hold a licensed face for the parity lab; without it the app uses Inter.
 
 Not ported from the web testbench: the DOM checks, **Copy issue**, the kerning and long-text demos' DOM measurements, and the bundle-size footer.

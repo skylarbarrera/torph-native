@@ -1,5 +1,4 @@
-// The one thing that stays on one machine: a licensed face, a licensed face, in the gitignored local/
-// folder (tools/motion-compare/app.ts draws with it). When local/ exists, Metro resolves
+// The one thing that stays on one machine: a licensed face, in the gitignored local/ folder. When local/ exists, Metro resolves
 // `torph-example-local` to local/index.tsx (metro.config.js); in a fresh clone the module is empty
 // and the app uses Inter.
 export type LocalExtras = {
